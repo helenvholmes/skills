@@ -68,6 +68,15 @@ Run each picked check in this order, following its own instructions. Layout come
 
 Skip a picked check only when it truly can't apply (no motion at all on the site, say), and say in the report that you skipped it and why.
 
+### When a step is refused or fails
+
+A refused command, a tool that won't install, a script that errors or a check that times out is a hiccup, not the end of the audit. Every other check still runs, and the report still gets built, published and opened.
+
+- **Finish the check another way.** Use the fallback the check's skill names, or the closest manual method (grep through imports when `knip` can't run), and carry on with the rest of its steps. Drop the check only if nothing of it can run.
+- **Don't get around a refusal.** Don't reword the same command, run it through another tool, or hand it to another agent. A refusal stands until the user approves the step.
+- **Say what happened.** Give the check a `note` saying what didn't run, why (the error or refusal, in a line) and what you did instead. Add a line to `notChecked` saying what would make the check complete (approve the command, install the tool, run it again in the main session), and say it in one line of the chat summary too.
+- **If checks run in parallel agents**, give each agent these rules in its brief. An agent that stops early or returns nothing is a hiccup too: keep the other agents' results, run what's missing yourself if you can, and otherwise mark the check with a `note`. Agents running in the background can't show a permission prompt, so a command that needs approval (a package `npx` downloads to run, say) is refused there rather than asked. Run steps that may need approval in the main session, where the user can approve them.
+
 ### The basics sweep
 
 Sweep every page for the basics: small things no single check owns, and easy to ship without because nothing breaks. File these findings under `Basics`.
@@ -83,6 +92,8 @@ For any finding you can see on the page (an overflow, a contrast failure, a misa
 ## 3. Report
 
 The report is a page the user can read, filter and pick fixes from, built from data so every report has the same shape.
+
+**Every run ends with the report open in front of the user.** People running the audit wait for that page; without it they can't tell whether the audit finished. So build and show it even when a check was refused, failed or came back empty (say so on the page and in chat), and don't stop between the checks and the report to ask questions or report progress. Anything that came up mid-run goes in the report and the chat summary, after the page is open. Once it's published, open it for the user (with the Artifact tool's `open` action, or in their browser for a standalone file).
 
 1. **Write the findings as JSON**, in the format in `references/report-format.md`. Save it somewhere disposable (a scratch or temp folder), never in the project.
 2. **Build the page:** `node scripts/build-report.mjs <report.json> <report.html>`. The script checks the data and says exactly what's wrong if something doesn't fit; fix the JSON and run it again.

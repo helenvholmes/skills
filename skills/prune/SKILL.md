@@ -27,6 +27,8 @@ Done when every way into the project is on the list and you can say where each c
 
 For a JavaScript or TypeScript project, run `npx knip` (it reads most framework conventions and reports unused files, exports and dependencies together); if it needs config, write a temporary `knip.json` from the entry points in step 1. Other languages have their own tools (`vulture` for Python, `staticcheck` or `deadcode` for Go, `cargo +nightly udeps` and compiler warnings for Rust). Treat the tool's list as leads, then confirm each one by searching the whole repo for its name, its file name without the extension, and its URL, since string-loaded code from step 1 is invisible to import graphs.
 
+If `knip` can't run (`npx` downloads it first, which can need approval or fail offline), don't stop: say so, then trace by hand. List every source file, follow the imports out from the entry points in step 1, and search the repo for each export's name, so anything nothing reaches shows up. The report says the list was traced by hand and may miss what a tool would catch.
+
 Check each kind:
 
 - **Pages:** routes nothing on the current site links to. They still build, ship and sit in the sitemap.
