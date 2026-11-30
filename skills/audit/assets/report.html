@@ -126,6 +126,9 @@
   .picks { display: flex; flex-direction: column; gap: 4px; }
   .pick { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; cursor: pointer; }
   .pick input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+  .note { display: flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; color: var(--muted); }
+  .note[hidden] { display: none; }
+  .note input { font: inherit; font-size: 0.875rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
   .finding-body { display: flex; flex-direction: column; gap: 8px; padding-left: calc(2ch + 12px); min-width: 0; }
   .finding-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
   .label { font-weight: 600; }
@@ -190,7 +193,7 @@
     <p class="bar-text" id="bar-text" aria-live="polite">Tick the findings you want fixed, or the ones you won't fix.</p>
     <button type="button" class="secondary" id="clear" disabled>Clear</button>
     <button type="button" id="copy" disabled>Copy request</button>
-    <input class="request" id="request" type="text" readonly hidden aria-label="Request to paste back to Claude">
+    <textarea class="request" id="request" rows="3" readonly hidden aria-label="Request to paste back to Claude"></textarea>
   </div>
 </div>
 
@@ -208,13 +211,18 @@
     ["medium", "Medium"],
     ["light", "Light"],
   ];
-  const AUDIT_AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Basics"];
+  const AUDIT_AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Client data", "Basics"];
+  // Copy, case studies and design are suggestions; each shows only when the audit ran it.
+  const SUGGESTION_AREAS = ["Copy", "Case studies", "Design"];
   const critique = data.kind === "critique";
-  const hasDesign = critique || (data.findings || []).some((f) => f.area === "Design") || (data.checks || {}).Design;
-  const hasTypesetting = (data.findings || []).some((f) => f.area === "Typesetting") || (data.checks || {}).Typesetting;
-  const AREAS = critique ? (hasTypesetting ? ["Typesetting", "Design"] : ["Design"]) : hasDesign ? [...AUDIT_AREAS, "Design"] : AUDIT_AREAS;
-  const reportName = critique ? "design critique" : "audit";
-  const isSuggestion = (f) => f.area === "Design";
+  // An anonymize-data report: recommendations for client data only, each
+  // accepted or rejected, with an optional note that goes back to Claude.
+  const anon = data.kind === "anonymize";
+  const ran = (area) => (data.findings || []).some((f) => f.area === area) || (data.checks || {})[area];
+  const hasTypesetting = ran("Typesetting");
+  const AREAS = anon ? ["Client data"] : critique ? (hasTypesetting ? ["Typesetting", "Design"] : ["Design"]) : [...AUDIT_AREAS, ...SUGGESTION_AREAS.filter(ran)];
+  const reportName = anon ? "anonymize-data report" : critique ? "design critique" : "audit";
+  const isSuggestion = (f) => SUGGESTION_AREAS.includes(f.area);
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -255,7 +263,10 @@
   const open = findings.filter((f) => !isDone(f));
   const fixed = findings.filter((f) => f.after);
   const wontFix = findings.filter((f) => f.wontFix && !f.after);
-  const wontLabel = (f) => (isSuggestion(f) ? "Won't apply" : "Won't fix");
+  const wontLabel = (f) => (anon ? "Kept as is" : isSuggestion(f) ? "Won't apply" : "Won't fix");
+  const fixLabel = (f) => (anon ? "Accept" : isSuggestion(f) ? "Apply" : "Fix this");
+  const skipLabel = (f) => (anon ? "Reject" : wontLabel(f));
+  const doneLabel = (f) => (anon ? "Anonymized" : isSuggestion(f) ? "Applied" : "Fixed");
 
   const findingHTML = (f) => {
     const parts = [];
@@ -285,13 +296,18 @@
       );
     }
     if (f.evidence) parts.push(`<p><span class="label">Evidence:</span> ${fmt(f.evidence)}</p>`);
-    if (f.fix) parts.push(`<p><span class="label">${isSuggestion(f) ? "Suggestion" : "Fix"}:</span> ${fmt(f.fix)}</p>`);
+    if (f.fix) parts.push(`<p><span class="label">${anon ? "Recommendation" : isSuggestion(f) ? "Suggestion" : "Fix"}:</span> ${fmt(f.fix)}</p>`);
+    if (f.why) parts.push(`<p><span class="label">Why:</span> ${fmt(f.why)}</p>`);
     if (typeof f.wontFix === "string") parts.push(`<p><span class="label">${wontLabel(f)} because:</span> ${fmt(f.wontFix)}</p>`);
     if (f.where?.length) parts.push(`<div class="where">${f.where.map((w) => `<span>${esc(w)}</span>`).join("")}</div>`);
+    if (anon && !isDone(f)) {
+      parts.push(`<label class="note" for="note-${f.n}" hidden>Note for Claude (optional): why you rejected it, or how to change the recommendation
+        <input type="text" id="note-${f.n}" data-n="${f.n}" placeholder="e.g. We have permission to name this client"></label>`);
+    }
     const id = `pick-${f.n}`;
     const picks = `<div class="picks">
-          <label class="pick" for="${id}"><input type="checkbox" id="${id}" data-n="${f.n}" data-pick="fix"> ${isSuggestion(f) ? "Apply" : "Fix this"}</label>
-          <label class="pick" for="skip-${f.n}"><input type="checkbox" id="skip-${f.n}" data-n="${f.n}" data-pick="skip"> ${wontLabel(f)}</label>
+          <label class="pick" for="${id}"><input type="checkbox" id="${id}" data-n="${f.n}" data-pick="fix"> ${fixLabel(f)}</label>
+          <label class="pick" for="skip-${f.n}"><input type="checkbox" id="skip-${f.n}" data-n="${f.n}" data-pick="skip"> ${skipLabel(f)}</label>
         </div>`;
     const grade = isSuggestion(f) ? f.weight : f.severity;
     return `<article class="finding ${esc(grade)}" data-area="${esc(f.area)}" id="finding-${f.n}" aria-labelledby="title-${f.n}">
@@ -299,7 +315,7 @@
         <span class="num">${f.n}</span>
         <div class="finding-title">
           <h3 id="title-${f.n}">${fmt(f.title)}</h3>
-          <div class="tags"><span class="tag">${esc(f.area)}</span>${f.basis ? `<span class="tag">${esc(f.basis)}</span>` : ""}${f.yourCall ? '<span class="tag yours">Your call</span>' : ""}${f.wcag ? `<span class="tag">WCAG ${esc(f.wcag)}</span>` : ""}${f.after ? `<span class="tag fixed">${isSuggestion(f) ? "Applied" : "Fixed"}</span>` : f.wontFix ? `<span class="tag wontfix">${wontLabel(f)}</span>` : ""}</div>
+          <div class="tags"><span class="tag">${esc(f.area)}</span>${f.basis ? `<span class="tag">${esc(f.basis)}</span>` : ""}${f.yourCall ? '<span class="tag yours">Your call</span>' : ""}${f.wcag ? `<span class="tag">WCAG ${esc(f.wcag)}</span>` : ""}${f.after ? `<span class="tag fixed">${doneLabel(f)}</span>` : f.wontFix ? `<span class="tag wontfix">${wontLabel(f)}</span>` : ""}</div>
         </div>
         ${isDone(f) ? "" : picks}
       </div>
@@ -313,7 +329,7 @@
     if (note && note.skipped) {
       return `<div class="check"><span class="check-name">${area}</span><span class="check-status muted">Skipped: ${esc(note.skipped)}</span></div>`;
     }
-    const design = area === "Design";
+    const design = SUGGESTION_AREAS.includes(area);
     const counts = (design ? WEIGHTS : SEVERITIES)
       .map(([k, label]) => [k, label, fs.filter((f) => !isDone(f) && (design ? f.weight : f.severity) === k).length])
       .filter(([, , c]) => c);
@@ -334,7 +350,7 @@
 
   document.getElementById("app").innerHTML = `
     <header>
-      <span class="eyebrow">${critique ? "Design critique" : "Pre-ship audit"}</span>
+      <span class="eyebrow">${anon ? "Anonymize data" : critique ? "Design critique" : "Pre-ship audit"}</span>
       <h1>${esc(data.site)}</h1>
       <div class="meta">${[data.date, data.source].filter(Boolean).map((m) => `<span>${fmt(m)}</span>`).join("")}</div>
     </header>
@@ -362,14 +378,14 @@
       </section>`;
     }).join("")}
     ${fixed.length ? `<section class="group" aria-labelledby="group-fixed">
-        <div class="group-head"><h2 id="group-fixed">${critique ? "Applied" : "Fixed"}</h2><span class="count clear">${fixed.length}</span></div>
+        <div class="group-head"><h2 id="group-fixed">${anon ? "Anonymized" : critique ? "Applied" : "Fixed"}</h2><span class="count clear">${fixed.length}</span></div>
         ${fixed.map(findingHTML).join("")}
       </section>` : ""}
     ${wontFix.length ? `<section class="group" aria-labelledby="group-wontfix">
-        <div class="group-head"><h2 id="group-wontfix">${critique ? "Won't apply" : "Won't fix"}</h2><span class="count minor">${wontFix.length}</span></div>
+        <div class="group-head"><h2 id="group-wontfix">${anon ? "Kept as is" : critique ? "Won't apply" : "Won't fix"}</h2><span class="count minor">${wontFix.length}</span></div>
         ${wontFix.map(findingHTML).join("")}
       </section>` : ""}
-    ${data.good?.length ? `<section class="group good" aria-labelledby="group-good"><h2 id="group-good">Already good</h2>
+    ${data.good?.length ? `<section class="group good" aria-labelledby="group-good"><h2 id="group-good">${anon ? "Already safe" : "Already good"}</h2>
       <ul class="plain-list">${data.good.map((g) => `<li><span class="mark" aria-hidden="true">✓</span><span>${fmt(g)}</span></li>`).join("")}</ul></section>` : ""}
     ${data.notChecked?.length ? `<section class="group unchecked" aria-labelledby="group-unchecked"><h2 id="group-unchecked">Not checked</h2>
       <ul class="plain-list">${data.notChecked.map((g) => `<li><span class="mark" aria-hidden="true">–</span><span>${fmt(g)}</span></li>`).join("")}</ul></section>` : ""}
@@ -401,16 +417,21 @@
   // Picking what to fix, and what to leave on purpose. Each finding has a
   // "Fix this" box and a "Won't fix" box; ticking one unticks the other.
   // Ticks are remembered in this browser only.
-  const KEY = `${critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
+  const KEY = `${anon ? "anonymize" : critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
+  const notes = [...document.querySelectorAll(".note input")];
+  const noteFor = (n) => notes.find((i) => Number(i.dataset.n) === n);
   const boxes = [...document.querySelectorAll(".pick input")];
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
     // Older reports saved a plain list of findings to fix.
     const { fix = [], skip = [] } = Array.isArray(saved) ? { fix: saved } : saved;
     boxes.forEach((b) => (b.checked = (b.dataset.pick === "skip" ? skip : fix).includes(Number(b.dataset.n))));
+    if (!Array.isArray(saved)) notes.forEach((i) => (i.value = (saved.notes || {})[i.dataset.n] || ""));
   } catch {}
   const barText = document.getElementById("bar-text");
-  const initialBarText = critique
+  const initialBarText = anon
+    ? "Accept the recommendations you want applied, or reject the ones to keep as they are."
+    : critique
     ? "Tick the suggestions you want applied, or the ones you won't apply."
     : "Tick the findings you want fixed, or the ones you won't fix.";
   const copy = document.getElementById("copy");
@@ -418,10 +439,28 @@
   const field = document.getElementById("request");
   const picked = (kind) => boxes.filter((b) => b.checked && b.dataset.pick === kind).map((b) => Number(b.dataset.n));
   const listText = (ns) => (ns.length < 2 ? String(ns[0]) : `${ns.slice(0, -1).join(", ")} and ${ns.at(-1)}`);
-  const noun = critique ? "suggestion" : "finding";
+  const noun = anon ? "recommendation" : critique ? "suggestion" : "finding";
   const nounFor = (ns) => `${noun}${ns.length === 1 ? "" : "s"}`;
   const verb = critique ? "apply" : "fix";
+  // Notes on picked items, as "3: the note" lines for the request.
+  const noteLines = (ns) =>
+    ns.map((n) => [n, (noteFor(n)?.value || "").trim()]).filter(([, t]) => t).map(([n, t]) => `- ${n}: ${t}`);
+  const anonRequest = () => {
+    const fix = picked("fix");
+    const skip = picked("skip");
+    const parts = [];
+    if (fix.length) parts.push(`Apply ${nounFor(fix)} ${listText(fix)}`);
+    if (skip.length) parts.push(`${fix.length ? "keep" : "Keep"} what ${nounFor(skip)} ${listText(skip)} ${skip.length === 1 ? "is" : "are"} about as it is`);
+    const lines = [`${parts.join(", and ")}, in the ${data.site} ${reportName} (${data.date}).`];
+    const fixNotes = noteLines(fix);
+    const skipNotes = noteLines(skip);
+    if (fixNotes.length) lines.push("", "Changes to the recommendations I accepted:", ...fixNotes);
+    if (skipNotes.length) lines.push("", "Why I rejected these:", ...skipNotes);
+    lines.push("", "Save these decisions and reasons to this site's anonymize-data learnings, so the next run applies them.");
+    return lines.join("\n");
+  };
   const request = () => {
+    if (anon) return anonRequest();
     const fix = picked("fix");
     const skip = picked("skip");
     const parts = [];
@@ -433,13 +472,15 @@
     const fix = picked("fix");
     const skip = picked("skip");
     const parts = [];
-    if (fix.length) parts.push(`${fix.length} to ${verb}: ${listText(fix)}.`);
-    if (skip.length) parts.push(`${skip.length} won't ${verb}: ${listText(skip)}.`);
+    if (fix.length) parts.push(`${fix.length} ${anon ? "accepted" : `to ${verb}`}: ${listText(fix)}.`);
+    if (skip.length) parts.push(`${skip.length} ${anon ? "rejected" : `won't ${verb}`}: ${listText(skip)}.`);
+    notes.forEach((i) => (i.closest(".note").hidden = !boxes.some((b) => b.checked && b.dataset.n === i.dataset.n)));
     barText.textContent = parts.length ? parts.join(" ") : initialBarText;
     copy.disabled = clear.disabled = !parts.length;
     copy.textContent = "Copy request";
     field.hidden = true;
-    try { localStorage.setItem(KEY, JSON.stringify({ fix, skip })); } catch {}
+    const noteValues = Object.fromEntries(notes.filter((i) => i.value.trim()).map((i) => [i.dataset.n, i.value]));
+    try { localStorage.setItem(KEY, JSON.stringify({ fix, skip, notes: noteValues })); } catch {}
   };
   boxes.forEach((b) =>
     b.addEventListener("change", () => {
@@ -449,7 +490,8 @@
       update();
     }),
   );
-  clear.addEventListener("click", () => { boxes.forEach((b) => (b.checked = false)); update(); });
+  notes.forEach((i) => i.addEventListener("input", () => { copy.textContent = "Copy request"; field.hidden = true; update(); }));
+  clear.addEventListener("click", () => { boxes.forEach((b) => (b.checked = false)); notes.forEach((i) => (i.value = "")); update(); });
   copy.addEventListener("click", () => {
     const text = request();
     const fallback = () => {

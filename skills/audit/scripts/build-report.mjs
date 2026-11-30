@@ -30,15 +30,18 @@ try {
 
 const SEVERITIES = ["serious", "moderate", "minor"];
 const WEIGHTS = ["heavy", "medium", "light"];
-const AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Basics", "Design"];
+const AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Client data", "Basics", "Copy", "Case studies", "Design"];
+// Areas whose findings are weighted suggestions rather than graded problems.
+const SUGGESTION_AREAS = ["Copy", "Case studies", "Design"];
 const HEX = /^#(?:[0-9a-f]{3}){1,2}$/i;
 const IMAGE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
 const MAX_IMAGE = 600 * 1024; // characters of data URI, about 450KB of image
 const problems = [];
 const need = (cond, message) => cond || problems.push(message);
 const critique = data.kind === "critique";
+const anon = data.kind === "anonymize";
 
-need(data.kind === undefined || ["audit", "critique"].includes(data.kind), 'kind must be "audit" or "critique"');
+need(data.kind === undefined || ["audit", "critique", "anonymize"].includes(data.kind), 'kind must be "audit", "critique" or "anonymize"');
 need(typeof data.site === "string" && data.site, "site: the site's name or address is required");
 need(typeof data.date === "string" && data.date, "date: required, e.g. 2026-11-13");
 need(typeof data.summary === "string" && data.summary, "summary: one or two sentences are required");
@@ -47,8 +50,14 @@ need(Array.isArray(data.findings), "findings: must be a list (it can be empty)")
   const at = `findings[${i}]`;
   need(f.title, `${at}.title is required`);
   need(AREAS.includes(f.area), `${at}.area must be one of ${AREAS.join(", ")}`);
-  if (f.area === "Design") {
-    need(WEIGHTS.includes(f.weight), `${at}.weight must be one of ${WEIGHTS.join(", ")} (Design findings are weighted suggestions)`);
+  if (anon) {
+    need(f.area === "Client data", `${at}.area must be Client data in an anonymize-data report`);
+    need(typeof f.fix === "string" && f.fix, `${at}.fix is required in an anonymize-data report: the recommendation`);
+    need(typeof f.why === "string" && f.why, `${at}.why is required in an anonymize-data report: why the recommendation is the right one`);
+  }
+  if (SUGGESTION_AREAS.includes(f.area)) {
+    need(!critique || f.area === "Design", `${at}.area must be Design or Typesetting in a critique`);
+    need(WEIGHTS.includes(f.weight), `${at}.weight must be one of ${WEIGHTS.join(", ")} (${f.area} findings are weighted suggestions)`);
   } else {
     need(!critique || f.area === "Typesetting", `${at}.area must be Design or Typesetting in a critique`);
     need(SEVERITIES.includes(f.severity), `${at}.severity must be one of ${SEVERITIES.join(", ")}`);
@@ -101,7 +110,7 @@ const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 const json = JSON.stringify(data).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!--");
 
 let page = template
-  .replace("{{TITLE}}", escHtml(`${data.site} ${critique ? "design critique" : "audit"}`))
+  .replace("{{TITLE}}", escHtml(`${data.site} ${anon ? "anonymize-data report" : critique ? "design critique" : "audit"}`))
   .replace("{{DATA}}", () => json);
 if (standalone) {
   // No explicit <head>/<body>: the browser puts the title, links and styles
@@ -117,7 +126,7 @@ const fixedCount = data.findings.filter((f) => f.after).length;
 const wontFixCount = data.findings.filter((f) => f.wontFix).length;
 const tally = (list, key) =>
   list.map((v) => [v, open.filter((f) => f[key] === v).length]).filter(([, n]) => n).map(([v, n]) => `${n} ${v}`);
-const findings = open.filter((f) => f.area !== "Design").length;
+const findings = open.filter((f) => !SUGGESTION_AREAS.includes(f.area)).length;
 const suggestions = open.length - findings;
 const parts = [];
 if (findings || !suggestions) parts.push(`${findings} open findings${findings ? ` (${tally(SEVERITIES, "severity").join(", ")})` : ""}`);

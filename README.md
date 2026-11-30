@@ -1,10 +1,10 @@
 # skills
 
-Pre-flight skills for shipping on web: accessibility, motion, layout, typesetting, unused code, performance and security for sites, and case study and visual design/ux design review for pages. One command, `audit`, runs all of them and returns a single report ranked by severity, then fixes only what you approve. Heavily borrows from others' skills such as [poteto](https://github.com/poteto/how) and [emil](https://github.com/emilkowalski/skills) albeit with my own flavor.
+Pre-flight skills for shipping on web: accessibility, motion, layout, typesetting, unused code, performance, security and real client data for sites, and copy, case study and visual design/ux design review for pages. One command, `audit`, runs all of them (or the ones you pick) and returns a single report ranked by severity, then fixes only what you approve. Heavily borrows from others' skills such as [poteto](https://github.com/poteto/how) and [emil](https://github.com/emilkowalski/skills) albeit with my own flavor.
 
 | Skill | What it checks |
 |---|---|
-| `audit` | Runs everything below in order and reports once |
+| `audit` | Asks which checks to run (all of them by default, including the copy, case study and share-preview skills further down), runs them in order and reports once |
 | `layout-check` | Every width from 320px to 2560px with your real content: sideways scrolling, overlap, alignment, widows and orphans, awkward ranges between breakpoints |
 | `accessibility-audit` | WCAG 2.2 AA: axe on every page in every theme, palette contrast including hover, focus and selected text, a real keyboard pass, semantic HTML (the right element for each job), target size, reflow, text size (every font size in rem), reduced motion. Fixes failing colours with the nearest passing one. |
 | `motion-review` | Flicker, motion that makes people wait, reduced-motion support, frame drops, animations running off screen |
@@ -12,6 +12,7 @@ Pre-flight skills for shipping on web: accessibility, motion, layout, typesettin
 | `prune` | What the project no longer uses: unused pages, components, assets, fonts, exports and packages, code that never runs (found by reading and by coverage), and tests that never run or test code that's gone. Removes only what you pick, with redirects for old pages. |
 | `performance-audit` | Runs `prune` first, then measures what each page downloads and what loads where it shouldn't |
 | `security-audit` | Production dependency advisories, lockfile drift and whether the lockfile installs cleanly on your host, unused risky features, headers and CSP, secrets, private pages |
+| `anonymize-data` | Real client data anywhere a stranger can reach it: people's names, emails and faces, customer records and figures in screenshots, internal URLs and tool names, unreleased or NDA'd work, plus metadata, filenames, video frames and PDFs. On its own it builds a separate report page with every anonymizing recommendation and why; you accept or reject each one, add a note, and copy a prompt back. It applies what you accept with consistent fictional stand-ins, replacing the files themselves (and every resized copy) rather than blurring them in the page, says what it can't reach (git history and caches), and saves your decisions to a private file in `~/.claude/anonymize-data/` so the next run doesn't ask again. |
 | `design-critique` | Suggestions rather than failures: hierarchy, spacing, type, grids, colour and detail on the rendered pages, judged by your own taste in [`design-taste.md`](skills/audit/references/design-taste.md) first, then Rams, Gestalt, Norman, Bringhurst, Müller-Brockmann, optical adjustments, Albers and Tufte ([`design-fundamentals.md`](skills/audit/references/design-fundamentals.md)). Each suggestion is weighted heavy, medium or light and names its basis. Runs last in `audit`, or on its own as a design critique. |
 | Basics sweep | Part of `audit`, not a skill of its own: small things every page needs, starting with a favicon that loads and reads at tab size, and link previews checked the way `social-preview` does |
 
@@ -53,11 +54,9 @@ In Claude Code:
 
 Then ask for an audit in plain words ("audit this site before I ship it"), or call a skill directly, for example `/helenvholmes:audit` or `/helenvholmes:accessibility-audit`.
 
-To run every skill at once, paste this into Claude:
+`audit` runs every skill by default. Before it starts it asks whether to run all twelve checks or pick: layout, accessibility, motion and typesetting; prune, performance, security and client data; the basics sweep, copywriting, case studies and the design critique. Name them in the request to skip the question ("audit everything", "audit this but skip performance"). Checks you leave out show as "Not picked for this run" in the report.
 
-```
-Run every helenvholmes skill on this site. First /helenvholmes:audit, which covers layout, accessibility, motion, unused code, performance, security, the basics sweep and a design critique. Then, if the site has portfolio case studies, /helenvholmes:review on each one. Give me the audit report and the review, and don't change anything until I pick what to fix.
-```
+When you add a skill to this repo, add it to the table, the run order and the picker in `skills/audit/SKILL.md`, so "all" keeps meaning every skill.
 
 Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own, without the `helenvholmes:` prefix. Each check skill reads `../audit/references/principles.md` if it's there, so copy `audit` along with it to keep the opinions.
 
