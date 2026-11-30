@@ -43,6 +43,8 @@ Pages carrying personal information (references' contact details, private notes,
 - **Not indexed:** `noindex` in a robots meta tag or `X-Robots-Tag` header, left out of the sitemap, and not linked from public pages. `robots.txt` alone isn't enough; it's a request, and it advertises the path.
 - **Not openable without access:** real authentication or at least a password checked on the server. A password checked only in browser JavaScript, or content hidden with CSS, is visible to anyone who views the source.
 
+Real client or customer data on *public* pages (in screenshots, recordings, PDFs or metadata) belongs to `anonymize-data`, which finds it and anonymizes it.
+
 ## 6. Everything else visitors can touch
 
 - Forms and any user input: validated on the server, protected against cross-site request forgery where it changes anything.
