@@ -44,7 +44,7 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
 
 ## Fields
 
-- **kind**: `audit` (the default), `critique` or `anonymize`. A critique report comes from `design-critique` on its own: the page is titled as a design critique, shows only the Design check (and Typesetting, when the critique ran it), and every finding must be a Design suggestion or a Typesetting finding. An anonymize report comes from `anonymize-data` on its own: the page is titled as an anonymize-data report, every finding must be `Client data` with a `fix` (the recommendation) and a `why`, the boxes read "Accept" and "Reject", each picked item gets a note field, and the copied prompt carries the notes and asks Claude to save the decisions to the site's learnings file. `good` is shown as "Already safe".
+- **kind**: `audit` (the default), `critique`, `anonymize` or `review`. On every kind but `review`, findings start collapsed to their title row, with an "Expand all" control; a link to `#finding-7` opens that finding. A critique report comes from `design-critique` on its own: the page is titled as a design critique, shows only the Design check (and Typesetting, when the critique ran it), and every finding must be a Design suggestion or a Typesetting finding. An anonymize report comes from `anonymize-data` on its own: the page is titled as an anonymize-data report, every finding must be `Client data` with a `fix` (the recommendation) and a `why`, the boxes read "Accept" and "Reject", each picked item gets a note field, and the copied prompt carries the notes and asks Claude to save the decisions to the site's learnings file. `good` is shown as "Already safe".
 - **site, date, summary** are required. `source` says what was tested (dev server, build, live site).
 - **scope**: any labelled facts about what was covered. Each value is text or a list.
 - **checks**: optional notes per check, keyed by `Layout`, `Accessibility`, `Motion`, `Typesetting`, `Prune`, `Performance`, `Security`, `Client data`, `Basics`, `Copy`, `Case studies` or `Design`. `note` adds a line under the check's counts; `skipped` replaces the counts with the reason it didn't run (for a check left out in the picker, `"Not picked for this run"`). The page counts findings per check on its own. `Copy`, `Case studies` and `Design` only appear on the page when they have findings or an entry here.
@@ -65,5 +65,45 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
   - `swatches`: for contrast findings. Each shows the real colours with the measured ratio. `needs` sets the ratio to meet (default 4.5; 3 for large text and non-text). `suggest` adds the nearest passing colour from `fit-aa.mjs`, shown on the same background, or on `suggestOn` if it sits on a different one.
 - **good** and **notChecked**: lists of short lines.
 - **ask**: the closing question.
+
+## A case study review
+
+`kind: "review"` comes from `review` on its own. The page is titled as a case study review and has a section per case study instead of the check strip and severity groups: the case study's "What's working" line, a scorecard of the nine parts of its story, then its suggestions by weight. Findings start open, since a review is short and its question boxes need to be seen. The extra fields:
+
+```json
+{
+  "kind": "review",
+  "goal": "contracting",
+  "caseStudies": [
+    {
+      "id": "cip",
+      "name": "Fastly's Customer Insights Panel",
+      "url": "https://example.com/work/cip/",
+      "working": "One line on what will land with this reader.",
+      "story": {
+        "client": { "state": "shown", "note": "Fastly, 2017, what the conference was for." },
+        "results": { "state": "missing", "note": "The page ends at the deliverables." }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "caseStudy": "cip",
+      "area": "Case studies",
+      "weight": "heavy",
+      "basis": "Clients: results",
+      "title": "There's no answer to \"did it work?\"",
+      "quote": "The line on the page the suggestion is about.",
+      "fix": "The change, as a draft.",
+      "question": "What happened after the event?"
+    }
+  ]
+}
+```
+
+- **goal**: `hiring` or `contracting`, required. It picks the checklist: Lovin's nine parts for `hiring` (`context`, `problem`, `constraints`, `exploration`, `artifacts`, `product`, `outcomes`, `learned`, `credit`), the client checklist for `contracting` (`client`, `challenge`, `scope`, `approach`, `work`, `results`, `proof`, `relationship`, `next`). The page names the checklist and marks the parts that reader weighs most.
+- **caseStudies**: at least one, strongest first. `id` and `name` are required; `url` links the live page. `story` scores each part `shown`, `thin` or `missing`, with a one-line `note`; a part left out shows as missing.
+- **findings**: every one is `Case studies` with a `weight`. `caseStudy` is the `id` it belongs to; leave it out for a site-wide suggestion, shown under "Across the site". `quote` shows the line it's about. `question` asks for a fact only the author has: the finding is tagged "Needs a fact from you", gets an answer box, and the copied request carries the answers.
+- `scope`, `good` and `checks` aren't used; `notChecked` and `ask` are.
 
 Text fields support only `code`, **bold** and [links](https://…). Everything else is shown as written, so HTML in a finding is displayed, never run.

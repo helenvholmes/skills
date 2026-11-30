@@ -112,7 +112,7 @@
   .finding.medium { --stripe: var(--medium); }
   .finding.light { --stripe: var(--light); }
   .shot { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-  .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .shot img { display: block; align-self: flex-start; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
   .shot figcaption { font-size: 13px; color: var(--muted); }
   .shot figcaption .label { color: var(--fg); }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; align-items: start; }
@@ -130,6 +130,17 @@
   .note[hidden] { display: none; }
   .note input { font: inherit; font-size: 0.875rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
   .finding-body { display: flex; flex-direction: column; gap: 8px; padding-left: calc(2ch + 12px); min-width: 0; }
+  .finding-body[hidden] { display: none; }
+  .finding:has(.finding-body[hidden]) { gap: 0; }
+  /* The title opens a collapsed finding; the chevron shows which way. */
+  .toggle {
+    font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer;
+    display: inline-flex; gap: 8px; align-items: baseline;
+  }
+  .toggle::before { content: "▸"; color: var(--muted); font-size: 0.85em; flex: none; }
+  .toggle[aria-expanded="true"]::before { content: "▾"; }
+  .toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .expand-all { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; margin-left: auto; }
   .finding-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
   .label { font-weight: 600; }
   .concept { padding-left: 10px; border-left: 2px solid var(--line); }
@@ -180,6 +191,28 @@
   @media (prefers-reduced-motion: no-preference) {
     .finding { transition: opacity 150ms ease; }
   }
+
+  /* Case study review: one section per case study, each with the story
+     scorecard (the nine parts of Lovin's story) above its suggestions. */
+  .case { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; border-top: 2px solid var(--fg); }
+  .case-head { display: flex; flex-direction: column; gap: 6px; }
+  .case-head h2 { font-size: 22px; }
+  .working { padding: 10px 14px; background: var(--good-bg); border-radius: 8px; font-size: 14px; }
+  .working .label { color: var(--good); }
+  .story { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .story li { background: var(--surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .story .point { font-size: 13px; font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
+  .story .state { font-size: 12px; font-weight: 500; }
+  .story .shown .state { color: var(--good); }
+  .story .thin .state { color: var(--moderate); }
+  .story .missing .state { color: var(--serious); }
+  .story .why { font-size: 12px; color: var(--muted); }
+  .story .key { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+  .finding blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line); background: var(--bg); border-radius: 0 6px 6px 0; font-style: italic; }
+  .tag.ask-tag { background: var(--medium); color: var(--surface); }
+  .answer { display: flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; color: var(--muted); }
+  .answer textarea { font: inherit; font-size: 0.875rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; min-height: 2.6em; }
+  .h-weight { font-size: 15px; color: var(--muted); font-weight: 600; }
 </style>
 
 <!-- The report's content. build-report.mjs replaces this block with the
@@ -218,11 +251,55 @@
   // An anonymize-data report: recommendations for client data only, each
   // accepted or rejected, with an optional note that goes back to Claude.
   const anon = data.kind === "anonymize";
+  // A case study review: suggestions grouped by case study, each case study
+  // with its story scorecard, and questions answered right on the page.
+  const review = data.kind === "review";
+  // The story each reader looks for, from the review skill: Lovin's for a
+  // hiring manager, references/client-checklist.md for a prospective client.
+  // `key` marks the parts that reader weighs most on the scorecard.
+  const CHECKLISTS = {
+    hiring: {
+      goal: "Getting hired: read the way a hiring manager reads it",
+      source: "Brian Lovin, [How to give a great product design portfolio presentation](https://brianlovin.com/writing/how-to-give-a-great-product-design-portfolio-presentation)",
+      reader: "Hiring managers",
+      key: ["problem", "exploration", "outcomes"],
+      parts: [
+        ["context", "Context up front"],
+        ["problem", "Problem before solution"],
+        ["constraints", "Constraints and tradeoffs"],
+        ["exploration", "Exploration"],
+        ["artifacts", "Artifacts from each phase"],
+        ["product", "The real product"],
+        ["outcomes", "Outcomes"],
+        ["learned", "What you learned"],
+        ["credit", "Honest credit"],
+      ],
+    },
+    contracting: {
+      goal: "Getting contracting work: read the way a prospective client reads it",
+      source: "The client checklist: challenge, approach and results, with StoryBrand (the client is the hero), Cialdini (social proof) and Enns (work like theirs)",
+      reader: "Clients",
+      key: ["challenge", "results", "proof"],
+      parts: [
+        ["client", "Who the client is"],
+        ["challenge", "Why they hired you"],
+        ["scope", "What you were hired to do"],
+        ["approach", "How you got there"],
+        ["work", "The work, in use"],
+        ["results", "What changed for the client"],
+        ["proof", "Someone else saying it"],
+        ["relationship", "Whether they came back"],
+        ["next", "A way to hire you"],
+      ],
+    },
+  };
+  const checklist = CHECKLISTS[data.goal] || CHECKLISTS.hiring;
   const ran = (area) => (data.findings || []).some((f) => f.area === area) || (data.checks || {})[area];
   const hasTypesetting = ran("Typesetting");
   const AREAS = anon ? ["Client data"] : critique ? (hasTypesetting ? ["Typesetting", "Design"] : ["Design"]) : [...AUDIT_AREAS, ...SUGGESTION_AREAS.filter(ran)];
-  const reportName = anon ? "anonymize-data report" : critique ? "design critique" : "audit";
+  const reportName = review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit";
   const isSuggestion = (f) => SUGGESTION_AREAS.includes(f.area);
+  const collapsible = !review;
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -275,6 +352,7 @@
     if (f.image && f.after) parts.push(`<div class="shots">${shot(f.image, "Before")}${shot(f.after, "After")}</div>`);
     else if (f.image) parts.push(shot(f.image));
     if (f.concept) parts.push(`<p class="concept"><span class="label">${esc(f.concept.name)}:</span> ${fmt(f.concept.rule)}</p>`);
+    if (f.quote) parts.push(`<blockquote>${fmt(f.quote)}</blockquote>`);
     if (f.body) parts.push(paras(f.body));
     if (f.list) parts.push(`<ul>${f.list.map((li) => `<li>${fmt(li)}</li>`).join("")}</ul>`);
     if (f.swatches) {
@@ -300,6 +378,10 @@
     if (f.why) parts.push(`<p><span class="label">Why:</span> ${fmt(f.why)}</p>`);
     if (typeof f.wontFix === "string") parts.push(`<p><span class="label">${wontLabel(f)} because:</span> ${fmt(f.wontFix)}</p>`);
     if (f.where?.length) parts.push(`<div class="where">${f.where.map((w) => `<span>${esc(w)}</span>`).join("")}</div>`);
+    if (review && f.question && !isDone(f)) {
+      parts.push(`<label class="answer" for="answer-${f.n}"><span><span class="label">Needs from you:</span> ${fmt(f.question)}</span>
+        <textarea id="answer-${f.n}" data-n="${f.n}" rows="2" placeholder="Your answer goes into the request you copy"></textarea></label>`);
+    }
     if (anon && !isDone(f)) {
       parts.push(`<label class="note" for="note-${f.n}" hidden>Note for Claude (optional): why you rejected it, or how to change the recommendation
         <input type="text" id="note-${f.n}" data-n="${f.n}" placeholder="e.g. We have permission to name this client"></label>`);
@@ -310,16 +392,23 @@
           <label class="pick" for="skip-${f.n}"><input type="checkbox" id="skip-${f.n}" data-n="${f.n}" data-pick="skip"> ${skipLabel(f)}</label>
         </div>`;
     const grade = isSuggestion(f) ? f.weight : f.severity;
+    const hTag = review ? "h4" : "h3";
+    // Audit, critique and anonymize findings start collapsed to their title
+    // row; the title opens the details. A review is short, and its question
+    // boxes need to be seen, so it starts open.
+    const title = collapsible
+      ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="body-${f.n}">${fmt(f.title)}</button>`
+      : fmt(f.title);
     return `<article class="finding ${esc(grade)}" data-area="${esc(f.area)}" id="finding-${f.n}" aria-labelledby="title-${f.n}">
       <div class="finding-head">
         <span class="num">${f.n}</span>
         <div class="finding-title">
-          <h3 id="title-${f.n}">${fmt(f.title)}</h3>
-          <div class="tags"><span class="tag">${esc(f.area)}</span>${f.basis ? `<span class="tag">${esc(f.basis)}</span>` : ""}${f.yourCall ? '<span class="tag yours">Your call</span>' : ""}${f.wcag ? `<span class="tag">WCAG ${esc(f.wcag)}</span>` : ""}${f.after ? `<span class="tag fixed">${doneLabel(f)}</span>` : f.wontFix ? `<span class="tag wontfix">${wontLabel(f)}</span>` : ""}</div>
+          <${hTag} id="title-${f.n}">${title}</${hTag}>
+          <div class="tags">${review ? "" : `<span class="tag">${esc(f.area)}</span>`}${review && f.question ? '<span class="tag ask-tag">Needs a fact from you</span>' : ""}${f.basis ? `<span class="tag">${esc(f.basis)}</span>` : ""}${f.yourCall ? '<span class="tag yours">Your call</span>' : ""}${f.wcag ? `<span class="tag">WCAG ${esc(f.wcag)}</span>` : ""}${f.after ? `<span class="tag fixed">${doneLabel(f)}</span>` : f.wontFix ? `<span class="tag wontfix">${wontLabel(f)}</span>` : ""}</div>
         </div>
         ${isDone(f) ? "" : picks}
       </div>
-      <div class="finding-body">${parts.join("")}</div>
+      <div class="finding-body" id="body-${f.n}"${collapsible ? " hidden" : ""}>${parts.join("")}</div>
     </article>`;
   };
 
@@ -348,7 +437,56 @@
   const scope = data.scope || {};
   const scopeRows = Object.entries(scope).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(Array.isArray(v) ? v.join(", ") : v)}</dd>`).join("");
 
-  document.getElementById("app").innerHTML = `
+  // A case study's section: what's working, the story scorecard, then its
+  // suggestions by weight. Suggestions with no caseStudy are site-wide.
+  const caseHTML = (cs) => {
+    const key = checklist.key;
+    const story = cs.story || {};
+    const fs = open.filter((f) => (f.caseStudy || null) === (cs.id || null));
+    const groups = WEIGHTS.map(([k, label]) => {
+      const g = fs.filter((f) => f.weight === k);
+      return g.length ? `<h3 class="h-weight">${label} suggestions</h3>${g.map(findingHTML).join("")}` : "";
+    }).join("");
+    const scorecard = cs.id
+      ? `<ul class="story" aria-label="How the story holds up">${checklist.parts.map(([k, label]) => {
+          const s = story[k] || {};
+          const state = s.state || "missing";
+          const stateText = { shown: "✓ Shown", thin: "Thin", missing: "Missing" }[state];
+          return `<li class="${esc(state)}"><span class="point">${label}</span>
+            <span class="state">${stateText}${key.includes(k) ? ` · <span class="key">${checklist.reader} look for this</span>` : ""}</span>
+            ${s.note ? `<span class="why">${fmt(s.note)}</span>` : ""}</li>`;
+        }).join("")}</ul>`
+      : "";
+    return `<section class="case" aria-labelledby="case-${esc(cs.id || "site")}">
+      <div class="case-head">
+        <h2 id="case-${esc(cs.id || "site")}">${esc(cs.name)}</h2>
+        ${cs.url ? `<a class="mono" href="${esc(cs.url)}">${esc(cs.url.replace(/^https?:\/\//, ""))}</a>` : ""}
+      </div>
+      ${cs.working ? `<p class="working"><span class="label">What's working:</span> ${fmt(cs.working)}</p>` : ""}
+      ${scorecard}
+      ${groups}
+    </section>`;
+  };
+
+  if (review) {
+    const sitewide = open.filter((f) => !f.caseStudy);
+    document.getElementById("app").innerHTML = `
+      <header>
+        <span class="eyebrow">Case study review</span>
+        <h1>${esc(data.site)}</h1>
+        <div class="meta">${[data.date, data.source].filter(Boolean).map((m) => `<span>${fmt(m)}</span>`).join("")}</div>
+      </header>
+      <p class="summary">${fmt(data.summary)}</p>
+      <dl class="scope"><dt>Goal</dt><dd>${esc(checklist.goal)}</dd><dt>Checklist</dt><dd>${fmt(checklist.source)}</dd>${scopeRows}</dl>
+      ${(data.caseStudies || []).map(caseHTML).join("")}
+      ${sitewide.length ? caseHTML({ name: "Across the site" }) : ""}
+      ${fixed.length ? `<section class="group"><div class="group-head"><h2>Applied</h2><span class="count clear">${fixed.length}</span></div>${fixed.map(findingHTML).join("")}</section>` : ""}
+      ${wontFix.length ? `<section class="group"><div class="group-head"><h2>Won't apply</h2><span class="count minor">${wontFix.length}</span></div>${wontFix.map(findingHTML).join("")}</section>` : ""}
+      ${data.notChecked?.length ? `<section class="group unchecked" aria-labelledby="group-unchecked"><h2 id="group-unchecked">Not checked</h2>
+        <ul class="plain-list">${data.notChecked.map((g) => `<li><span class="mark" aria-hidden="true">–</span><span>${fmt(g)}</span></li>`).join("")}</ul></section>` : ""}
+      ${data.ask ? `<p class="ask">${fmt(data.ask)}</p>` : ""}
+    `;
+  } else document.getElementById("app").innerHTML = `
     <header>
       <span class="eyebrow">${anon ? "Anonymize data" : critique ? "Design critique" : "Pre-ship audit"}</span>
       <h1>${esc(data.site)}</h1>
@@ -360,6 +498,7 @@
     <div class="filters" role="group" aria-label="Show findings for">
       <span class="filter-label">Show</span>
       ${["All", ...AREAS.filter((a) => byArea(a).length)].map((a) => `<button type="button" data-area="${a}" aria-pressed="${a === "All"}">${a}</button>`).join("")}
+      ${findings.length ? '<button type="button" class="expand-all" id="expand-all">Expand all</button>' : ""}
     </div>
     ${SEVERITIES.map(([k, label]) => {
       const fs = open.filter((f) => !isSuggestion(f) && f.severity === k);
@@ -401,7 +540,32 @@
   });
 
   // Filter by check.
-  const buttons = [...document.querySelectorAll(".filters button")];
+  // Open and close findings: each title on its own, or all at once. A link
+  // to #finding-7 opens that finding.
+  const toggles = [...document.querySelectorAll(".toggle")];
+  const expandAll = document.getElementById("expand-all");
+  const setOpen = (t, isOpen) => {
+    t.setAttribute("aria-expanded", String(isOpen));
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !isOpen;
+  };
+  const syncExpandAll = () => {
+    if (expandAll) expandAll.textContent = toggles.every((t) => t.getAttribute("aria-expanded") === "true") ? "Collapse all" : "Expand all";
+  };
+  toggles.forEach((t) => t.addEventListener("click", () => { setOpen(t, t.getAttribute("aria-expanded") !== "true"); syncExpandAll(); }));
+  expandAll?.addEventListener("click", () => {
+    const openAll = expandAll.textContent === "Expand all";
+    toggles.forEach((t) => setOpen(t, openAll));
+    syncExpandAll();
+  });
+  const openFromHash = () => {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.querySelector(".toggle");
+    if (t) { setOpen(t, true); syncExpandAll(); }
+  };
+  if (!expandAll) toggles.forEach((t) => setOpen(t, true));
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
+  const buttons = [...document.querySelectorAll(".filters button[data-area]")];
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
       const area = b.dataset.area;
@@ -417,7 +581,8 @@
   // Picking what to fix, and what to leave on purpose. Each finding has a
   // "Fix this" box and a "Won't fix" box; ticking one unticks the other.
   // Ticks are remembered in this browser only.
-  const KEY = `${anon ? "anonymize" : critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
+  const KEY = `${review ? "review" : anon ? "anonymize" : critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
+  const suggestOnly = critique || review;
   const notes = [...document.querySelectorAll(".note input")];
   const noteFor = (n) => notes.find((i) => Number(i.dataset.n) === n);
   const boxes = [...document.querySelectorAll(".pick input")];
@@ -431,7 +596,7 @@
   const barText = document.getElementById("bar-text");
   const initialBarText = anon
     ? "Accept the recommendations you want applied, or reject the ones to keep as they are."
-    : critique
+    : suggestOnly
     ? "Tick the suggestions you want applied, or the ones you won't apply."
     : "Tick the findings you want fixed, or the ones you won't fix.";
   const copy = document.getElementById("copy");
@@ -439,9 +604,11 @@
   const field = document.getElementById("request");
   const picked = (kind) => boxes.filter((b) => b.checked && b.dataset.pick === kind).map((b) => Number(b.dataset.n));
   const listText = (ns) => (ns.length < 2 ? String(ns[0]) : `${ns.slice(0, -1).join(", ")} and ${ns.at(-1)}`);
-  const noun = anon ? "recommendation" : critique ? "suggestion" : "finding";
+  const noun = anon ? "recommendation" : suggestOnly ? "suggestion" : "finding";
   const nounFor = (ns) => `${noun}${ns.length === 1 ? "" : "s"}`;
-  const verb = critique ? "apply" : "fix";
+  const verb = suggestOnly ? "apply" : "fix";
+  // Answers typed into a review's "Needs from you" boxes.
+  const answers = [...document.querySelectorAll(".answer textarea")];
   // Notes on picked items, as "3: the note" lines for the request.
   const noteLines = (ns) =>
     ns.map((n) => [n, (noteFor(n)?.value || "").trim()]).filter(([, t]) => t).map(([n, t]) => `- ${n}: ${t}`);
@@ -464,9 +631,11 @@
     const fix = picked("fix");
     const skip = picked("skip");
     const parts = [];
-    if (fix.length) parts.push(`${critique ? "Apply" : "Fix"} ${nounFor(fix)} ${listText(fix)}`);
+    if (fix.length) parts.push(`${suggestOnly ? "Apply" : "Fix"} ${nounFor(fix)} ${listText(fix)}`);
     if (skip.length) parts.push(`${fix.length ? "mark" : "Mark"} ${nounFor(skip)} ${listText(skip)} as won't ${verb}`);
-    return `${parts.join(", and ")}, in the ${data.site} ${reportName} (${data.date}).`;
+    const head = `${parts.join(", and ")}, in the ${data.site} ${reportName} (${data.date}).`;
+    const given = answers.map((a) => [a.dataset.n, a.value.trim()]).filter(([, t]) => t);
+    return given.length ? [head, "", "My answers:", ...given.map(([n, t]) => `- ${n}: ${t}`)].join("\n") : head;
   };
   const update = () => {
     const fix = picked("fix");
@@ -491,6 +660,7 @@
     }),
   );
   notes.forEach((i) => i.addEventListener("input", () => { copy.textContent = "Copy request"; field.hidden = true; update(); }));
+  answers.forEach((a) => a.addEventListener("input", () => { copy.textContent = "Copy request"; field.hidden = true; }));
   clear.addEventListener("click", () => { boxes.forEach((b) => (b.checked = false)); notes.forEach((i) => (i.value = "")); update(); });
   copy.addEventListener("click", () => {
     const text = request();

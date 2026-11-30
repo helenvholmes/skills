@@ -40,8 +40,29 @@ const problems = [];
 const need = (cond, message) => cond || problems.push(message);
 const critique = data.kind === "critique";
 const anon = data.kind === "anonymize";
+const review = data.kind === "review";
+// The parts of the story each goal's checklist scores (see the review skill).
+const STORY = {
+  hiring: ["context", "problem", "constraints", "exploration", "artifacts", "product", "outcomes", "learned", "credit"],
+  contracting: ["client", "challenge", "scope", "approach", "work", "results", "proof", "relationship", "next"],
+};
+const STATES = ["shown", "thin", "missing"];
 
-need(data.kind === undefined || ["audit", "critique", "anonymize"].includes(data.kind), 'kind must be "audit", "critique" or "anonymize"');
+need(data.kind === undefined || ["audit", "critique", "anonymize", "review"].includes(data.kind), 'kind must be "audit", "critique", "anonymize" or "review"');
+if (review) {
+  need(Object.keys(STORY).includes(data.goal), 'goal must be "hiring" or "contracting" in a case study review');
+  need(Array.isArray(data.caseStudies) && data.caseStudies.length, "caseStudies: a review needs at least one case study");
+  (data.caseStudies || []).forEach((cs, i) => {
+    const at = `caseStudies[${i}]`;
+    need(typeof cs.id === "string" && cs.id, `${at}.id is required: a short key the findings point to`);
+    need(typeof cs.name === "string" && cs.name, `${at}.name is required`);
+    for (const [part, s] of Object.entries(cs.story || {})) {
+      need((STORY[data.goal] || []).includes(part), `${at}.story.${part} isn't a part of the ${data.goal} checklist (${(STORY[data.goal] || []).join(", ")})`);
+      need(STATES.includes(s?.state), `${at}.story.${part}.state must be one of ${STATES.join(", ")}`);
+    }
+  });
+}
+const caseIds = (data.caseStudies || []).map((cs) => cs.id);
 need(typeof data.site === "string" && data.site, "site: the site's name or address is required");
 need(typeof data.date === "string" && data.date, "date: required, e.g. 2026-11-13");
 need(typeof data.summary === "string" && data.summary, "summary: one or two sentences are required");
@@ -54,6 +75,11 @@ need(Array.isArray(data.findings), "findings: must be a list (it can be empty)")
     need(f.area === "Client data", `${at}.area must be Client data in an anonymize-data report`);
     need(typeof f.fix === "string" && f.fix, `${at}.fix is required in an anonymize-data report: the recommendation`);
     need(typeof f.why === "string" && f.why, `${at}.why is required in an anonymize-data report: why the recommendation is the right one`);
+  }
+  if (review) {
+    need(f.area === "Case studies", `${at}.area must be Case studies in a case study review`);
+    need(f.caseStudy === undefined || caseIds.includes(f.caseStudy), `${at}.caseStudy must be one of the caseStudies ids (${caseIds.join(", ")}), or left out for a site-wide suggestion`);
+    for (const k of ["quote", "question"]) need(f[k] === undefined || (typeof f[k] === "string" && f[k]), `${at}.${k} must be text`);
   }
   if (SUGGESTION_AREAS.includes(f.area)) {
     need(!critique || f.area === "Design", `${at}.area must be Design or Typesetting in a critique`);
@@ -110,7 +136,7 @@ const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 const json = JSON.stringify(data).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!--");
 
 let page = template
-  .replace("{{TITLE}}", escHtml(`${data.site} ${anon ? "anonymize-data report" : critique ? "design critique" : "audit"}`))
+  .replace("{{TITLE}}", escHtml(`${data.site} ${review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit"}`))
   .replace("{{DATA}}", () => json);
 if (standalone) {
   // No explicit <head>/<body>: the browser puts the title, links and styles
