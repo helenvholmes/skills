@@ -64,7 +64,7 @@ Run each picked check in this order, following its own instructions. Layout come
 8. `anonymize-data`, filing its findings under `Client data` in this report, each with its recommendation in `fix` and the reason in `why`. Inside an audit it only reports; anonymizing waits for step 4 like every other fix
 9. The basics sweep, below
 10. `copywriting`, reviewing (its step 2b), not writing. File each suggestion under `Copy` with a `weight`, its fundamental as the `basis`, the line quoted in `body` and the rewrite in `fix`. Don't ask its own question; the audit asks once at the end
-11. `review`, on each case study, if the site has any. File each suggestion under `Case studies` the same way, with the part of the story it's about as the `basis` (`Lovin: problem before solution`). Use the goal asked in step 1 and don't ask `review`'s own question; the audit asks once at the end. With no case studies, mark it skipped: "No case studies on this site"
+11. `review`, on each case study, if the site has any. File each suggestion under `Case studies` the same way, with the part of the story it's about as the `basis`: `Lovin: problem before solution` when the goal is getting hired, `Clients: results` when it's contracting work (`review` has both checklists). Use the goal asked in step 1 and don't ask `review`'s own question; the audit asks once at the end. With no case studies, mark it skipped: "No case studies on this site"
 12. `design-critique`, adding its suggestions after the findings
 
 Skip a picked check only when it truly can't apply (no motion at all on the site, say), and say in the report that you skipped it and why.
