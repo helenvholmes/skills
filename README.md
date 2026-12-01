@@ -16,11 +16,13 @@ Pre-flight skills for shipping on web: accessibility, motion, layout, typesettin
 | `design-critique` | Suggestions rather than failures: hierarchy, spacing, type, grids, colour and detail on the rendered pages, judged by your own taste in [`design-taste.md`](skills/audit/references/design-taste.md) first, then Rams, Gestalt, Norman, Bringhurst, Müller-Brockmann, optical adjustments, Albers and Tufte ([`design-fundamentals.md`](skills/audit/references/design-fundamentals.md)). Each suggestion is weighted heavy, medium or light and names its basis. Runs last in `audit`, or on its own as a design critique. |
 | Basics sweep | Part of `audit`, not a skill of its own: small things every page needs: a favicon that loads and reads at tab size, a real 404 page (status 404, the site's own layout and a way home), and link previews checked the way `social-preview` does |
 
-One for when a site gets shared:
+Three for when a site and its brand go out into the world:
 
 | Skill | What it does |
 |---|---|
-| `social-preview` | Gets pages ready to be shared: Open Graph and X card tags on every page, in the HTML crawlers actually read, and a 1200×630 share image built from the site's own colours and type. Checks what a crawler sees (including the image's real size, read from the file), shows the image the way feeds shrink it and chat apps crop it to a square, and explains how to refresh previews platforms have cached. |
+| `social-preview` | Gets pages ready to be shared and saved: Open Graph and X card tags on every page, in the HTML crawlers actually read, and a 1200×630 share image built from the site's own colours and type. Checks what a crawler sees (including the image's real size, read from the file), shows the image the way feeds shrink it and chat apps crop it to a square, checks the site's icons (favicon, apple-touch-icon, manifest and maskable icon, theme-color), and explains how to refresh previews platforms have cached. |
+| `social-kit` | Makes the images a brand needs on platforms it doesn't control: profile pictures and banners, post, story and carousel templates, App Store and Google Play graphics, Product Hunt, GitHub, email headers and call backgrounds. Asks which platforms first, builds each from the site's own design as an HTML template, renders it at the platform's size (refusing if a font didn't load), and shows it against that platform's crops, covering UI and real display sizes. Every size is in [`sizes.md`](skills/social-kit/references/sizes.md), dated, and marked official or guide. |
+| `press-kit` | Puts together a press kit: the logo suite (each lockup in full colour, black and white, as SVG, PDF and transparent PNG, named so anyone can find the right one), a brand sheet with clear space, minimum size, colours and misuse, screenshots, headshots and credits, boilerplate and fact sheet, and a `/press` page with one download. Checks the folder for gaps and for files that will break for someone else (live text in an SVG, a logo PNG with a background, font files that can't be shared). |
 
 And two for what a site says:
 
@@ -86,6 +88,23 @@ node skills/social-preview/scripts/check-preview.mjs https://example.com/
 
 # A page showing a share image as feeds shrink it and chat apps crop it
 node skills/social-preview/scripts/preview-crops.mjs og-image.png crops.html
+
+# Every icon a browser or phone will look for, and its real size
+node skills/social-preview/scripts/check-icons.mjs https://example.com/
+```
+
+So do the brand-asset ones (`render.mjs` needs Playwright):
+
+```bash
+# Render an HTML template or SVG to PNG, JPEG or PDF at an exact size
+node skills/social-kit/scripts/render.mjs x-header.html x-header.png --size 1500x500
+node skills/social-kit/scripts/render.mjs logo.svg logo-2000.png --width 2000 --transparent
+
+# An image against a platform's crops and covering UI (--list for every preset)
+node skills/social-kit/scripts/safe-zones.mjs x-header.png zones.html --preset x-header
+
+# What a press kit folder has, what's missing, and what will break
+node skills/press-kit/scripts/check-kit.mjs public/press --palette "#c95e46,#1d1d1b"
 ```
 
 `axe-sweep.js`, `focus-log.js`, `text-size.js`, `elements.js` (elements doing a job another element was made for, like a clickable `<div>` or a link that's really a button) and `target-size.js` (pointer targets under 24×24 CSS px, and whether spacing or an exception saves them) run inside the page, as do `skills/layout-check/scripts/widows.js`, which lists headings and paragraphs whose last line is a single word, and `skills/typesetting/scripts/typesetting.js`, which measures how the type is set against the typesetting rules; each explains its use at the top.
