@@ -1,6 +1,6 @@
 ---
 name: social-preview
-description: Get a website ready to be shared and saved — the Open Graph and X card tags every page needs, a share image (1200×630) made from the site's own design that still reads when a feed shrinks it to a phone column or a chat app crops it to a square, a check of what a link-preview crawler actually sees, including the image's real size, and the site's icons (favicon, apple-touch-icon, web app manifest, maskable icon, theme-color). Use this whenever someone asks about social previews, link previews, share cards, unfurls, OG tags or og:image, Twitter/X cards, "what shows up when I paste my link", favicons or app icons, a launch or announcement, or why a shared link shows no picture, the wrong picture or an old one.
+description: Get a website ready to be shared and saved — the Open Graph and X card tags every page needs, a share image (1200×630), drafted in a few directions for the author to pick and made from the site's own design, that still reads when a feed shrinks it to a phone column or a chat app crops it to a square, a check of what a link-preview crawler actually sees, including the image's real size, and the site's icons (favicon, apple-touch-icon, web app manifest, maskable icon, theme-color). Use this whenever someone asks about social previews, link previews, share cards, unfurls, OG tags or og:image, Twitter/X cards, "what shows up when I paste my link", favicons or app icons, a launch or announcement, wants a new or different share image, or why a shared link shows no picture, the wrong picture or an old one.
 ---
 
 # Social preview
@@ -55,12 +55,21 @@ It shows the image full size with guides (the centre square, a 2:1 crop and a 60
 
 ## 4. Make the image from the site itself
 
-When the site needs a share image, build it from the site's own design: its colours, typefaces and a layout the author would recognise, not a template. The author's decisions stand here as everywhere: use their palette and type, and suggest, don't impose, any change to them.
+When the site needs a share image, or the author wants a new one, build it from the site's own design: its colours, typefaces and a layout the author would recognise, not a template. The author's decisions stand here as everywhere: use their palette and type, and suggest, don't impose, any change to them.
+
+**Draft directions first.** What the image should look like is the author's call, and few people can pick from a description. Before finishing one image, make three or four rough drafts and let the author choose:
+
+- **Gather what the brand already has.** Marks and monograms (a favicon, a Discord or app icon, a logo), recurring motifs (a squiggle, a pattern, handwriting, an illustration style), the palette and the display face. Look in `brand/` or `assets/` folders and the site's icon files as well as the pages. A share image the platform picked for itself (the first photo on the page, often the author's face) means the author never chose one; it's no direction to keep.
+- **Make each draft a real choice.** Vary one big thing per draft: the background colour (each of the brand's strong colours), wordmark against symbol, plain type against the site's motif. Every draft keeps the name inside the centre square and passes step 3, so the author chooses between looks, not between working and broken.
+- **Keep the words evergreen.** Leave out prices, "spots left", "waitlist open" and dates unless the author asks for them: the title and description under the card carry the offer, and the image outlives it.
+- **Show them as they'll be seen.** Render each draft as item 2 below describes, then pass them all to `scripts/preview-crops.mjs` in one call. With several images it writes one comparison page: a row per draft at full width, phone-card size and both square crops. Screenshot it, show it to the author with one line on what each draft is for, and ask which to ship, with your question tool if you have one.
+
+Drafting is done when the author has picked one, or asked for a mix. Then finish that draft:
 
 1. **Write it as an HTML page** 1200×630 that loads the site's own font files (self-hosted ones by `file://` path, so the render doesn't depend on a network) and uses its colour values.
 2. **Render it** at exactly 1200×630 with a device scale factor of 1, after `document.fonts.ready`, and confirm every font reports `loaded`. A fallback font in a share image is easy to miss and ships for months. `../social-kit/scripts/render.mjs og.html og-image.png --size 1200x630` does all of this and refuses to write the file if a font didn't load.
 3. **Save it as PNG** for flat colour and type, JPEG for photographs, next to the site's other static assets, with a stable name. Then run steps 2 and 3 on it.
-4. **Keep the source.** Save the HTML template in the repo or describe how it was made in a comment, so the image can be regenerated when the name, tagline or design changes.
+4. **Keep the source.** Save the HTML template and its font files in the repo (a `brand/share-image/` folder works), with the render command in a comment or a script beside it, so the image can be regenerated when the name, tagline or design changes.
 
 For sites with many pages, one card per page beats one for the whole site: generate them at build time from each page's title (a template rendered by a headless browser, or the framework's own image route), falling back to the site card for pages without one.
 
