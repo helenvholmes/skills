@@ -3,8 +3,11 @@
 // see what survives before anyone shares the link.
 //
 //   node preview-crops.mjs <image> <out.html> [--title "…"] [--desc "…"] [--domain example.com]
+//   node preview-crops.mjs <draft-a> <draft-b> … <out.html> [same options]
 //
-// <image> is a local file or a URL. Open the page in a browser (or screenshot
+// <image> is a local file or a URL. Given several images, it writes one
+// comparison page instead: a row per image, each at full width, as a phone
+// card and as both square thumbnails, so drafts can be judged side by side. Open the page in a browser (or screenshot
 // it) and look at each version:
 //
 //   Full size, with guides   the 1200×630 canvas with the centre square and a
@@ -29,20 +32,56 @@ const opt = (name) => {
 const title = opt("--title");
 const desc = opt("--desc");
 const domain = opt("--domain");
-const [image, out] = args;
-if (!image || !out) {
-  console.error('Usage: node preview-crops.mjs <image> <out.html> [--title "…"] [--desc "…"] [--domain example.com]');
+const out = args.pop();
+const images = args;
+if (!images.length || !out) {
+  console.error('Usage: node preview-crops.mjs <image>... <out.html> [--title "…"] [--desc "…"] [--domain example.com]');
   process.exit(1);
 }
 
 const types = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif" };
-const src = /^https?:\/\//.test(image)
+const load = async (image) => /^https?:\/\//.test(image)
   ? image
   : `data:${types[extname(image).toLowerCase()] || "image/png"};base64,${(await readFile(image)).toString("base64")}`;
+const src = await load(images[0]);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const text = (domain || title || desc)
   ? `<div class="text">${domain ? `<span class="domain">${esc(domain)}</span>` : ""}${title ? `<b>${esc(title)}</b>` : ""}${desc ? `<span>${esc(desc)}</span>` : ""}</div>`
   : "";
+
+const style = `<style>
+  body { margin: 0; padding: 32px; font: 14px/1.4 system-ui, sans-serif; background: #f3f3f1; color: #1d1d1b; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #666; margin: 40px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; overflow: hidden; }
+  .card img { display: block; width: 100%; aspect-ratio: 1.91; object-fit: cover; }
+  .text { padding: 10px 12px; display: grid; gap: 2px; }
+  .text b { font-weight: 600; }
+  .text span { color: #555; }
+  .domain { font-size: 12px; text-transform: lowercase; }
+  .sqimg { display: block; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }
+  .draft { display: grid; grid-template-columns: 600px 340px 120px 64px; gap: 28px; align-items: start; margin-bottom: 40px; }
+  .draft h3 { grid-column: 1 / -1; margin: 0 0 -16px; font-size: 16px; }
+</style>`;
+
+if (images.length > 1) {
+  const rows = [];
+  for (const image of images) {
+    const s = await load(image);
+    const name = image.split("/").pop().replace(/\.[^.]+$/, "");
+    rows.push(`<div class="draft"><h3>${esc(name)}</h3>
+  <div class="card"><img src="${s}" alt=""></div>
+  <div class="card"><img src="${s}" alt="">${text}</div>
+  <img class="sqimg" src="${s}" alt="" width="120">
+  <img class="sqimg" src="${s}" alt="" width="64">
+</div>`);
+  }
+  await writeFile(out, `<!doctype html><meta charset="utf-8"><title>Share image drafts</title>${style}
+<div class="draft" style="color:#666"><span>Full size, shown at 600px</span><span>Phone feed, 340px</span><span>Chat square</span><span>Small</span></div>
+${rows.join("\n")}`);
+  console.log(`Wrote ${out}`);
+  process.exit(0);
+}
 
 const page = `<!doctype html><meta charset="utf-8"><title>Share preview crops</title>
 <style>
