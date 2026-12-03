@@ -30,6 +30,8 @@ At each width, measure with JavaScript rather than judging by eye:
 - Alignment: do the header, content and footer share their left edge? Do columns that should match, match?
 - Proportions: is the text column a readable width, or squeezed to a sliver or stretched past about 80 characters?
 
+320px is also WCAG 1.4.10 Reflow: content that scrolls sideways or is cut off at 320px fails AA, so report it as **serious**, not as polish. `accessibility-audit` leaves this check to you.
+
 A scrollbar on Windows takes about 15px out of the window that `100vw` still counts, so `100vw` widths can overflow there even when they don't on a Mac. Size things from their container (`100%`) when it matters.
 
 ## 3. Look at the awkward ranges

@@ -6,7 +6,11 @@ Pre-flight skills for shipping on web: accessibility, motion, layout, typesettin
 |---|---|
 | `audit` | Asks which checks to run (all of them by default, including the copy, case study and share-preview skills further down), runs them in order and reports once |
 | `layout-check` | Every width from 320px to 2560px with your real content: sideways scrolling, overlap, alignment, widows and orphans, awkward ranges between breakpoints |
-| `accessibility-audit` | WCAG 2.2 AA: axe on every page in every theme, palette contrast including hover, focus and selected text, a real keyboard pass, semantic HTML (the right element for each job), target size, reflow, text size (every font size in rem), reduced motion. Fixes failing colours with the nearest passing one. |
+| `accessibility-audit` | WCAG 2.2 AA: axe on every page in every theme, and text size (every font size in rem), then the four focused checks below, one at a time. Reflow comes from `layout-check` and reduced motion from `motion-review`. |
+| `contrast-check` | Contrast for the whole palette, not just the page: every pair in every theme, hover and focus states, focus rings, and selected and highlighted text. Fixes failing colours with the nearest passing one. Part of `accessibility-audit`, or on its own. |
+| `keyboard-pass` | A real Tab-key pass through every page, menu and dialog: invisible or hidden focus, order, duplicate stops, traps. Part of `accessibility-audit`, or on its own. |
+| `semantic-html` | The right element for each job (buttons, links, headings, lists, forms, landmarks) and a name for everything. Part of `accessibility-audit`, or on its own. |
+| `target-size` | Every pointer target against 24×24 CSS px, with the exceptions sorted out and hit areas grown without changing the look. Part of `accessibility-audit`, or on its own. |
 | `motion-review` | Flicker, motion that makes people wait, reduced-motion support, frame drops, animations running off screen |
 | `typesetting` | How the type is set, after Bringhurst and the Chicago Manual of Style: line length and leading, letter-spacing on capitals, tabular figures, faked bold or italic, justification without hyphenation, paragraph indents, kerning and ligatures, and the marks (curly quotes and apostrophes, dashes, ×, −, …, non-breaking spaces, hanging punctuation). The rules are in [`skills/typesetting/references/rules.md`](skills/typesetting/references/rules.md). |
 | `prune` | What the project no longer uses: unused pages, components, assets, fonts, exports and packages, code that never runs (found by reading and by coverage), and tests that never run or test code that's gone. Removes only what you pick, with redirects for old pages. |
@@ -56,26 +60,26 @@ Then ask for an audit in plain words ("audit this site before I ship it"), or ca
 
 `audit` runs every skill by default. Before it starts it asks whether to run all twelve checks or pick: layout, accessibility, motion and typesetting; prune, performance, security and client data; the basics sweep, copywriting, case studies and the design critique. Name them in the request to skip the question ("audit everything", "audit this but skip performance"). Checks you leave out show as "Not picked for this run" in the report.
 
-When you add a skill to this repo, add it to the table, the run order and the picker in `skills/audit/SKILL.md`, so "all" keeps meaning every skill.
+When you add a skill to this repo, add it to the table, the run order and the picker in `skills/audit/SKILL.md`, so "all" keeps meaning every skill. A skill that another runs (like `contrast-check` inside `accessibility-audit`) goes in its parent's step list and table row instead of the picker.
 
 Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own, without the `helenvholmes:` prefix. Each check skill reads `../audit/references/principles.md` if it's there, so copy `audit` along with it to keep the opinions.
 
 ## What it needs
 
 - A browser Claude can drive (the Claude desktop app's built-in browser, Claude in Chrome, or Playwright) for the layout, accessibility and motion checks.
-- Node.js, for the colour scripts in `skills/accessibility-audit/scripts/`.
+- Node.js, for the colour scripts in `skills/contrast-check/scripts/`.
 - The site running locally: a dev server, and ideally a production build.
 
 ## Scripts
 
-The accessibility scripts also work on their own:
+The contrast scripts also work on their own:
 
 ```bash
 # Contrast for colour pairs (foreground, background)
-node skills/accessibility-audit/scripts/contrast.mjs '#c95e46' '#f9f3ef'
+node skills/contrast-check/scripts/contrast.mjs '#c95e46' '#f9f3ef'
 
 # The passing colour nearest to a failing one, keeping its hue
-node skills/accessibility-audit/scripts/fit-aa.mjs '#c95e46' '#f9f3ef' '#f9f5ef'
+node skills/contrast-check/scripts/fit-aa.mjs '#c95e46' '#f9f3ef' '#f9f5ef'
 ```
 
 The share-preview scripts do too:
@@ -88,7 +92,7 @@ node skills/social-preview/scripts/check-preview.mjs https://example.com/
 node skills/social-preview/scripts/preview-crops.mjs og-image.png crops.html
 ```
 
-`axe-sweep.js`, `focus-log.js`, `text-size.js`, `elements.js` (elements doing a job another element was made for, like a clickable `<div>` or a link that's really a button) and `target-size.js` (pointer targets under 24×24 CSS px, and whether spacing or an exception saves them) run inside the page, as do `skills/layout-check/scripts/widows.js`, which lists headings and paragraphs whose last line is a single word, and `skills/typesetting/scripts/typesetting.js`, which measures how the type is set against the typesetting rules; each explains its use at the top.
+`skills/accessibility-audit/scripts/axe-sweep.js` and `text-size.js`, `skills/contrast-check/scripts/selection.js` (selected and highlighted text, with each pair's ratio), `skills/keyboard-pass/scripts/focus-log.js`, `skills/semantic-html/scripts/elements.js` (elements doing a job another element was made for, like a clickable `<div>` or a link that's really a button) and `skills/target-size/scripts/target-size.js` (pointer targets under 24×24 CSS px, and whether spacing or an exception saves them) run inside the page, as do `skills/layout-check/scripts/widows.js`, which lists headings and paragraphs whose last line is a single word, and `skills/typesetting/scripts/typesetting.js`, which measures how the type is set against the typesetting rules; each explains its use at the top.
 
 ## License
 

@@ -10,7 +10,7 @@ One command that runs every skill in this plugin and reports back once. The indi
 | Skill | What it covers |
 |---|---|
 | `layout-check` | Every width from 320px to 2560px with the real content: no sideways scroll, nothing overlapping, columns that line up |
-| `accessibility-audit` | WCAG 2.2 AA: automated scan of every page in every theme, palette contrast (selected text included), a real keyboard pass, semantic HTML, target size, reflow, text size, reduced motion |
+| `accessibility-audit` | WCAG 2.2 AA: automated scan of every page in every theme and text size, then `contrast-check` (palette contrast, selected text included), `keyboard-pass` (a real keyboard pass), `semantic-html` and `target-size` in turn. Reflow and reduced motion come from `layout-check` and `motion-review` |
 | `motion-review` | Whether each animation has a reason, works with reduced motion, doesn't flicker, and never makes someone wait |
 | `typesetting` | How the type is set: measure, leading, letter-spacing, tabular figures, faked bold or italic, justification, and the marks (curly quotes, dashes, ×, −, …, non-breaking spaces, hanging punctuation) |
 | `prune` | Unused pages, components, assets, fonts, exports and packages, code that never runs, and tests that never run or test code that's gone |
@@ -55,7 +55,7 @@ Spend a few minutes learning the site before testing it. You need to know:
 Run each picked check in this order, following its own instructions. Layout comes first because overflow and broken breakpoints distort every later measurement; prune comes before performance because unused files and packages distort its numbers; security and client data come after prune, so they don't report on files that are about to go. The suggestions come last, once the problems are known, so they don't polish something already failing; the design critique doesn't call `typesetting` again inside an audit.
 
 1. `layout-check`
-2. `accessibility-audit`
+2. `accessibility-audit`, which runs `contrast-check`, `keyboard-pass`, `semantic-html` and `target-size` itself. File their findings under `Accessibility`
 3. `motion-review`
 4. `typesetting`
 5. `prune`
@@ -128,7 +128,7 @@ Don't fix anything until the user says which findings to act on. Design suggesti
 - For each finding marked won't fix, change nothing in the code. Set its `wontFix` to `true`, or to the user's reason if they gave one (don't ask for one), and rebuild the report with the fixes below so it moves to the Won't fix group.
 
 - Fix in small, separate changes the user could revert one at a time. This author likes to try a change, look at it, and back it out if it's wrong.
-- For colour fixes, find the closest passing colour rather than inventing a new one (`accessibility-audit` has a script for this).
+- For colour fixes, find the closest passing colour rather than inventing a new one (`contrast-check` has a script for this).
 - After fixing, re-run the checks that produced the findings and say what changed, with the new numbers.
 - For each fixed finding that has a before screenshot, take the after one at the same width, theme, state and crop, and add it as `after`. Rebuild the report and publish it to the same Artifact, so the user can see every change side by side without rerunning anything. If an after shot shows the fix didn't land, or broke something nearby, say so rather than adding it.
 - Delete any scaffolding you made to test (demo pages, worst-case data files, temporary server configs) unless the user asks to keep it.

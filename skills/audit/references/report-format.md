@@ -62,7 +62,7 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
   - `wcag`: the success criterion, when there is one.
   - `why`: why the fix is the right one, shown after it. Optional, except in an anonymize report.
   - `body`, `list`, `table`, `evidence`, `fix`, `where`: all optional (`fix` is required in an anonymize report). Use what the finding needs. `where` holds file paths with line numbers, or page and width.
-  - `swatches`: for contrast findings. Each shows the real colours with the measured ratio. `needs` sets the ratio to meet (default 4.5; 3 for large text and non-text). `suggest` adds the nearest passing colour from `fit-aa.mjs`, shown on the same background, or on `suggestOn` if it sits on a different one.
+  - `swatches`: for contrast findings. Each shows the real colours with the measured ratio. `needs` sets the ratio to meet (default 4.5; 3 for large text and non-text). `suggest` adds the nearest passing colour from `contrast-check`'s `fit-aa.mjs`, shown on the same background, or on `suggestOn` if it sits on a different one.
 - **good** and **notChecked**: lists of short lines.
 - **ask**: the closing question.
 
