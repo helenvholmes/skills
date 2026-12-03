@@ -36,6 +36,8 @@ For each, note what triggers it, what it changes, how long it runs, and what the
 - Cursor-following and scroll-linked effects stop or become static.
 - JavaScript animations check the setting too. CSS media queries don't reach them. They should also listen for it changing (`matchMedia(...).addEventListener("change", ...)`): a script that reads it once at load ignores someone who turns reduced motion on mid-visit.
 
+This is the reduced-motion check for `accessibility-audit` too, which leaves it to you.
+
 If your browser tool can't emulate reduced motion, review it in the CSS and scripts instead, and say under "Not checked" that it wasn't watched.
 
 **Motion that never stops.** Anything that moves on its own for more than five seconds alongside other content (a looping animation, a marquee, a carousel) needs a way to pause or stop it, or should stop by itself (WCAG 2.2.2). That holds even when the motion is a deliberate design choice: report it as one, with the smallest fix that keeps it, such as stopping after a few cycles.

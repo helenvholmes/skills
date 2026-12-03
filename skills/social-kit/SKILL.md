@@ -28,7 +28,7 @@ Turn the answers into a checklist of files from `references/sizes.md`, one row p
 Everything is made from what the brand already has:
 
 - **Marks.** The full logo, and the symbol on its own if there is one. Small and square places (every avatar, every app icon) need the symbol: a wordmark shrunk into a 48px circle is unreadable. If there's no symbol, say so plainly, and offer the options (the first letter in the brand's type, a cropped detail of the logo, a new mark from a designer) for the author to choose. Don't invent a mark.
-- **Colours and type.** Take the values from the site's CSS or design tokens, and the font files the site loads. Note which colour pairs pass 4.5:1, with `../accessibility-audit/scripts/contrast.mjs`, before laying text on anything.
+- **Colours and type.** Take the values from the site's CSS or design tokens, and the font files the site loads. Note which colour pairs pass 4.5:1, with `../contrast-check/scripts/contrast.mjs`, before laying text on anything.
 - **Imagery.** Product screenshots, photography and illustration the site already uses. Screenshots with real customer data go through `anonymize-data` first.
 
 Put the shared values in one stylesheet (`brand.css`: `@font-face` rules pointing at the font files, colour variables, the logo as an inline SVG or file path), so every template reads from one place and a colour change is one edit.

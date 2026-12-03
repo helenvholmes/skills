@@ -50,7 +50,7 @@ It shows the image full size with guides (the centre square, a 2:1 crop and a 60
 - **Few words.** The title and description already sit under the image as text. The image's job is recognition: the name or mark, and at most one short line. Repeating the title in the image is fine; a paragraph is not.
 - **Safe area.** Keep everything at least 60px from every edge, and inside the 2:1 band: some platforms trim the top and bottom.
 - **The square crop.** Chat apps and X's small card cut the centre square out of the wide image. Whatever must survive that (a mark, a monogram, the first word of the name) goes in the middle. If the design can't put it there, say so, and consider a mark that reads on its own.
-- **Contrast.** Text on the image meets 4.5:1 against what's behind it, measured with `../accessibility-audit/scripts/contrast.mjs`. Text over a photo needs a solid or scrimmed area behind it, checked where the text actually sits.
+- **Contrast.** Text on the image meets 4.5:1 against what's behind it, measured with `../contrast-check/scripts/contrast.mjs`. Text over a photo needs a solid or scrimmed area behind it, checked where the text actually sits.
 - **Both themes.** The image is shown on white feeds and dark ones. An image whose background is the page's own light colour can disappear into a white card; give it its own colour or a clear edge.
 
 ## 4. Make the image from the site itself
