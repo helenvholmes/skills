@@ -22,12 +22,13 @@ One for when a site gets shared:
 |---|---|
 | `social-preview` | Gets pages ready to be shared: Open Graph and X card tags on every page, in the HTML crawlers actually read, and a 1200×630 share image built from the site's own colours and type. Checks what a crawler sees (including the image's real size, read from the file), shows the image the way feeds shrink it and chat apps crop it to a square, and explains how to refresh previews platforms have cached. |
 
-And two for what a site says:
+And three for what a site, and the resume beside it, says:
 
 | Skill | What it does |
 |---|---|
 | `copywriting` | Writes or reviews the words on a site (headlines, calls to action, about pages, link and button text) using Schwartz's stages of awareness, Ogilvy, Krug, Nielsen Norman Group, Orwell, April Dunford's positioning and Kathy Sierra's *Badass*, with formulas (AIDA, PAS, BAB, FAB, the 4 U's) for drafting. Every suggestion names the principle behind it; the principles are in [`skills/audit/references/copy-fundamentals.md`](skills/audit/references/copy-fundamentals.md). |
 | `review` | Reviews the case studies on a portfolio the way the reader you want reads them. For getting hired, it uses Brian Lovin's [advice on presenting design work](https://brianlovin.com/writing/how-to-give-a-great-product-design-portfolio-presentation): context, the problem before the solution, constraints, what you tried, outcomes, and credit. For contracting work, it uses a [client checklist](skills/review/references/client-checklist.md): why the client hired you, the work in use, what changed for them, their own words, and whether they came back. It opens a review page with a scorecard per case study, the few changes that matter most, and boxes to answer what only you know, then makes only the changes you pick. |
+| `resume-review` | Reviews a designer's resume the way its three readers read it: the applicant tracking system that pulls out the text (it extracts the text itself to check), the recruiter's seven-second skim of the top third, and the hiring manager reading the bullets and clicking through to the portfolio. It scores nine parts in a [resume checklist](skills/resume-review/references/resume-checklist.md), from whether the text parses to Bock's XYZ bullets and whether titles and dates agree with the portfolio, against a job posting if you have one. Same review page, then it changes only what you pick and re-checks the exported file. It never makes up a number. |
 
 The report opens as a page: findings grouped by severity and collapsed to their titles until you open them, then the suggestions from the copy, case study and design reviews grouped by weight, real colour swatches for every contrast problem, filters by check, and boxes on each item to tick what you want fixed, or what you're leaving as it is on purpose, and copy the request back to Claude. In Claude it's published as a private Artifact; elsewhere it opens in your browser. The skill writes the findings as data (`skills/audit/references/report-format.md`) and `skills/audit/scripts/build-report.mjs` builds the page, so every report has the same shape.
 
@@ -56,7 +57,7 @@ Then ask for an audit in plain words ("audit this site before I ship it"), or ca
 
 `audit` runs every skill by default. Before it starts it asks whether to run all twelve checks or pick: layout, accessibility, motion and typesetting; prune, performance, security and client data; the basics sweep, copywriting, case studies and the design critique. Name them in the request to skip the question ("audit everything", "audit this but skip performance"). Checks you leave out show as "Not picked for this run" in the report.
 
-When you add a skill to this repo, add it to the table, the run order and the picker in `skills/audit/SKILL.md`, so "all" keeps meaning every skill.
+When you add a skill that checks a site, add it to the table, the run order and the picker in `skills/audit/SKILL.md`, so "all" keeps meaning every check. Skills about something other than the site, like `resume-review`, stay out of the audit.
 
 Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own, without the `helenvholmes:` prefix. Each check skill reads `../audit/references/principles.md` if it's there, so copy `audit` along with it to keep the opinions.
 

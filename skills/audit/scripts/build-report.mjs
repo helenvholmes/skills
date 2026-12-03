@@ -30,9 +30,9 @@ try {
 
 const SEVERITIES = ["serious", "moderate", "minor"];
 const WEIGHTS = ["heavy", "medium", "light"];
-const AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Client data", "Basics", "Copy", "Case studies", "Design"];
+const AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Client data", "Basics", "Copy", "Case studies", "Design", "Resume"];
 // Areas whose findings are weighted suggestions rather than graded problems.
-const SUGGESTION_AREAS = ["Copy", "Case studies", "Design"];
+const SUGGESTION_AREAS = ["Copy", "Case studies", "Design", "Resume"];
 const HEX = /^#(?:[0-9a-f]{3}){1,2}$/i;
 const IMAGE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
 const MAX_IMAGE = 600 * 1024; // characters of data URI, about 450KB of image
@@ -41,14 +41,31 @@ const need = (cond, message) => cond || problems.push(message);
 const critique = data.kind === "critique";
 const anon = data.kind === "anonymize";
 const review = data.kind === "review";
+const resume = data.kind === "resume";
 // The parts of the story each goal's checklist scores (see the review skill).
 const STORY = {
   hiring: ["context", "problem", "constraints", "exploration", "artifacts", "product", "outcomes", "learned", "credit"],
   contracting: ["client", "challenge", "scope", "approach", "work", "results", "proof", "relationship", "next"],
 };
 const STATES = ["shown", "thin", "missing"];
+// The nine parts of the resume checklist (see the resume-review skill).
+const RESUME = ["parse", "top", "summary", "scope", "impact", "order", "fit", "match", "form"];
 
-need(data.kind === undefined || ["audit", "critique", "anonymize", "review"].includes(data.kind), 'kind must be "audit", "critique", "anonymize" or "review"');
+need(data.kind === undefined || ["audit", "critique", "anonymize", "review", "resume"].includes(data.kind), 'kind must be "audit", "critique", "anonymize", "review" or "resume"');
+if (resume) {
+  need(typeof data.role === "string" && data.role, "role: the job the resume is for is required in a resume review");
+  need(data.posting === undefined || (typeof data.posting === "string" && /^https?:\/\//.test(data.posting)), "posting must be a link to the job posting");
+  need(data.story && typeof data.story === "object", "story: a resume review needs the scorecard");
+  for (const [part, s] of Object.entries(data.story || {})) {
+    need(RESUME.includes(part), `story.${part} isn't a part of the resume checklist (${RESUME.join(", ")})`);
+    need(STATES.includes(s?.state), `story.${part}.state must be one of ${STATES.join(", ")}`);
+  }
+  (data.sections || []).forEach((sec, i) => {
+    need(typeof sec.id === "string" && sec.id, `sections[${i}].id is required: a short key the findings point to`);
+    need(typeof sec.name === "string" && sec.name, `sections[${i}].name is required`);
+  });
+}
+const sectionIds = (data.sections || []).map((sec) => sec.id);
 if (review) {
   need(Object.keys(STORY).includes(data.goal), 'goal must be "hiring" or "contracting" in a case study review');
   need(Array.isArray(data.caseStudies) && data.caseStudies.length, "caseStudies: a review needs at least one case study");
@@ -81,6 +98,12 @@ need(Array.isArray(data.findings), "findings: must be a list (it can be empty)")
     need(f.caseStudy === undefined || caseIds.includes(f.caseStudy), `${at}.caseStudy must be one of the caseStudies ids (${caseIds.join(", ")}), or left out for a site-wide suggestion`);
     for (const k of ["quote", "question"]) need(f[k] === undefined || (typeof f[k] === "string" && f[k]), `${at}.${k} must be text`);
   }
+  if (resume) {
+    need(f.area === "Resume", `${at}.area must be Resume in a resume review`);
+    need(f.section === undefined || sectionIds.includes(f.section), `${at}.section must be one of the sections ids (${sectionIds.join(", ")}), or left out for a suggestion about the whole resume`);
+    for (const k of ["quote", "question"]) need(f[k] === undefined || (typeof f[k] === "string" && f[k]), `${at}.${k} must be text`);
+  }
+  need(resume || f.area !== "Resume", `${at}.area Resume is only for a resume review`);
   if (SUGGESTION_AREAS.includes(f.area)) {
     need(!critique || f.area === "Design", `${at}.area must be Design or Typesetting in a critique`);
     need(WEIGHTS.includes(f.weight), `${at}.weight must be one of ${WEIGHTS.join(", ")} (${f.area} findings are weighted suggestions)`);
@@ -136,7 +159,7 @@ const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 const json = JSON.stringify(data).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!--");
 
 let page = template
-  .replace("{{TITLE}}", escHtml(`${data.site} ${review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit"}`))
+  .replace("{{TITLE}}", escHtml(`${data.site} ${resume ? "resume review" : review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit"}`))
   .replace("{{DATA}}", () => json);
 if (standalone) {
   // No explicit <head>/<body>: the browser puts the title, links and styles

@@ -246,14 +246,17 @@
   ];
   const AUDIT_AREAS = ["Layout", "Accessibility", "Motion", "Typesetting", "Prune", "Performance", "Security", "Client data", "Basics"];
   // Copy, case studies and design are suggestions; each shows only when the audit ran it.
-  const SUGGESTION_AREAS = ["Copy", "Case studies", "Design"];
+  const SUGGESTION_AREAS = ["Copy", "Case studies", "Design", "Resume"];
   const critique = data.kind === "critique";
   // An anonymize-data report: recommendations for client data only, each
   // accepted or rejected, with an optional note that goes back to Claude.
   const anon = data.kind === "anonymize";
   // A case study review: suggestions grouped by case study, each case study
   // with its story scorecard, and questions answered right on the page.
-  const review = data.kind === "review";
+  // A resume review works the same way, with one scorecard for the whole
+  // resume and a section per role in place of case studies.
+  const resume = data.kind === "resume";
+  const review = data.kind === "review" || resume;
   // The story each reader looks for, from the review skill: Lovin's for a
   // hiring manager, references/client-checklist.md for a prospective client.
   // `key` marks the parts that reader weighs most on the scorecard.
@@ -292,12 +295,29 @@
         ["next", "A way to hire you"],
       ],
     },
+    // From the resume-review skill's references/resume-checklist.md.
+    resume: {
+      source: "The resume checklist: the ATS, the recruiter's seven-second skim (Ladders) and the hiring manager, with Bock's XYZ bullets",
+      reader: "Recruiters",
+      key: ["parse", "top", "impact"],
+      parts: [
+        ["parse", "Reads cleanly by machine"],
+        ["top", "The top third makes the case"],
+        ["summary", "A summary that earns its lines"],
+        ["scope", "Each role's scope is clear"],
+        ["impact", "Bullets show what changed"],
+        ["order", "Relevant work gets the room"],
+        ["fit", "Fits the job they want"],
+        ["match", "Agrees with the portfolio"],
+        ["form", "Length and consistency"],
+      ],
+    },
   };
-  const checklist = CHECKLISTS[data.goal] || CHECKLISTS.hiring;
+  const checklist = resume ? CHECKLISTS.resume : CHECKLISTS[data.goal] || CHECKLISTS.hiring;
   const ran = (area) => (data.findings || []).some((f) => f.area === area) || (data.checks || {})[area];
   const hasTypesetting = ran("Typesetting");
   const AREAS = anon ? ["Client data"] : critique ? (hasTypesetting ? ["Typesetting", "Design"] : ["Design"]) : [...AUDIT_AREAS, ...SUGGESTION_AREAS.filter(ran)];
-  const reportName = review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit";
+  const reportName = resume ? "resume review" : review ? "case study review" : anon ? "anonymize-data report" : critique ? "design critique" : "audit";
   const isSuggestion = (f) => SUGGESTION_AREAS.includes(f.area);
   const collapsible = !review;
 
@@ -331,7 +351,8 @@
       · <span class="ratio ${r >= needs ? "pass" : "fail"}">${r.toFixed(2)}:1</span></span></span>`;
   };
 
-  const findings = (data.findings || []).map((f, i) => ({ ...f, n: i + 1 }));
+  // A resume finding's section plays the part of a case study.
+  const findings = (data.findings || []).map((f, i) => ({ ...f, ...(resume ? { caseStudy: f.section } : {}), n: i + 1 }));
   const byArea = (area) => findings.filter((f) => f.area === area);
   // A finding with an after screenshot has been fixed, and one marked wontFix
   // was left as it is on purpose. Either way it's done: it leaves the counts
@@ -439,24 +460,23 @@
 
   // A case study's section: what's working, the story scorecard, then its
   // suggestions by weight. Suggestions with no caseStudy are site-wide.
+  const scorecardHTML = (story = {}, label = "How the story holds up") =>
+    `<ul class="story" aria-label="${esc(label)}">${checklist.parts.map(([k, name]) => {
+      const s = story[k] || {};
+      const state = s.state || "missing";
+      const stateText = { shown: "✓ Shown", thin: "Thin", missing: "Missing" }[state];
+      return `<li class="${esc(state)}"><span class="point">${name}</span>
+        <span class="state">${stateText}${checklist.key.includes(k) ? ` · <span class="key">${checklist.reader} look for this</span>` : ""}</span>
+        ${s.note ? `<span class="why">${fmt(s.note)}</span>` : ""}</li>`;
+    }).join("")}</ul>`;
   const caseHTML = (cs) => {
-    const key = checklist.key;
-    const story = cs.story || {};
     const fs = open.filter((f) => (f.caseStudy || null) === (cs.id || null));
     const groups = WEIGHTS.map(([k, label]) => {
       const g = fs.filter((f) => f.weight === k);
       return g.length ? `<h3 class="h-weight">${label} suggestions</h3>${g.map(findingHTML).join("")}` : "";
     }).join("");
-    const scorecard = cs.id
-      ? `<ul class="story" aria-label="How the story holds up">${checklist.parts.map(([k, label]) => {
-          const s = story[k] || {};
-          const state = s.state || "missing";
-          const stateText = { shown: "✓ Shown", thin: "Thin", missing: "Missing" }[state];
-          return `<li class="${esc(state)}"><span class="point">${label}</span>
-            <span class="state">${stateText}${key.includes(k) ? ` · <span class="key">${checklist.reader} look for this</span>` : ""}</span>
-            ${s.note ? `<span class="why">${fmt(s.note)}</span>` : ""}</li>`;
-        }).join("")}</ul>`
-      : "";
+    // A resume has one scorecard, at the top; its sections only group suggestions.
+    const scorecard = cs.id && !resume ? scorecardHTML(cs.story) : "";
     return `<section class="case" aria-labelledby="case-${esc(cs.id || "site")}">
       <div class="case-head">
         <h2 id="case-${esc(cs.id || "site")}">${esc(cs.name)}</h2>
@@ -468,7 +488,33 @@
     </section>`;
   };
 
-  if (review) {
+  const doneGroups = () => `
+      ${fixed.length ? `<section class="group"><div class="group-head"><h2>Applied</h2><span class="count clear">${fixed.length}</span></div>${fixed.map(findingHTML).join("")}</section>` : ""}
+      ${wontFix.length ? `<section class="group"><div class="group-head"><h2>Won't apply</h2><span class="count minor">${wontFix.length}</span></div>${wontFix.map(findingHTML).join("")}</section>` : ""}
+      ${data.notChecked?.length ? `<section class="group unchecked" aria-labelledby="group-unchecked"><h2 id="group-unchecked">Not checked</h2>
+        <ul class="plain-list">${data.notChecked.map((g) => `<li><span class="mark" aria-hidden="true">–</span><span>${fmt(g)}</span></li>`).join("")}</ul></section>` : ""}
+      ${data.ask ? `<p class="ask">${fmt(data.ask)}</p>` : ""}`;
+
+  if (resume) {
+    const whole = open.filter((f) => !f.caseStudy);
+    document.getElementById("app").innerHTML = `
+      <header>
+        <span class="eyebrow">Resume review</span>
+        <h1>${esc(data.site)}</h1>
+        <div class="meta">${[data.date, data.source].filter(Boolean).map((m) => `<span>${fmt(m)}</span>`).join("")}</div>
+      </header>
+      <p class="summary">${fmt(data.summary)}</p>
+      <dl class="scope"><dt>For</dt><dd>${esc(data.role)}${data.posting ? ` · <a href="${esc(data.posting)}">the posting</a>` : ""}</dd><dt>Checklist</dt><dd>${fmt(checklist.source)}</dd>${scopeRows}</dl>
+      <section class="case" aria-labelledby="case-resume">
+        <div class="case-head"><h2 id="case-resume">The whole resume</h2></div>
+        ${data.working ? `<p class="working"><span class="label">What's working:</span> ${fmt(data.working)}</p>` : ""}
+        ${scorecardHTML(data.story, "How the resume holds up")}
+      </section>
+      ${whole.length ? caseHTML({ name: "Across the resume" }) : ""}
+      ${(data.sections || []).map(caseHTML).join("")}
+      ${doneGroups()}
+    `;
+  } else if (review) {
     const sitewide = open.filter((f) => !f.caseStudy);
     document.getElementById("app").innerHTML = `
       <header>
@@ -480,11 +526,7 @@
       <dl class="scope"><dt>Goal</dt><dd>${esc(checklist.goal)}</dd><dt>Checklist</dt><dd>${fmt(checklist.source)}</dd>${scopeRows}</dl>
       ${(data.caseStudies || []).map(caseHTML).join("")}
       ${sitewide.length ? caseHTML({ name: "Across the site" }) : ""}
-      ${fixed.length ? `<section class="group"><div class="group-head"><h2>Applied</h2><span class="count clear">${fixed.length}</span></div>${fixed.map(findingHTML).join("")}</section>` : ""}
-      ${wontFix.length ? `<section class="group"><div class="group-head"><h2>Won't apply</h2><span class="count minor">${wontFix.length}</span></div>${wontFix.map(findingHTML).join("")}</section>` : ""}
-      ${data.notChecked?.length ? `<section class="group unchecked" aria-labelledby="group-unchecked"><h2 id="group-unchecked">Not checked</h2>
-        <ul class="plain-list">${data.notChecked.map((g) => `<li><span class="mark" aria-hidden="true">–</span><span>${fmt(g)}</span></li>`).join("")}</ul></section>` : ""}
-      ${data.ask ? `<p class="ask">${fmt(data.ask)}</p>` : ""}
+      ${doneGroups()}
     `;
   } else document.getElementById("app").innerHTML = `
     <header>
@@ -581,7 +623,7 @@
   // Picking what to fix, and what to leave on purpose. Each finding has a
   // "Fix this" box and a "Won't fix" box; ticking one unticks the other.
   // Ticks are remembered in this browser only.
-  const KEY = `${review ? "review" : anon ? "anonymize" : critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
+  const KEY = `${resume ? "resume" : review ? "review" : anon ? "anonymize" : critique ? "critique" : "audit"}-picks:${data.site}:${data.date}`;
   const suggestOnly = critique || review;
   const notes = [...document.querySelectorAll(".note input")];
   const noteFor = (n) => notes.find((i) => Number(i.dataset.n) === n);
