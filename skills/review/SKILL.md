@@ -58,6 +58,8 @@ The nine parts, what each looks for, which weigh most, and how to cite them are 
 
 Also check: are the strongest one or two case studies first? Is each one short enough to skim, with the story readable from the headings and images alone? These go in the report as site-wide suggestions.
 
+When the goal is getting hired and the site has a resume or links to one, offer `resume-review` once the review is done: the hiring manager reads the two together.
+
 ## 3. Report
 
 The review is a page the person can read, tick changes on, and answer questions in, built with the audit's report builder so it looks and works like an audit report. Every review ends with that page open in front of them.
