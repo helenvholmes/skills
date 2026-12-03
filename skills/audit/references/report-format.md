@@ -44,7 +44,7 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
 
 ## Fields
 
-- **kind**: `audit` (the default), `critique`, `anonymize` or `review`. On every kind but `review`, findings start collapsed to their title row, with an "Expand all" control; a link to `#finding-7` opens that finding. A critique report comes from `design-critique` on its own: the page is titled as a design critique, shows only the Design check (and Typesetting, when the critique ran it), and every finding must be a Design suggestion or a Typesetting finding. An anonymize report comes from `anonymize-data` on its own: the page is titled as an anonymize-data report, every finding must be `Client data` with a `fix` (the recommendation) and a `why`, the boxes read "Accept" and "Reject", each picked item gets a note field, and the copied prompt carries the notes and asks Claude to save the decisions to the site's learnings file. `good` is shown as "Already safe".
+- **kind**: `audit` (the default), `critique`, `anonymize`, `review` or `resume`. On every kind but `review` and `resume`, findings start collapsed to their title row, with an "Expand all" control; a link to `#finding-7` opens that finding. A critique report comes from `design-critique` on its own: the page is titled as a design critique, shows only the Design check (and Typesetting, when the critique ran it), and every finding must be a Design suggestion or a Typesetting finding. An anonymize report comes from `anonymize-data` on its own: the page is titled as an anonymize-data report, every finding must be `Client data` with a `fix` (the recommendation) and a `why`, the boxes read "Accept" and "Reject", each picked item gets a note field, and the copied prompt carries the notes and asks Claude to save the decisions to the site's learnings file. `good` is shown as "Already safe".
 - **site, date, summary** are required. `source` says what was tested (dev server, build, live site).
 - **scope**: any labelled facts about what was covered. Each value is text or a list.
 - **checks**: optional notes per check, keyed by `Layout`, `Accessibility`, `Motion`, `Typesetting`, `Prune`, `Performance`, `Security`, `Client data`, `Basics`, `Copy`, `Case studies` or `Design`. `note` adds a line under the check's counts; `skipped` replaces the counts with the reason it didn't run (for a check left out in the picker, `"Not picked for this run"`). The page counts findings per check on its own. `Copy`, `Case studies` and `Design` only appear on the page when they have findings or an entry here.
@@ -105,5 +105,43 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
 - **caseStudies**: at least one, strongest first. `id` and `name` are required; `url` links the live page. `story` scores each part `shown`, `thin` or `missing`, with a one-line `note`; a part left out shows as missing.
 - **findings**: every one is `Case studies` with a `weight`. `caseStudy` is the `id` it belongs to; leave it out for a site-wide suggestion, shown under "Across the site". `quote` shows the line it's about. `question` asks for a fact only the author has: the finding is tagged "Needs a fact from you", gets an answer box, and the copied request carries the answers.
 - `scope`, `good` and `checks` aren't used; `notChecked` and `ask` are.
+
+## A resume review
+
+`kind: "resume"` comes from `resume-review`. It works like a case study review, with one scorecard for the whole resume instead of one per case study, and a section per role to group suggestions. `site` is the person's name ("Jane Doe"; the page adds "resume review") and `source` the file reviewed. Keep phone numbers, emails and addresses out of every field. The extra fields:
+
+```json
+{
+  "kind": "resume",
+  "site": "Jane Doe",
+  "source": "jane-doe-resume.pdf",
+  "role": "Senior product designer",
+  "posting": "https://example.com/jobs/123",
+  "working": "One line on what will land with this reader.",
+  "story": {
+    "parse": { "state": "thin", "note": "The skills sidebar extracts between two roles." },
+    "impact": { "state": "missing", "note": "Every bullet is a duty." }
+  },
+  "sections": [{ "id": "acme", "name": "Acme, Senior product designer, 2022–now" }],
+  "findings": [
+    {
+      "section": "acme",
+      "area": "Resume",
+      "weight": "heavy",
+      "basis": "Resume: impact",
+      "title": "The redesign bullet doesn't say what changed",
+      "quote": "Led redesign of onboarding flow.",
+      "fix": "Cut onboarding drop-off by [X]% by redesigning the flow around …",
+      "question": "Do you know how drop-off changed after launch?"
+    }
+  ]
+}
+```
+
+- **role**: the job it's for, required. **posting**: a link to the posting, when there is one.
+- **story**: the nine parts of `resume-review`'s checklist (`parse`, `top`, `summary`, `scope`, `impact`, `order`, `fit`, `match`, `form`), each `shown`, `thin` or `missing` with a one-line `note`; a part left out shows as missing. **working**: the one line on what's working.
+- **sections**: optional, most recent first, each with an `id` and a `name`. A finding's `section` is the `id` it belongs to; leave it out for a suggestion about the whole resume, shown under "Across the resume".
+- **findings**: every one is `Resume` with a `weight`; `quote` and `question` work as in a case study review.
+- `scope` adds rows under the role; `notChecked` and `ask` are used; `good` and `checks` aren't.
 
 Text fields support only `code`, **bold** and [links](https://…). Everything else is shown as written, so HTML in a finding is displayed, never run.
