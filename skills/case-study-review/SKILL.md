@@ -1,9 +1,9 @@
 ---
-name: review
+name: case-study-review
 description: "Review the case studies on someone's portfolio site the way the reader they want reads them — a hiring manager, using Brian Lovin's advice on presenting product design work (context, the problem before the solution, constraints, explored options, real artifacts, outcomes, what was learned, honest credit), or a prospective client, using a client checklist (who the client is, why they hired you, the work in use, what changed for them, their own words, whether they came back) — then build a review page to pick changes from, and fix only what they choose. Use this whenever someone asks to review, critique, or get feedback on their portfolio, case studies, or project write-ups, asks \"is my portfolio good?\", \"would this get me hired?\" or \"would a client hire me from this?\", or has just finished adding real case studies to their site."
 ---
 
-# Review
+# Case study review
 
 Read each case study on the person's site the way the reader they want reads it, and tell them, briefly, what will land and what to change. The goal is case studies that give that reader what they came for.
 

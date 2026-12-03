@@ -42,7 +42,7 @@ const critique = data.kind === "critique";
 const anon = data.kind === "anonymize";
 const review = data.kind === "review";
 const resume = data.kind === "resume";
-// The parts of the story each goal's checklist scores (see the review skill).
+// The parts of the story each goal's checklist scores (see the case-study-review skill).
 const STORY = {
   hiring: ["context", "problem", "constraints", "exploration", "artifacts", "product", "outcomes", "learned", "credit"],
   contracting: ["client", "challenge", "scope", "approach", "work", "results", "proof", "relationship", "next"],
