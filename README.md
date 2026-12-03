@@ -14,18 +14,23 @@ The twelve checks fall into the same three groups `audit` asks you to pick from.
 
 ### Page checks
 
-| Skill | What it checks |
-|---|---|
-| [`layout-check`](skills/layout-check/SKILL.md) | Every width from 320px to 2560px with your real content: sideways scrolling, overlap, alignment, widows and orphans, awkward ranges between breakpoints |
-| [`accessibility-audit`](skills/accessibility-audit/SKILL.md) | WCAG 2.2 AA: axe on every page in every theme, and text size (every font size in rem), then the four focused checks below, one at a time. Reflow comes from `layout-check` and reduced motion from `motion-review`. |
-| ↳ [`contrast-check`](skills/contrast-check/SKILL.md) | Contrast for the whole palette, not just the page: every pair in every theme, hover and focus states, focus rings, and selected and highlighted text. Fixes failing colours with the nearest passing one. |
-| ↳ [`keyboard-pass`](skills/keyboard-pass/SKILL.md) | A real Tab-key pass through every page, menu and dialog: invisible or hidden focus, order, duplicate stops, traps. |
-| ↳ [`semantic-html`](skills/semantic-html/SKILL.md) | The right element for each job (buttons, links, headings, lists, forms, landmarks) and a name for everything. |
-| ↳ [`target-size`](skills/target-size/SKILL.md) | Every pointer target against 24×24 CSS px, with the exceptions sorted out and hit areas grown without changing the look. |
-| [`motion-review`](skills/motion-review/SKILL.md) | Flicker, motion that makes people wait, reduced-motion support, frame drops, animations running off screen |
-| [`typesetting`](skills/typesetting/SKILL.md) | How the type is set, after Bringhurst and the Chicago Manual of Style: line length and leading, letter-spacing on capitals, tabular figures, faked bold or italic, justification without hyphenation, paragraph indents, kerning and ligatures, and the marks (curly quotes and apostrophes, dashes, ×, −, …, non-breaking spaces, hanging punctuation). The rules are in [`skills/typesetting/references/rules.md`](skills/typesetting/references/rules.md). |
+<table>
+<thead>
+<tr><th colspan="2">Skill</th><th>What it checks</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="2"><a href="skills/layout-check/SKILL.md"><code>layout-check</code></a></td><td>Every width from 320px to 2560px with your real content: sideways scrolling, overlap, alignment, widows and orphans, awkward ranges between breakpoints</td></tr>
+<tr><td colspan="2"><a href="skills/accessibility-audit/SKILL.md"><code>accessibility-audit</code></a></td><td>WCAG 2.2 AA: axe on every page in every theme, and text size (every font size in rem), then the four focused checks below, one at a time. Reflow comes from <code>layout-check</code> and reduced motion from <code>motion-review</code>.</td></tr>
+<tr><td></td><td><a href="skills/contrast-check/SKILL.md"><code>contrast-check</code></a></td><td>Contrast for the whole palette, not just the page: every pair in every theme, hover and focus states, focus rings, and selected and highlighted text. Fixes failing colours with the nearest passing one.</td></tr>
+<tr><td></td><td><a href="skills/keyboard-pass/SKILL.md"><code>keyboard-pass</code></a></td><td>A real Tab-key pass through every page, menu and dialog: invisible or hidden focus, order, duplicate stops, traps.</td></tr>
+<tr><td></td><td><a href="skills/semantic-html/SKILL.md"><code>semantic-html</code></a></td><td>The right element for each job (buttons, links, headings, lists, forms, landmarks) and a name for everything.</td></tr>
+<tr><td></td><td><a href="skills/target-size/SKILL.md"><code>target-size</code></a></td><td>Every pointer target against 24×24 CSS px, with the exceptions sorted out and hit areas grown without changing the look.</td></tr>
+<tr><td colspan="2"><a href="skills/motion-review/SKILL.md"><code>motion-review</code></a></td><td>Flicker, motion that makes people wait, reduced-motion support, frame drops, animations running off screen</td></tr>
+<tr><td colspan="2"><a href="skills/typesetting/SKILL.md"><code>typesetting</code></a></td><td>How the type is set, after Bringhurst and the Chicago Manual of Style: line length and leading, letter-spacing on capitals, tabular figures, faked bold or italic, justification without hyphenation, paragraph indents, kerning and ligatures, and the marks (curly quotes and apostrophes, dashes, ×, −, …, non-breaking spaces, hanging punctuation). The rules are in <a href="skills/typesetting/references/rules.md"><code>skills/typesetting/references/rules.md</code></a>.</td></tr>
+</tbody>
+</table>
 
-The four marked ↳ run inside `accessibility-audit`, and each also works on its own.
+The four indented under `accessibility-audit` run inside it, and each also works on its own.
 
 ### Code and data
 
