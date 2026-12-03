@@ -45,7 +45,7 @@ The review is a page the person can read, tick changes on, and answer questions 
 
 1. **Write the review as JSON**, in the format in `../audit/references/report-format.md` with `kind: "resume"` (see "A resume review" there): `site` as the person's name, the target `role` and `posting` link if there is one, the `working` line, the `story` scorecard, one entry in `sections` per role that gets a suggestion (most recent first), and one finding per suggestion with its `section`, a `weight`, the checklist part as its `basis`, the line in `quote` and the change in `fix`. Add a `question` wherever a suggestion needs a fact only they have. Put what the machine pass found in `evidence` (the extracted lines that broke, in order). Add a cropped `image` of the page where seeing it helps (a sidebar that parses out of order, a link that isn't one). Save the JSON in the scratchpad.
 2. **Build the page:** `node ../audit/scripts/build-report.mjs <review.json> <review.html>`. Fix the JSON and run it again if the script says something doesn't fit.
-3. **Show it and open it** the way `review` does: published as a private Artifact with the icon `checklist` and then opened for them, or `--standalone` in their browser, or as Markdown in the same shape if neither works.
+3. **Show it and open it** the way `case-study-review` does: published as a private Artifact with the icon `checklist` and then opened for them, or `--standalone` in their browser, or as Markdown in the same shape if neither works.
 4. **In chat**, give one sentence on how the resume reads for the job they want, the link, and ask them to tick what to apply, answer what they can, and copy the request back.
 
 ## 5. Apply what they pick

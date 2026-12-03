@@ -1,6 +1,6 @@
 # Client checklist
 
-What `review` checks a case study against when the goal is **getting contracting work**. Brian Lovin's advice is written for hiring managers, who read a case study to see how someone thinks and works on a team. A prospective client reads it with a different question: *can this person solve a problem like mine, and will it be worth it?* So the story they look for is the client's, not the designer's process.
+What `case-study-review` checks a case study against when the goal is **getting contracting work**. Brian Lovin's advice is written for hiring managers, who read a case study to see how someone thinks and works on a team. A prospective client reads it with a different question: *can this person solve a problem like mine, and will it be worth it?* So the story they look for is the client's, not the designer's process.
 
 The structure is the challenge → approach → results shape agencies and consultancies use for client stories, with three ideas folded in:
 

@@ -19,7 +19,7 @@ One command that runs every skill in this plugin and reports back once. The indi
 | `anonymize-data` | Real client data on public pages: people's names, faces and emails, customer records and figures in screenshots, internal URLs, NDA'd work, metadata and filenames. On its own it builds a separate page to accept or reject each anonymizing recommendation |
 | Basics sweep | Favicon, 404 page, and link previews checked the way `social-preview` does |
 | `copywriting` | Weighted suggestions on the words: headlines, calls to action, link and button text, against the author's voice first |
-| `review` | Weighted suggestions on portfolio case studies, read the way a hiring manager reads them. Only when the site has case studies |
+| `case-study-review` | Weighted suggestions on portfolio case studies, read the way a hiring manager reads them. Only when the site has case studies |
 | `design-critique` | Weighted suggestions, not failures: hierarchy, spacing, type, grids, colour and detail, judged against the author's taste first |
 
 Before starting, read `references/principles.md`. It describes how this author wants audits done, and it overrides generic best practice wherever they disagree. The single most important rule: decisions the author made on purpose are not findings.
@@ -48,7 +48,7 @@ Spend a few minutes learning the site before testing it. You need to know:
 - **Every theme.** Light and dark at minimum, and any others (some sites rotate colour themes per visit, or have a high-contrast mode). Find how the theme is chosen so you can force each one.
 - **What's out of scope but linked.** Archived versions, subdomains, sections served from other projects. List them under "Not checked". If the user asks for them too, give each front page a quick axe scan in a short separate table, not a full audit.
 - **What the author decided on purpose.** Read code comments, the README, CLAUDE.md or similar, and recent commit messages. Timings, easings, sizes and colours that come with a reason ("matches the design", "from the Figma file", "300ms so the change is seen") are decisions. Keep a list; you'll need it to avoid reporting them.
-- **What the case studies are for**, if the case study review was picked and the site has case studies. `review` asks "What are you going for?" (getting hired, or getting contracting work), and the answer changes what it looks for. Ask it here, once, with your question tool, before any check starts, so nothing stops the run later. If there's no way to ask, review for getting hired and say so in the `Case studies` note.
+- **What the case studies are for**, if the case study review was picked and the site has case studies. `case-study-review` asks "What are you going for?" (getting hired, or getting contracting work), and the answer changes what it looks for. Ask it here, once, with your question tool, before any check starts, so nothing stops the run later. If there's no way to ask, review for getting hired and say so in the `Case studies` note.
 
 ## 2. Run the checks
 
@@ -64,7 +64,7 @@ Run each picked check in this order, following its own instructions. Layout come
 8. `anonymize-data`, filing its findings under `Client data` in this report, each with its recommendation in `fix` and the reason in `why`. Inside an audit it only reports; anonymizing waits for step 4 like every other fix
 9. The basics sweep, below
 10. `copywriting`, reviewing (its step 2b), not writing. File each suggestion under `Copy` with a `weight`, its fundamental as the `basis`, the line quoted in `body` and the rewrite in `fix`. Don't ask its own question; the audit asks once at the end
-11. `review`, on each case study, if the site has any. File each suggestion under `Case studies` the same way, with the part of the story it's about as the `basis`: `Lovin: problem before solution` when the goal is getting hired, `Clients: results` when it's contracting work (`review` has both checklists). Use the goal asked in step 1 and don't ask `review`'s own question; the audit asks once at the end. With no case studies, mark it skipped: "No case studies on this site"
+11. `case-study-review`, on each case study, if the site has any. File each suggestion under `Case studies` the same way, with the part of the story it's about as the `basis`: `Lovin: problem before solution` when the goal is getting hired, `Clients: results` when it's contracting work (`case-study-review` has both checklists). Use the goal asked in step 1 and don't ask `case-study-review`'s own question; the audit asks once at the end. With no case studies, mark it skipped: "No case studies on this site"
 12. `design-critique`, adding its suggestions after the findings
 
 Skip a picked check only when it truly can't apply (no motion at all on the site, say), and say in the report that you skipped it and why.
@@ -123,7 +123,7 @@ Never put a secret's value in the report, even a dead one: name the file and com
 
 ## 4. Ask, then fix
 
-Don't fix anything until the user says which findings to act on. Design suggestions picked to apply or not are handled as `design-critique` says, including its offer to add a reason to the taste file. Copy and case study changes that need a fact only the author has are asked for one at a time, as `copywriting` and `review` say. Client data is anonymized as `anonymize-data` step 7 says. The report page gives each finding a "Fix this" box and a "Won't fix" box, and copies a request like "Fix findings 1, 3 and 7, and mark finding 5 as won't fix, in the example.com audit"; the numbers match the report. Then:
+Don't fix anything until the user says which findings to act on. Design suggestions picked to apply or not are handled as `design-critique` says, including its offer to add a reason to the taste file. Copy and case study changes that need a fact only the author has are asked for one at a time, as `copywriting` and `case-study-review` say. Client data is anonymized as `anonymize-data` step 7 says. The report page gives each finding a "Fix this" box and a "Won't fix" box, and copies a request like "Fix findings 1, 3 and 7, and mark finding 5 as won't fix, in the example.com audit"; the numbers match the report. Then:
 
 - For each finding marked won't fix, change nothing in the code. Set its `wontFix` to `true`, or to the user's reason if they gave one (don't ask for one), and rebuild the report with the fixes below so it moves to the Won't fix group.
 

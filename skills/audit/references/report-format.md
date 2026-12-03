@@ -50,7 +50,7 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
 - **checks**: optional notes per check, keyed by `Layout`, `Accessibility`, `Motion`, `Typesetting`, `Prune`, `Performance`, `Security`, `Client data`, `Basics`, `Copy`, `Case studies` or `Design`. `note` adds a line under the check's counts; `skipped` replaces the counts with the reason it didn't run (for a check left out in the picker, `"Not picked for this run"`). The page counts findings per check on its own. `Copy`, `Case studies` and `Design` only appear on the page when they have findings or an entry here.
 - **findings**: the list, in the order you want them numbered. Numbering runs across the whole report, so "fix 3 and 7" is unambiguous.
   - `severity`: `serious`, `moderate` or `minor`, as defined in the audit skill. Required for every area except the suggestion areas (`Copy`, `Case studies`, `Design`).
-  - `area`: which check found it, one of the twelve above (`Client data` for `anonymize-data`, `Basics` for the basics sweep, `Copy` for `copywriting`, `Case studies` for `review`, `Design` for `design-critique`).
+  - `area`: which check found it, one of the twelve above (`Client data` for `anonymize-data`, `Basics` for the basics sweep, `Copy` for `copywriting`, `Case studies` for `case-study-review`, `Design` for `design-critique`).
   - `weight`: for the suggestion areas only (`Copy`, `Case studies`, `Design`), whose findings are suggestions rather than problems: `heavy`, `medium` or `light`, as defined in `design-critique`. They're shown in their own Suggestions groups after the audit's findings, and the boxes read "Apply" and "Won't apply" rather than "Fix this" and "Won't fix".
   - `basis`: for suggestions, where each one comes from, shown as a tag: `Your taste`, a named fundamental such as `Gestalt: proximity` or `Krug: omit needless words`, named general advice in the same form, or `General advice`. A suggestion can also have a `concept`, and `design-critique` always gives one.
   - `image`: a cropped screenshot of what the finding is about, `{ "src", "alt", "caption" }`. `src` must be a base64 `data:` URI (png, jpeg or webp, under about 450KB), since the published page can't reach local files. `alt` is required and says what the crop shows; `caption` is optional, usually the width and theme.
@@ -68,7 +68,7 @@ The audit report is written as JSON, then turned into a page by `scripts/build-r
 
 ## A case study review
 
-`kind: "review"` comes from `review` on its own. The page is titled as a case study review and has a section per case study instead of the check strip and severity groups: the case study's "What's working" line, a scorecard of the nine parts of its story, then its suggestions by weight. Findings start open, since a review is short and its question boxes need to be seen. The extra fields:
+`kind: "review"` comes from `case-study-review` on its own. The page is titled as a case study review and has a section per case study instead of the check strip and severity groups: the case study's "What's working" line, a scorecard of the nine parts of its story, then its suggestions by weight. Findings start open, since a review is short and its question boxes need to be seen. The extra fields:
 
 ```json
 {
