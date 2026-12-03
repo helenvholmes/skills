@@ -44,7 +44,10 @@ The skills indented under `accessibility-audit`, `motion-review` and `typesettin
 </thead>
 <tbody>
 <tr><td colspan="2"><a href="skills/prune/SKILL.md"><code>prune</code></a></td><td>What the project no longer uses: unused pages, components, assets, fonts, exports and packages, code that never runs (found by reading and by coverage), and tests that never run or test code that's gone. Removes only what you pick, with redirects for old pages.</td></tr>
-<tr><td colspan="2"><a href="skills/performance-audit/SKILL.md"><code>performance-audit</code></a></td><td>Runs <code>prune</code> first, then measures what each page downloads and what loads where it shouldn't</td></tr>
+<tr><td colspan="2"><a href="skills/performance-audit/SKILL.md"><code>performance-audit</code></a></td><td>Runs <code>prune</code> first, then measures what each page downloads, then the three focused checks below, one at a time.</td></tr>
+<tr><td></td><td><a href="skills/bundle-size/SKILL.md"><code>bundle-size</code></a></td><td>JavaScript that loads where it shouldn't: heavy libraries on every page, dependencies far bigger than their job (with the smaller replacement), features loaded on devices that can't run them, and the framework's own floor, with a lighter stack named when the numbers justify it.</td></tr>
+<tr><td></td><td><a href="skills/responsive-images/SKILL.md"><code>responsive-images</code></a></td><td>The right file for every width: <code>srcset</code> and <code>sizes</code> that match the rendered size, AVIF and WebP with a fallback, dimensions set, and eager or lazy loading in the right places.</td></tr>
+<tr><td></td><td><a href="skills/font-loading/SKILL.md"><code>font-loading</code></a></td><td>Only the font files the site uses, <code>font-display</code>, the main face preloaded, and WOFF2, subset where it helps.</td></tr>
 <tr><td colspan="2"><a href="skills/security-audit/SKILL.md"><code>security-audit</code></a></td><td>Unused risky features, forms and user input, inline HTML and third-party scripts, then the four focused checks below, one at a time.</td></tr>
 <tr><td></td><td><a href="skills/dependency-audit/SKILL.md"><code>dependency-audit</code></a></td><td>Production advisories, ranked by whether the site uses the affected feature, and a lockfile that's committed, in step with <code>package.json</code> and installs cleanly on your host.</td></tr>
 <tr><td></td><td><a href="skills/security-headers/SKILL.md"><code>security-headers</code></a></td><td>What the live site sends: a Content-Security-Policy every page still works with, <code>frame-ancestors</code>, nosniff, Referrer-Policy and HSTS.</td></tr>
@@ -54,7 +57,7 @@ The skills indented under `accessibility-audit`, `motion-review` and `typesettin
 </tbody>
 </table>
 
-The four indented under `security-audit` run inside it, and each also works on its own.
+The skills indented under `performance-audit` and `security-audit` run inside them, and each also works on its own.
 
 ### Reviews
 

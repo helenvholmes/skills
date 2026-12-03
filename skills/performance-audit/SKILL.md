@@ -1,11 +1,11 @@
 ---
 name: performance-audit
-description: Make a website as fast as it can be — first prune what it no longer uses, then measure exactly what each page downloads (gzipped JavaScript, CSS, fonts, images), find what loads everywhere that shouldn't, and say plainly when the framework itself is the floor and a different stack would be lighter. Use this whenever the user asks about speed, performance, page weight, bundle size, Lighthouse or Core Web Vitals, "why is this slow", or whether to change frameworks.
+description: Make a whole website as fast as it can be — first prune what it no longer uses, then measure exactly what each page downloads (gzipped JavaScript, CSS, fonts, images, HTML) and run the focused checks in turn: bundle-size (JavaScript that loads where it shouldn't, oversized dependencies, the framework floor), responsive-images (srcset, sizes, AVIF and WebP, lazy loading) and font-loading (only the faces used, font-display, preload, WOFF2). Use this whenever the user asks about speed, performance, page weight, Lighthouse or Core Web Vitals, or "why is this slow". For one area (just images, just the bundle), use that skill directly.
 ---
 
 # Performance audit
 
-Most sites that feel heavy are carrying things they no longer use. Measuring before pruning gives misleading numbers and fixes in the wrong order, so this audit prunes first. Read `../audit/references/principles.md` first if it's there.
+Most sites that feel heavy are carrying things they no longer use. Measuring before pruning gives misleading numbers and fixes in the wrong order, so this audit prunes first, measures every page once, then runs three focused checks, one at a time. Read `../audit/references/principles.md` first if it's there.
 
 ## 1. Prune first
 
@@ -24,23 +24,21 @@ After pruning, build for production and measure what a modern browser downloads 
 | HTML | The page itself. |
 | On-demand chunks | Listed separately: what a feature downloads when it's first used (a hover preview, a modal, a map). Lazy loading moves the cost; the visitor who triggers it still pays it. |
 
-Use the build output and the files themselves (`gzip -c file | wc -c`), or the browser's network panel with cache disabled. Give real numbers in a table; "the bundle is large" isn't a finding.
+Use the build output and the files themselves (`gzip -c file | wc -c`), or the browser's network panel with cache disabled. Give real numbers in a table; "the bundle is large" isn't a finding. The focused checks use this table, so make it once and pass it along.
 
-## 3. Find what loads where it shouldn't
+## 3. The focused checks
 
-- **Heavy libraries on every page** that only one feature uses. A barrel file (an `index.ts` that re-exports everything) often pulls a WebGL or charting library into every page that imports anything from it.
-- **Oversized dependencies:** a library far bigger than the job the code gives it. For every dependency that reaches the browser, including on-demand chunks, compare its bundled size with what the code actually calls: a 3D engine drawing one textured plane, a date library formatting one date, a chart library drawing one sparkline, a utility library for two functions. Name the smaller replacement (a few dozen lines of plain WebGL, `Intl.DateTimeFormat`, an inline SVG, native array methods) with before and after sizes, and what the swap would take to build and test. Report it even when the library already loads on demand.
-- **Features that can't run on a device but load anyway:** a hover effect downloaded on phones, a desktop-only preview loaded at narrow widths. Load these on demand, behind a check for the capability (`matchMedia('(hover: hover)')`, a width, WebGL support), and ideally only on first use.
-- **Animation libraries doing what CSS can.** Fades and staggered entrances in CSS cost nothing to download and run off the main thread.
-- **Images:** oversized files, no modern format (WebP or AVIF) with a fallback, missing `width`/`height` (layout shift), above-the-fold images lazy-loaded (they should load eagerly), below-the-fold ones not.
-- **Responsive images:** any photo or large image shown at different widths needs `srcset` with a few widths and a `sizes` that says how wide it actually renders (`sizes="(min-width: 960px) 50vw, 100vw"`), so a phone doesn't download the desktop file. Measure what each width downloads at 375px and 1440px. The largest candidate only needs about twice the image's widest displayed size, for high-density screens; a 5000px original is never needed. Check `sizes` against the rendered width in the browser: a missing or wrong `sizes` defaults to `100vw` and makes the browser pick a file far too big. Use `<picture>` only when the crop changes between widths (art direction), not just the size. Serve photos as AVIF first, then WebP, with JPEG (or PNG for transparency) as the fallback, in one `<picture>` so each browser takes the smallest format it supports: AVIF is often about half a JPEG's size, WebP about a quarter to a third smaller. Prefer the framework's image component where it generates the formats, widths and markup for you: in Astro, `<Picture src={img} formats={['avif', 'webp']} widths={[...]} sizes="..." alt="..." />` with the image imported from `src/` (not `public/`, which Astro doesn't process); in Next, `<Image>` with `formats` set in `next.config`. Check the build has the image processor it needs (sharp) enabled.
-- **Fonts:** whole families where one weight or a variable font would do; no `font-display`; the main font not preloaded.
+Run each in turn, following its own instructions. Finish one before starting the next, starting with whichever is the biggest share of the table:
 
-## 4. The framework floor
+1. `bundle-size`: heavy libraries on every page, oversized dependencies with their smaller replacements, features loaded on devices that can't run them, animation libraries doing what CSS can, and the framework's own floor.
+2. `responsive-images`: the right file for each width, AVIF and WebP, dimensions set, and what loads eagerly or lazily.
+3. `font-loading`: only the faces used, `font-display`, the main face preloaded, WOFF2.
 
-Some frameworks ship a fixed runtime before any of the site's own code: a client-side router, a hydration runtime, the UI library itself. Measure that floor. If the site is mostly static content and the floor is most of the JavaScript, say so with numbers, and name a lighter option that suits the site (for a mostly-static site, a framework that ships no JavaScript by default and adds it only for interactive pieces). Give an honest comparison: what each page would weigh, what moving costs (which parts port easily, which need decisions), and what features map to what. The author is open to changing stacks when the numbers justify it.
+CSS rarely needs a check of its own; if it's a large share of the table, look for a framework's whole stylesheet shipped to every page, or styles for pages that no longer exist (which `prune` finds).
 
-## 5. Report and fix
+Collect their findings into this report rather than reporting per skill.
+
+## 4. Report and fix
 
 Use the shape in `../audit/SKILL.md` when running inside an audit. Lead with the per-page table, then the biggest wins first. After fixing, re-measure and show before and after.
 

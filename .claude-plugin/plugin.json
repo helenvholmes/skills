@@ -1,7 +1,7 @@
 {
   "name": "helenvholmes",
   "version": "0.5.0",
-  "description": "Pre-ship checks for websites (accessibility, with focused contrast, keyboard, semantic HTML and target-size checks, motion, with reduced-motion and motion-performance checks, layout, typesetting, with typographic-marks and font-features checks, unused code, performance, security, with dependency, headers, secrets and private-page checks, and client data, plus a design critique, run together by one audit skill), social-preview, site-icons, social-kit and press-kit skills for share cards, site icons, social profile and launch images, and press kits, plus a case study review for portfolios, a resume review and a copywriting skill for what a site says. Opinionated: it respects decisions the author made on purpose.",
+  "description": "Pre-ship checks for websites (accessibility, with focused contrast, keyboard, semantic HTML and target-size checks, motion, with reduced-motion and motion-performance checks, layout, typesetting, with typographic-marks and font-features checks, unused code, performance, with bundle-size, responsive-images and font-loading checks, security, with dependency, headers, secrets and private-page checks, and client data, plus a design critique, run together by one audit skill), social-preview, site-icons, social-kit and press-kit skills for share cards, site icons, social profile and launch images, and press kits, plus a case study review for portfolios, a resume review and a copywriting skill for what a site says. Opinionated: it respects decisions the author made on purpose.",
   "author": {
     "name": "Helen V. Holmes",
     "url": "https://helenvholmes.com"
@@ -19,6 +19,9 @@
     "keyboard",
     "contrast",
     "performance",
+    "font-loading",
+    "responsive-images",
+    "bundle-size",
     "prune",
     "dead-code",
     "security",
