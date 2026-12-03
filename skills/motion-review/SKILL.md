@@ -1,11 +1,13 @@
 ---
 name: motion-review
-description: Review a website's animations and transitions for the problems people actually feel — flicker, motion that makes them wait, motion that ignores reduced-motion settings, animations that drop frames or keep running off screen — while leaving the author's deliberate timing, easing and effects alone. Use this whenever the user asks to review, audit, check or improve animations, transitions, hover effects, page transitions or motion, says something "flickers", "feels janky", "feels slow" or "feels off", or asks about reduced motion.
+description: Review a website's animations and transitions for the problems people actually feel — flicker, content that moves under the pointer, motion that makes them wait, hover that sticks on touch — then run the focused checks in turn, reduced-motion (the setting, and motion that never stops) and motion-performance (dropped frames, work off screen), while leaving the author's deliberate timing, easing and effects alone. Use this whenever the user asks to review, audit, check or improve animations, transitions, hover effects, page transitions or motion, or says something "flickers", "feels slow" or "feels off". For only reduced motion or only jank, use that skill directly.
 ---
 
 # Motion review
 
 This review looks for motion that *fails* someone. It isn't a taste pass: if the author picked a timing, an easing curve or an effect on purpose, it stays, even if you'd have chosen differently. Read `../audit/references/principles.md` first if it's there.
+
+This skill looks for what people feel at the pointer, and runs two focused checks, one at a time: `reduced-motion` for people who've asked for less, and `motion-performance` for frames that drop.
 
 How to tell a choice was deliberate: a code comment giving the reason, a value matching a design file, a note in the README or CLAUDE.md, or the author having said so. When in doubt, ask rather than "fix".
 
@@ -18,7 +20,7 @@ Find every source of motion before judging any of it:
 - Page transitions, entrances and exits
 - Anything that follows the cursor or reacts to scroll
 
-For each, note what triggers it, what it changes, how long it runs, and what the code says about why.
+For each, note what triggers it, what it changes, how long it runs, and what the code says about why. The focused checks use this inventory, so make it once and pass it along.
 
 ## 2. What to look for
 
@@ -28,36 +30,27 @@ For each, note what triggers it, what it changes, how long it runs, and what the
 
 **Making people wait.** Navigation that waits for an exit animation should skip the wait for keyboard activation (Enter on a focused link reports `event.detail === 0`). Nothing should block input while it animates. An entrance that staggers a long list should cap its total delay, so item 40 doesn't arrive seconds late.
 
-**Reduced motion.** With `prefers-reduced-motion: reduce` emulated, walk the whole site:
-
-- Movement, scaling, parallax and rotation stop.
-- Fades can stay: reduced motion means gentler, not none, and a short fade still helps people follow what changed. Removing *all* animation is acceptable but not required; removing fades that carry meaning (something appearing) is a slight loss.
-- Infinite and looping animations stop.
-- Cursor-following and scroll-linked effects stop or become static.
-- JavaScript animations check the setting too. CSS media queries don't reach them. They should also listen for it changing (`matchMedia(...).addEventListener("change", ...)`): a script that reads it once at load ignores someone who turns reduced motion on mid-visit.
-
-This is the reduced-motion check for `accessibility-audit` too, which leaves it to you.
-
-If your browser tool can't emulate reduced motion, review it in the CSS and scripts instead, and say under "Not checked" that it wasn't watched.
-
-**Motion that never stops.** Anything that moves on its own for more than five seconds alongside other content (a looping animation, a marquee, a carousel) needs a way to pause or stop it, or should stop by itself (WCAG 2.2.2). That holds even when the motion is a deliberate design choice: report it as one, with the smallest fix that keeps it, such as stopping after a few cycles.
-
-**Off-screen and idle work.** Animations and listeners for things nobody can see should sleep: a `requestAnimationFrame` loop should stop when nothing is moving, and effects for elements off screen (including the contents of fixed footers that are hidden until scrolled to) should pause, for example behind an `IntersectionObserver`. Test it: put the pointer where the hidden element sits and count the updates.
-
-**Frame drops.** Properties other than `transform` and `opacity` (and `filter`, with care) make the browser redo layout or paint every frame. Animating `width`, `height`, `top`, `left`, `margin` or `box-shadow` on large areas is the usual cause. Some libraries run `x`/`y`/`scale` on the main thread rather than handing them to the compositor; check the version. Note what you verified in the browser versus what you inferred from code, and say that a fast laptop hides problems a mid-range phone will show.
-
 **Hover on touch.** Hover styles should apply only where hover exists (`@media (hover: hover)`), so a tapped item on a phone doesn't stay highlighted.
 
-## 3. What not to report
+## 3. The focused checks
+
+Run each in turn, following its own instructions and the inventory from step 1. Finish one before starting the next:
+
+1. `reduced-motion`: with the setting on, movement stops and fades stay; scripts listen for the setting; nothing moves forever without a way to pause it.
+2. `motion-performance`: frame drops from properties that force layout or paint, and animations and listeners that keep working off screen or when idle.
+
+Collect their findings into this report rather than reporting per skill.
+
+## 4. What not to report
 
 - Durations, easing curves or effects the author chose on purpose, unless they cause one of the failures above. Then report the failure, not the taste: "this 300ms fade flickers when crossing the 4px gap between rows", not "300ms is too slow for hover".
 - Smoothing a hard cut with a crossfade or blur, unless asked.
 - "This would feel more alive with..." Adding motion is a different job; offer it only if the user asks for opportunities.
 
-## 4. Proposing changes
+## 5. Proposing changes
 
 When you do propose a change, give the exact values (property, duration, easing) and say what problem it fixes. Make changes one at a time and leave them uncommitted so the author can try each one and revert it. If the author tries a change and doesn't like it, revert it fully, including anything you bundled with it, and say what went back.
 
-## 5. Report
+## 6. Report
 
-Use the shape in `../audit/SKILL.md` when running inside an audit; otherwise: Serious (flicker, waiting, reduced motion ignored), Moderate (frame drops, off-screen work), Minor, Already good, and Not checked (real devices, especially a mid-range phone, for anything performance-related).
+Use the shape in `../audit/SKILL.md` when running inside an audit; otherwise: Serious (flicker, waiting, and what the focused checks mark serious), Moderate (content moving under the pointer, and what the focused checks mark moderate), Minor (hover that sticks on touch), Already good, and Not checked (real devices, especially a mid-range phone, for anything performance-related).

@@ -10,9 +10,9 @@ One command that runs every skill in this plugin and reports back once. The indi
 | Skill | What it covers |
 |---|---|
 | `layout-check` | Every width from 320px to 2560px with the real content: no sideways scroll, nothing overlapping, columns that line up |
-| `accessibility-audit` | WCAG 2.2 AA: automated scan of every page in every theme and text size, then `contrast-check` (palette contrast, selected text included), `keyboard-pass` (a real keyboard pass), `semantic-html` and `target-size` in turn. Reflow and reduced motion come from `layout-check` and `motion-review` |
-| `motion-review` | Whether each animation has a reason, works with reduced motion, doesn't flicker, and never makes someone wait |
-| `typesetting` | How the type is set: measure, leading, letter-spacing, tabular figures, faked bold or italic, justification, and the marks (curly quotes, dashes, ×, −, …, non-breaking spaces, hanging punctuation) |
+| `accessibility-audit` | WCAG 2.2 AA: automated scan of every page in every theme and text size, then `contrast-check` (palette contrast, selected text included), `keyboard-pass` (a real keyboard pass), `semantic-html` and `target-size` in turn. Reflow comes from `layout-check` and reduced motion from `reduced-motion` |
+| `motion-review` | Whether each animation flickers, moves content under the pointer or makes someone wait, then `reduced-motion` (the setting, and motion that never stops) and `motion-performance` (dropped frames, work off screen) in turn |
+| `typesetting` | How the type is set: measure, leading, letter-spacing, justification and paragraphs, then `typographic-marks` (curly quotes, dashes, ×, −, …, non-breaking spaces, hanging punctuation) and `font-features` (tabular figures, faked bold or italic, kerning and ligatures) in turn |
 | `prune` | Unused pages, components, assets, fonts, exports and packages, code that never runs, and tests that never run or test code that's gone |
 | `performance-audit` | Measuring what each page downloads, once pruned, and what's loaded that shouldn't be |
 | `security-audit` | Dependency advisories, lockfile drift, headers and CSP, secrets, private pages |
@@ -56,8 +56,8 @@ Run each picked check in this order, following its own instructions. Layout come
 
 1. `layout-check`
 2. `accessibility-audit`, which runs `contrast-check`, `keyboard-pass`, `semantic-html` and `target-size` itself. File their findings under `Accessibility`
-3. `motion-review`
-4. `typesetting`
+3. `motion-review`, which runs `reduced-motion` and `motion-performance` itself. File their findings under `Motion`
+4. `typesetting`, which runs `typographic-marks` and `font-features` itself. File their findings under `Typesetting`
 5. `prune`
 6. `performance-audit`
 7. `security-audit`

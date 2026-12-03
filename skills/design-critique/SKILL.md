@@ -7,7 +7,7 @@ description: "Critique the visual and interaction design of a website's rendered
 
 Look at a site the way a careful designer would, and suggest the few changes that would make it better. A critique gives **suggestions**, not failures: nothing here is broken, and the author is free to turn every one down. Problems that fail someone (contrast below AA, overflow, flicker) belong to `contrast-check`, `layout-check` and `motion-review`; when you notice one, name it and point there.
 
-How type is *set* (measure, leading, letter-spacing, figures, faked styles, justification, quotes and dashes) mostly has a right answer, so it belongs to `typesetting`, a check of its own. On its own, a critique runs `typesetting` first, following that skill's instructions, and adds its findings to the report as problems, ahead of the suggestions. Inside `audit`, `typesetting` has already run, so don't run it again. Either way, the critique's own typography lenses are only the ones left in `design-fundamentals.md`: the scale and restraint.
+How type is *set* (measure, leading, letter-spacing, figures, faked styles, justification, quotes and dashes) mostly has a right answer, so it belongs to `typesetting`, a check of its own, with `typographic-marks` and `font-features` under it. On its own, a critique runs `typesetting` first, following that skill's instructions, and adds its findings to the report as problems, ahead of the suggestions. Inside `audit`, `typesetting` has already run, so don't run it again. Either way, the critique's own typography lenses are only the ones left in `design-fundamentals.md`: the scale and restraint.
 
 ## Order of authority
 

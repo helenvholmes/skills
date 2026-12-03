@@ -88,7 +88,7 @@ Source: Kathy Sierra, [*Badass: Making Users Awesome*](https://www.oreilly.com/l
 
 ## Punctuation set properly
 
-How the marks are set (dashes, curly quotes and apostrophes, real symbols, non-breaking spaces, hanging punctuation) is checked by `typesetting`, under "Marks" in `../../typesetting/references/rules.md`, because those have a right answer and `audit` runs that check on every site. A copy review that notices a wrong mark names it and points there.
+How the marks are set (dashes, curly quotes and apostrophes, real symbols, non-breaking spaces, hanging punctuation) is checked by `typographic-marks`, which `typesetting` runs, because those have a right answer and `audit` runs that check on every site. A copy review that notices a wrong mark names it and points there.
 
 ## Consistent style
 

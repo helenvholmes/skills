@@ -1,6 +1,6 @@
 ---
 name: accessibility-audit
-description: "Audit a whole website against WCAG 2.2 AA the way a careful human tester would — an automated axe scan of every page in every theme and colour scheme and the browser's default text size, then the focused checks in turn: contrast-check (the palette, states and selected text), keyboard-pass (a real Tab-key pass), semantic-html (the right element for each job) and target-size (24×24 CSS px), with reflow and reduced motion from layout-check and motion-review. Use this when the user asks for a full accessibility or a11y audit, WCAG or ADA compliance, or \"is this accessible?\". For one area (just contrast, just the keyboard), use that skill directly."
+description: "Audit a whole website against WCAG 2.2 AA the way a careful human tester would — an automated axe scan of every page in every theme and colour scheme and the browser's default text size, then the focused checks in turn: contrast-check (the palette, states and selected text), keyboard-pass (a real Tab-key pass), semantic-html (the right element for each job) and target-size (24×24 CSS px), with reflow from layout-check and reduced motion from reduced-motion. Use this when the user asks for a full accessibility or a11y audit, WCAG or ADA compliance, or \"is this accessible?\". For one area (just contrast, just the keyboard), use that skill directly."
 ---
 
 # Accessibility audit
@@ -45,7 +45,7 @@ Run each of these in turn, following its own instructions and the map from step 
 Two more WCAG checks belong to skills that own them. Inside an `audit` that picked those skills, leave these to them; otherwise do the short version here:
 
 - **Reflow at 320px** (WCAG 1.4.10): `layout-check` sweeps 320px with everything else. Without it, check at least 320px wide: nothing scrolls sideways, nothing is cut off.
-- **Reduced motion**: `motion-review`. Without it, turn on reduced-motion emulation and walk the site: movement, scaling and infinite animations stop, and fades can stay. If your browser tool can't emulate it, review the `prefers-reduced-motion` queries and every script that animates, and say under "Not checked" that it was reviewed in code, not watched.
+- **Reduced motion**: `reduced-motion`, which `motion-review` runs. Without either, run `reduced-motion` yourself; if that skill isn't installed, turn on reduced-motion emulation and walk the site: movement, scaling and infinite animations stop, and fades can stay. If your browser tool can't emulate it, review the `prefers-reduced-motion` queries and every script that animates, and say under "Not checked" that it was reviewed in code, not watched.
 
 Collect the findings from every step into one report rather than reporting per skill.
 
