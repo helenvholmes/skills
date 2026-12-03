@@ -1,13 +1,13 @@
 ---
 name: social-preview
-description: Get a website ready to be shared and saved — the Open Graph and X card tags every page needs, a share image (1200×630), drafted in a few directions for the author to pick and made from the site's own design, that still reads when a feed shrinks it to a phone column or a chat app crops it to a square, a check of what a link-preview crawler actually sees, including the image's real size, and the site's icons (favicon, apple-touch-icon, web app manifest, maskable icon, theme-color). Use this whenever someone asks about social previews, link previews, share cards, unfurls, OG tags or og:image, Twitter/X cards, "what shows up when I paste my link", favicons or app icons, a launch or announcement, wants a new or different share image, or why a shared link shows no picture, the wrong picture or an old one.
+description: Get a website ready to be shared — the Open Graph and X card tags every page needs, a share image (1200×630), drafted in a few directions for the author to pick and made from the site's own design, that still reads when a feed shrinks it to a phone column or a chat app crops it to a square, a check of what a link-preview crawler actually sees, including the image's real size. Use this whenever someone asks about social previews, link previews, share cards, unfurls, OG tags or og:image, Twitter/X cards, "what shows up when I paste my link", a launch or announcement, wants a new or different share image, or why a shared link shows no picture, the wrong picture or an old one.
 ---
 
 # Social preview
 
 When someone pastes a link into a post, a chat or a Slack channel, a crawler fetches the page and builds a card from its tags: a title, a line of description, the domain and an image. That card is often the first thing anyone sees of the site, and it's made by a robot that doesn't run JavaScript, doesn't wait, and caches what it saw for days. This skill makes sure the robot finds the right things, and that the image survives the sizes it's actually shown at.
 
-Profile pictures, banners, post templates and store graphics belong to `social-kit`; logo files and a press page to `press-kit`. Sizes for every platform, with how sure each one is, are in `../social-kit/references/sizes.md`.
+The favicon and other site icons belong to `site-icons`; profile pictures, banners, post templates and store graphics to `social-kit`; logo files and a press page to `press-kit`. Sizes for every platform, with how sure each one is, are in `../social-kit/references/sizes.md`.
 
 Read `../audit/references/principles.md` first if it's there. Two of its rules shape this skill: the author's design decisions stand (the card is built from their palette and type, not a new look), and nothing changes until the author picks it.
 
@@ -73,26 +73,7 @@ Drafting is done when the author has picked one, or asked for a mix. Then finish
 
 For sites with many pages, one card per page beats one for the whole site: generate them at build time from each page's title (a template rendered by a headless browser, or the framework's own image route), falling back to the site card for pages without one.
 
-## 5. Site icons
-
-The other picture of the site people see: in the tab, in bookmarks, on a phone's home screen, in a feed reader. Run `scripts/check-icons.mjs` on the home page, as served:
-
-```bash
-node scripts/check-icons.mjs https://example.com/
-node scripts/check-icons.mjs dist/index.html
-```
-
-It reads the icon links, `/favicon.ico`, the web app manifest and `theme-color`, fetches each icon and reads its real size. What a site needs:
-
-- **`favicon.svg`**, linked with `<link rel="icon" type="image/svg+xml">`, square, with a `@media (prefers-color-scheme: dark)` style inside if the mark would vanish on a dark tab bar. Draw it for 16px: the symbol, not the wordmark, with detail thickened or dropped.
-- **`/favicon.ico`** with 32px (and 16px) in it, served whether or not it's linked: old browsers, feed readers and crawlers request it regardless.
-- **`apple-touch-icon.png`**, 180×180 and opaque: iOS shows transparent pixels as black. Draw it square; iOS rounds the corners.
-- **A web app manifest** only if the site should install or be saved to an Android home screen: 192 and 512 icons, plus a separate 512 icon with `"purpose": "maskable"` whose mark sits inside the central 80% circle. Check it with `../social-kit/scripts/safe-zones.mjs icon.png out.html --preset maskable`.
-- **`theme-color`**, once per theme with `media="(prefers-color-scheme: …)"`, matching the site's own background or header.
-
-Make the PNGs from the SVG with `../social-kit/scripts/render.mjs icon.svg apple-touch-icon.png --size 180x180`, after giving the SVG a solid background for the opaque ones.
-
-## 6. After shipping: caches
+## 5. After shipping: caches
 
 Platforms cache a page's card for days, sometimes weeks, so a fixed tag doesn't fix links already shared. Tell the author:
 
@@ -100,8 +81,8 @@ Platforms cache a page's card for days, sometimes weeks, so a fixed tag doesn't 
 - Other platforms have no refresh button. A new image filename (`og-image-2.png`) makes every platform fetch it fresh for new shares; changing the bytes behind the same URL may not.
 - Test with a real share in a private message to yourself before announcing anything.
 
-## 7. Report and fix
+## 6. Report and fix
 
-Inside `audit`, these are findings under `Basics`, in the shape in `../audit/SKILL.md`: no share image, a broken or relative image URL, or tags missing so the card falls back to nothing are **moderate** (every share of the site looks broken), as is no favicon at all; the rest, icons included, are **minor**. Give the image's crops as the finding's `image` (a screenshot of the preview-crops page), and once fixed, the same crops as `after`. On its own, use the same headings: Serious, Moderate, Minor, Already good, Not checked. Under "Not checked", list the platforms you couldn't see a real share on.
+Inside `audit`, these are findings under `Basics`, in the shape in `../audit/SKILL.md`: no share image, a broken or relative image URL, or tags missing so the card falls back to nothing are **moderate** (every share of the site looks broken); the rest are **minor**. Give the image's crops as the finding's `image` (a screenshot of the preview-crops page), and once fixed, the same crops as `after`. On its own, use the same headings: Serious, Moderate, Minor, Already good, Not checked. Under "Not checked", list the platforms you couldn't see a real share on.
 
 Change nothing until the author picks. Make each fix on its own: tags in one change, the image in another, so either can be reverted. Never commit or push unless asked.

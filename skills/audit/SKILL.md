@@ -17,7 +17,7 @@ One command that runs every skill in this plugin and reports back once. The indi
 | `performance-audit` | Measuring what each page downloads, once pruned, and what's loaded that shouldn't be |
 | `security-audit` | Dependency advisories, lockfile drift, headers and CSP, secrets, private pages |
 | `anonymize-data` | Real client data on public pages: people's names, faces and emails, customer records and figures in screenshots, internal URLs, NDA'd work, metadata and filenames. On its own it builds a separate page to accept or reject each anonymizing recommendation |
-| Basics sweep | Favicon, 404 page, and link previews checked the way `social-preview` does |
+| Basics sweep | Site icons checked the way `site-icons` does, the 404 page, and link previews checked the way `social-preview` does |
 | `copywriting` | Weighted suggestions on the words: headlines, calls to action, link and button text, against the author's voice first |
 | `case-study-review` | Weighted suggestions on portfolio case studies, read the way a hiring manager reads them. Only when the site has case studies |
 | `design-critique` | Weighted suggestions, not failures: hierarchy, spacing, type, grids, colour and detail, judged against the author's taste first |
@@ -82,7 +82,7 @@ A refused command, a tool that won't install, a script that errors or a check th
 
 Sweep every page for the basics: small things no single check owns, and easy to ship without because nothing breaks. File these findings under `Basics`.
 
-- **Favicon.** Every page links one (`<link rel="icon">`), the file it points to loads, and it reads at 16px on both light and dark browser tabs. An SVG favicon with an `apple-touch-icon` PNG (180×180, no transparency) covers today's browsers and phones' home screens. Without a link, browsers request `/favicon.ico` and log a 404, so either link one or serve that path. Pages that are separate sites (examples, demos) can have their own icon or none; don't give them the main site's. Run `social-preview`'s `check-icons.mjs` on the home page for the full set (favicon, `/favicon.ico`, apple-touch-icon, manifest, theme-color) with each file's real size.
+- **Site icons.** Follow `site-icons` steps 1 and 2: run its `check-icons.mjs` on the home page for the favicon, `/favicon.ico`, apple-touch-icon, manifest and theme-color with each file's real size, and check every page links the same icon. File what it finds here, under `Basics`.
 - **404 page.** Request a path that doesn't exist (`/this-page-does-not-exist`) and check three things: the server answers with status 404, not 200 (a "soft 404" gets indexed by search engines as a real page); the page is the site's own, with its nav or at least its name and a link home, not the host's or framework's default; and it uses the same layout, fonts and theme as the rest of the site. A single-page site needs one too, since any mistyped or old link lands there.
 - **Link previews.** Every page someone might share has Open Graph and X card tags in the HTML the server sends, and a share image that loads and still reads at phone-feed size and as a square thumbnail. Follow `social-preview` steps 2 and 3: run its `check-preview.mjs` on each page and look at the image with `preview-crops.mjs`. File what it finds here, under `Basics`.
 

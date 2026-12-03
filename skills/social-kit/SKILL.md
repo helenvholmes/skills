@@ -7,7 +7,7 @@ description: Make the images a brand needs beyond its own website — profile pi
 
 A brand turns up in a dozen places it doesn't control: a circle on X, a strip across a LinkedIn page, a tile in an Instagram grid, an icon on a phone. Each crops, covers and shrinks the image differently, and each publishes its sizes somewhere different, if at all. This skill makes the set a brand actually needs, from the brand's own design, and checks each image the way its platform shows it.
 
-Link previews (`og:image`) and site icons belong to `social-preview`; run that for the website itself. Logo files and a press page belong to `press-kit`. This skill reuses both where they overlap rather than making the same file twice.
+Link previews (`og:image`) belong to `social-preview` and the favicon and other site icons to `site-icons`; run those for the website itself. Logo files and a press page belong to `press-kit`. This skill reuses both where they overlap rather than making the same file twice.
 
 Read `../audit/references/principles.md` first if it's there. The rules that shape this skill: the author's design decisions stand (every image uses their palette, type and marks, not a new look), facts come from the author, and nothing is made or changed until the author picks it.
 
