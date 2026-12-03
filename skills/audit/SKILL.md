@@ -15,7 +15,7 @@ One command that runs every skill in this plugin and reports back once. The indi
 | `typesetting` | How the type is set: measure, leading, letter-spacing, justification and paragraphs, then `typographic-marks` (curly quotes, dashes, ×, −, …, non-breaking spaces, hanging punctuation) and `font-features` (tabular figures, faked bold or italic, kerning and ligatures) in turn |
 | `prune` | Unused pages, components, assets, fonts, exports and packages, code that never runs, and tests that never run or test code that's gone |
 | `performance-audit` | Measuring what each page downloads, once pruned, and what's loaded that shouldn't be |
-| `security-audit` | Dependency advisories, lockfile drift, headers and CSP, secrets, private pages |
+| `security-audit` | Unused risky features and what visitors can touch, then `dependency-audit` (advisories, lockfile drift), `security-headers` (headers and CSP), `secrets-scan` and `private-pages` in turn |
 | `anonymize-data` | Real client data on public pages: people's names, faces and emails, customer records and figures in screenshots, internal URLs, NDA'd work, metadata and filenames. On its own it builds a separate page to accept or reject each anonymizing recommendation |
 | Basics sweep | Site icons checked the way `site-icons` does, the 404 page, and link previews checked the way `social-preview` does |
 | `copywriting` | Weighted suggestions on the words: headlines, calls to action, link and button text, against the author's voice first |
@@ -60,7 +60,7 @@ Run each picked check in this order, following its own instructions. Layout come
 4. `typesetting`, which runs `typographic-marks` and `font-features` itself. File their findings under `Typesetting`
 5. `prune`
 6. `performance-audit`
-7. `security-audit`
+7. `security-audit`, which runs `dependency-audit`, `security-headers`, `secrets-scan` and `private-pages` itself. File their findings under `Security`
 8. `anonymize-data`, filing its findings under `Client data` in this report, each with its recommendation in `fix` and the reason in `why`. Inside an audit it only reports; anonymizing waits for step 4 like every other fix
 9. The basics sweep, below
 10. `copywriting`, reviewing (its step 2b), not writing. File each suggestion under `Copy` with a `weight`, its fundamental as the `basis`, the line quoted in `body` and the rewrite in `fix`. Don't ask its own question; the audit asks once at the end

@@ -37,7 +37,7 @@ Then read the case studies and about page to learn **who the clients are**: empl
 
 | Kind | Examples | Usual severity |
 |---|---|---|
-| **Credentials** | An API key, token, password or session URL visible in a screenshot or recording | Serious, and it needs revoking, not just hiding (see `security-audit`) |
+| **Credentials** | An API key, token, password or session URL visible in a screenshot or recording | Serious, and it needs revoking, not just hiding (see `secrets-scan`) |
 | **Real people's personal data** | Names, emails, phone numbers, addresses, usernames and handles, faces and avatars, signatures, in a product screenshot, a chat, a comment thread or a user-research quote | Serious |
 | **Customer and business data** | Account names, order or transaction rows, amounts, IDs, health or financial records, private messages, revenue, metrics and growth figures the client never published | Serious |
 | **Unreleased or confidential work** | Roadmaps, features that never launched, codenames, internal strategy decks | Serious if under NDA; otherwise the author's call |

@@ -38,12 +38,23 @@ The skills indented under `accessibility-audit`, `motion-review` and `typesettin
 
 ### Code and data
 
-| Skill | What it checks |
-|---|---|
-| [`prune`](skills/prune/SKILL.md) | What the project no longer uses: unused pages, components, assets, fonts, exports and packages, code that never runs (found by reading and by coverage), and tests that never run or test code that's gone. Removes only what you pick, with redirects for old pages. |
-| [`performance-audit`](skills/performance-audit/SKILL.md) | Runs `prune` first, then measures what each page downloads and what loads where it shouldn't |
-| [`security-audit`](skills/security-audit/SKILL.md) | Production dependency advisories, lockfile drift and whether the lockfile installs cleanly on your host, unused risky features, headers and CSP, secrets, private pages |
-| [`anonymize-data`](skills/anonymize-data/SKILL.md) | Real client data anywhere a stranger can reach it: people's names, emails and faces, customer records and figures in screenshots, internal URLs and tool names, unreleased or NDA'd work, plus metadata, filenames, video frames and PDFs. On its own it builds a separate report page with every anonymizing recommendation and why; you accept or reject each one, add a note, and copy a prompt back. It applies what you accept with consistent fictional stand-ins, replacing the files themselves (and every resized copy) rather than blurring them in the page, says what it can't reach (git history and caches), and saves your decisions to a private file in `~/.claude/anonymize-data/` so the next run doesn't ask again. |
+<table>
+<thead>
+<tr><th colspan="2">Skill</th><th>What it checks</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="2"><a href="skills/prune/SKILL.md"><code>prune</code></a></td><td>What the project no longer uses: unused pages, components, assets, fonts, exports and packages, code that never runs (found by reading and by coverage), and tests that never run or test code that's gone. Removes only what you pick, with redirects for old pages.</td></tr>
+<tr><td colspan="2"><a href="skills/performance-audit/SKILL.md"><code>performance-audit</code></a></td><td>Runs <code>prune</code> first, then measures what each page downloads and what loads where it shouldn't</td></tr>
+<tr><td colspan="2"><a href="skills/security-audit/SKILL.md"><code>security-audit</code></a></td><td>Unused risky features, forms and user input, inline HTML and third-party scripts, then the four focused checks below, one at a time.</td></tr>
+<tr><td></td><td><a href="skills/dependency-audit/SKILL.md"><code>dependency-audit</code></a></td><td>Production advisories, ranked by whether the site uses the affected feature, and a lockfile that's committed, in step with <code>package.json</code> and installs cleanly on your host.</td></tr>
+<tr><td></td><td><a href="skills/security-headers/SKILL.md"><code>security-headers</code></a></td><td>What the live site sends: a Content-Security-Policy every page still works with, <code>frame-ancestors</code>, nosniff, Referrer-Policy and HSTS.</td></tr>
+<tr><td></td><td><a href="skills/secrets-scan/SKILL.md"><code>secrets-scan</code></a></td><td>Keys, tokens and passwords in the working tree, the git history and the browser bundle, and which to revoke rather than just delete.</td></tr>
+<tr><td></td><td><a href="skills/private-pages/SKILL.md"><code>private-pages</code></a></td><td>Pages with personal information kept out of search and the sitemap, and closed to anyone without real, server-checked access.</td></tr>
+<tr><td colspan="2"><a href="skills/anonymize-data/SKILL.md"><code>anonymize-data</code></a></td><td>Real client data anywhere a stranger can reach it: people's names, emails and faces, customer records and figures in screenshots, internal URLs and tool names, unreleased or NDA'd work, plus metadata, filenames, video frames and PDFs. On its own it builds a separate report page with every anonymizing recommendation and why; you accept or reject each one, add a note, and copy a prompt back. It applies what you accept with consistent fictional stand-ins, replacing the files themselves (and every resized copy) rather than blurring them in the page, says what it can't reach (git history and caches), and saves your decisions to a private file in <code>~/.claude/anonymize-data/</code> so the next run doesn't ask again.</td></tr>
+</tbody>
+</table>
+
+The four indented under `security-audit` run inside it, and each also works on its own.
 
 ### Reviews
 
