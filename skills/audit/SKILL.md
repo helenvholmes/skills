@@ -16,7 +16,7 @@ One command that runs every skill in this plugin and reports back once. The indi
 | `prune` | Unused pages, components, assets, fonts, exports and packages, code that never runs, and tests that never run or test code that's gone |
 | `performance-audit` | Measuring what each page downloads, once pruned, then `bundle-size`, `responsive-images` and `font-loading` in turn |
 | `security-audit` | Unused risky features and what visitors can touch, then `dependency-audit` (advisories, lockfile drift), `security-headers` (headers and CSP), `secrets-scan` and `private-pages` in turn |
-| `anonymize-data` | Real client data on public pages: people's names, faces and emails, customer records and figures in screenshots, internal URLs, NDA'd work, metadata and filenames. On its own it builds a separate page to accept or reject each anonymizing recommendation |
+| `anonymize-data` | Real client data on public pages: people's names, faces and emails, customer records and figures in screenshots, internal URLs, NDA'd work, metadata and filenames, through `anonymize-text` and `anonymize-images` in turn. On its own it builds a separate page to accept or reject each anonymizing recommendation |
 | Basics sweep | Site icons checked the way `site-icons` does, the 404 page, and link previews checked the way `social-preview` does |
 | `copywriting` | Weighted suggestions on the words: headlines, calls to action, link and button text, against the author's voice first |
 | `case-study-review` | Weighted suggestions on portfolio case studies, read the way a hiring manager reads them. Only when the site has case studies |
@@ -61,7 +61,7 @@ Run each picked check in this order, following its own instructions. Layout come
 5. `prune`
 6. `performance-audit`, which runs `bundle-size`, `responsive-images` and `font-loading` itself. File their findings under `Performance`
 7. `security-audit`, which runs `dependency-audit`, `security-headers`, `secrets-scan` and `private-pages` itself. File their findings under `Security`
-8. `anonymize-data`, filing its findings under `Client data` in this report, each with its recommendation in `fix` and the reason in `why`. Inside an audit it only reports; anonymizing waits for step 4 like every other fix
+8. `anonymize-data`, which runs `anonymize-text` and `anonymize-images` itself, filing its findings under `Client data` in this report, each with its recommendation in `fix` and the reason in `why`. Inside an audit it only reports; anonymizing waits for step 4 like every other fix
 9. The basics sweep, below
 10. `copywriting`, reviewing (its step 2b), not writing. File each suggestion under `Copy` with a `weight`, its fundamental as the `basis`, the line quoted in `body` and the rewrite in `fix`. Don't ask its own question; the audit asks once at the end
 11. `case-study-review`, on each case study, if the site has any. File each suggestion under `Case studies` the same way, with the part of the story it's about as the `basis`: `Lovin: problem before solution` when the goal is getting hired, `Clients: results` when it's contracting work (`case-study-review` has both checklists). Use the goal asked in step 1 and don't ask `case-study-review`'s own question; the audit asks once at the end. With no case studies, mark it skipped: "No case studies on this site"
