@@ -86,7 +86,7 @@ For when a site and its brand go out into the world. These make things rather th
 
 ### Thinking
 
-For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. Run them in order, or on their own. They aren't part of `audit`.
+For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. They run as one chain, each handing off to the next, and end in a single write-up per problem: the decision, the rules you're keeping, what would have to be true, and the final paragraph. They aren't part of `audit`.
 
 | Skill | What it does |
 |---|---|

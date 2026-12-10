@@ -32,4 +32,10 @@ A general way to stress-test an idea. It doesn't assume you're building a produc
 - Use plain language rather than product or startup jargon unless the idea really is a product.
 - Your attacks and suggestions are yours. Don't record them as the person's views.
 
-Comes after `why-this` and before `outside-read`.
+## What comes next
+
+This is the middle of the chain `why-this` → `what-would-have-to-be-true` → `outside-read`. If `why-this` hasn't run for this problem, run it first, briefly. After the summary, move straight into `outside-read`. Don't stop to ask whether to continue; stop only if the person says so.
+
+A bigger question found along the way (see Rules) is part of the same problem: run it here and keep it in the same write-up. A genuinely different problem gets its own chain and its own write-up.
+
+If the person stops here, write up the problem now with what you have, as described in `outside-read`.

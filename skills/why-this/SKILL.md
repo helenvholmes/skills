@@ -28,4 +28,8 @@ Find out what the person actually wants from an idea, so later testing aims at t
 - If the person corrects your read, take the correction and carry on from it.
 - The idea can be about feelings or a person, not just a plan. Reflect what they say; don't offer explanations of why they feel it.
 
-Chains well into `what-would-have-to-be-true`, which uses the root want found here.
+## What comes next
+
+This is the first of three skills that run as one chain: `why-this` → `what-would-have-to-be-true` → `outside-read`. After the summary, move straight into `what-would-have-to-be-true`, carrying the root want with you. Don't stop to ask whether to continue; just say you're moving on, and stop only if the person says so.
+
+The chain ends in one saved write-up for this problem, described in `outside-read`. If the person stops here, write that up now with what you have.
