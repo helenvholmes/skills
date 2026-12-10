@@ -91,8 +91,8 @@ For thinking an idea through before you commit to it. They don't assume you're s
 | Skill | What it does |
 |---|---|
 | [`why-this`](skills/why-this/SKILL.md) | Asks why you want the idea, up to five times, one question at a time, to find the want underneath. Then asks whether you'd still want the idea if you got that some other way, and names a few other routes to it. |
-| [`what-would-have-to-be-true`](skills/what-would-have-to-be-true/SKILL.md) | Makes the best case for the idea, lists what would have to be true for it to work and has you rate each one as known, believed or hoped. Then argues hard against the riskiest few, runs a quick pre-mortem and designs the cheapest test, with what result means continue or stop. |
-| [`outside-read`](skills/outside-read/SKILL.md) | Has you write a one-paragraph pitch and hands only that paragraph to a fresh reader who hasn't seen your reasoning. Compares what they understood with what you meant. |
+| [`what-would-have-to-be-true`](skills/what-would-have-to-be-true/SKILL.md) | Makes the best case for the idea, lists what would have to be true for it to work and has you rate each one as known, believed or hoped. Then argues hard against the riskiest few, runs a quick pre-mortem and designs the cheapest test, with what result means continue or stop. Ratings can go one at a time by voice. |
+| [`outside-read`](skills/outside-read/SKILL.md) | Has you write a one-paragraph pitch and hands only that paragraph to a fresh reader who hasn't seen your reasoning. Compares what they understood with what you meant, then revises and runs a second fresh read to catch anything the revision broke. |
 
 ## The report
 

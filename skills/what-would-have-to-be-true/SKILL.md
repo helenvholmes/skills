@@ -15,14 +15,15 @@ A general way to stress-test an idea. It doesn't assume you're building a produc
    - the person (time, energy, skills, money, follow-through)
    - other people (they want it, show up, respond, pay, agree)
    - the world (cost, timing, rules, logistics)
-4. **Rate.** Ask the person to mark each condition as *known*, *believe* or *hoping*, and say how bad it would be if it's wrong. Don't rate for them.
-5. **Attack.** Pick the two or three riskiest conditions (hoping plus bad-if-wrong) and argue against each as a sharp, specific skeptic. Don't soften it. Then do a quick pre-mortem: "A year from now this quietly fizzled. What's the most likely reason?"
+4. **Rate.** Ask the person to mark each condition as *known*, *believe*, *hoping* or *not known*, and say how bad it would be if it's wrong. Don't rate for them. In text, the full list at once is fine. By voice, or if they seem overloaded, go one condition at a time. If they already answered a condition earlier in the conversation, use that and say so instead of asking again.
+5. **Attack.** Pick the two or three riskiest conditions (hoping or not known, plus bad-if-wrong) and argue against each as a sharp, specific skeptic. Don't soften it. Then do a quick pre-mortem: "A year from now this quietly fizzled. What's the most likely reason?"
 6. **Cheapest test.** For the riskiest condition, propose the cheapest, fastest way to find out: a conversation, a fake signup, a one-weekend trial, looking up a real number. Aim for under a week and almost no money. Say up front which result means continue and which means stop or change course.
 7. **Summary:** the idea, the riskiest conditions, the test, and the continue or stop criteria.
 
 ## Rules
 
-- Wherever you need the person's input, ask one question at a time.
+- Wherever you need the person's input, ask one question at a time. After presenting the attacks, ask which one hit hardest before moving on, rather than asking about all of them at once.
+- If the conditions show the idea is really a bigger question (e.g. "should I wait for him?" turns out to be "can what I want and what I'm drawn to coexist?"), offer to run the skill on that one too.
 - Use plain language rather than product or startup jargon unless the idea really is a product.
 - Your attacks and suggestions are yours. Don't record them as the person's views.
 

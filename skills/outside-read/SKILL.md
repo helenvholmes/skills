@@ -11,15 +11,18 @@ Check whether an idea still holds up for someone who hasn't heard any of the rea
 
 1. **Pitch.** Help the person write one paragraph of at most 120 words covering what the idea is, who it's for (even if that's just them), and why now. Keep their words. Tighten them, but don't add anything.
 2. **Fresh reader.** Start a fresh subagent (the Agent tool, general-purpose) and give it ONLY the paragraph, with nothing from the conversation. Prompt:
-   > Read this as a smart stranger. (1) Say back in two sentences what this is and who it's for. (2) What's the first question you'd ask? (3) What's the most likely reason it doesn't work? (4) What's genuinely interesting about it?
+   > Read this as a smart stranger. (1) Say back in two sentences what this is and who it's for. (2) What's the first question you'd ask? (3) What's the most likely reason it doesn't work, including anything that contradicts itself? (4) What's genuinely interesting about it?
 
    If no subagent tool is available, give the person that prompt and the paragraph, and ask them to paste both into a new chat.
-3. **Compare.** Set the reader's two-sentence read-back against what the person meant. Name the gaps: things they think are obvious that didn't make it into the paragraph, and places the reader got it wrong.
-4. **Rerun.** Offer to revise the paragraph and run the outside read once more.
+3. **Compare.** Set the reader's two-sentence read-back against what the person meant. Name the gaps: things they think are obvious that didn't make it into the paragraph, and places the reader got it wrong. Then go through the reader's flags one at a time, asking the person about each before moving to the next.
+4. **Revise and rerun.** Revise the paragraph with the person, then run a second fresh reader (a new subagent, not the first one) on the new version. This is part of the skill, not optional: a second read often catches a contradiction the revision introduced. Stop after the second read unless the person asks for more.
+5. **Final version.** Show the finished paragraph in full.
 
 ## Rules
 
 - Never summarize the conversation into the subagent's prompt. Send only the paragraph and the fixed prompt above.
 - Report the reader's answers faithfully, including the harsh ones.
+- The person decides what the paragraph says. If they reject a reader's suggestion, find a wording that keeps their meaning and resolves the flag, rather than pressing the suggestion.
+- By voice, give the reader's answers one at a time.
 
 Usually comes last, after `why-this` and `what-would-have-to-be-true`.
