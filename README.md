@@ -84,6 +84,16 @@ For when a site and its brand go out into the world. These make things rather th
 | [`social-kit`](skills/social-kit/SKILL.md) | Makes the images a brand needs on platforms it doesn't control: profile pictures and banners, post, story and carousel templates, App Store and Google Play graphics, Product Hunt, GitHub, email headers and call backgrounds. Asks which platforms first, builds each from the site's own design as an HTML template, renders it at the platform's size (refusing if a font didn't load), and shows it against that platform's crops, covering UI and real display sizes. Every size is in [`sizes.md`](skills/social-kit/references/sizes.md), dated, and marked official or guide. |
 | [`press-kit`](skills/press-kit/SKILL.md) | Puts together a press kit: the logo suite (each lockup in full colour, black and white, as SVG, PDF and transparent PNG, named so anyone can find the right one), a brand sheet with clear space, minimum size, colours and misuse, screenshots, headshots and credits, boilerplate and fact sheet, and a `/press` page with one download. Checks the folder for gaps and for files that will break for someone else (live text in an SVG, a logo PNG with a background, font files that can't be shared). |
 
+### Thinking
+
+For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. Run them in order, or on their own. They aren't part of `audit`.
+
+| Skill | What it does |
+|---|---|
+| [`why-this`](skills/why-this/SKILL.md) | Asks why you want the idea, up to five times, one question at a time, to find the want underneath. Then asks whether you'd still want the idea if you got that some other way, and names a few other routes to it. |
+| [`what-would-have-to-be-true`](skills/what-would-have-to-be-true/SKILL.md) | Makes the best case for the idea, lists what would have to be true for it to work and has you rate each one as known, believed or hoped. Then argues hard against the riskiest few, runs a quick pre-mortem and designs the cheapest test, with what result means continue or stop. |
+| [`outside-read`](skills/outside-read/SKILL.md) | Has you write a one-paragraph pitch and hands only that paragraph to a fresh reader who hasn't seen your reasoning. Compares what they understood with what you meant. |
+
 ## The report
 
 The report opens as a page: findings grouped by severity and collapsed to their titles until you open them, then the suggestions from the copy, case study and design reviews grouped by weight, real colour swatches for every contrast problem, filters by check, and boxes on each item to tick what you want fixed, or what you're leaving as it is on purpose, and copy the request back to Claude. In Claude it's published as a private Artifact; elsewhere it opens in your browser. The skill writes the findings as data (`skills/audit/references/report-format.md`) and `skills/audit/scripts/build-report.mjs` builds the page, so every report has the same shape.
