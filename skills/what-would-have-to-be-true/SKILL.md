@@ -18,7 +18,12 @@ A general way to stress-test an idea. It doesn't assume you're building a produc
 4. **Rate.** Ask the person to mark each condition as *known*, *believe*, *hoping* or *not known*, and say how bad it would be if it's wrong. Don't rate for them. In text, the full list at once is fine. By voice, or if they seem overloaded, go one condition at a time. If they already answered a condition earlier in the conversation, use that and say so instead of asking again.
 5. **Attack.** Pick the two or three riskiest conditions (hoping or not known, plus bad-if-wrong) and argue against each as a sharp, specific skeptic. Don't soften it. Then do a quick pre-mortem: "A year from now this quietly fizzled. What's the most likely reason?"
 6. **Cheapest test.** For the riskiest condition, propose the cheapest, fastest way to find out: a conversation, a fake signup, a one-weekend trial, looking up a real number. Aim for under a week and almost no money. Say up front which result means continue and which means stop or change course.
-7. **Summary:** the idea, the riskiest conditions, the test, and the continue or stop criteria.
+7. **Rules and requests.** If the plan includes boundaries or anything that depends on other people, sort each part into one of two kinds and say which is which:
+   - a *rule*: something the person does themselves, which works whatever anyone else does ("if it comes up, I say once that I'm not discussing it, then I leave")
+   - a *request*: something that only works if someone else agrees ("I want a say in who shares my room")
+
+   For each request, ask what the person will do if the answer is no, or if the other person agrees and doesn't follow through. That fallback should itself be a rule. Offer a middle option if their first fallback feels all-or-nothing to them.
+8. **Summary:** the idea, the riskiest conditions, the test, the continue or stop criteria, and the rules, requests and fallbacks if there are any.
 
 ## Rules
 
