@@ -94,6 +94,26 @@ For thinking an idea through before you commit to it. They don't assume you're s
 | [`what-would-have-to-be-true`](skills/what-would-have-to-be-true/SKILL.md) | Makes the best case for the idea, lists what would have to be true for it to work and has you rate each one as known, believed or hoped. Then argues hard against the riskiest few, runs a quick pre-mortem and designs the cheapest test, with what result means continue or stop. Ratings can go one at a time by voice. |
 | [`outside-read`](skills/outside-read/SKILL.md) | Has you write a one-paragraph pitch and hands only that paragraph to a fresh reader who hasn't seen your reasoning. Compares what they understood with what you meant, then revises and runs a second fresh read to catch anything the revision broke. |
 
+### Short-form video
+
+For the videos that go with a launch or a brand: TikTok, Instagram Reels and YouTube Shorts. These write and check videos rather than sites, so they aren't part of `audit`. The writing skills are adapted from [Vyral's content-skills](https://github.com/vyralcontent/content-skills) (MIT), with their product mentions taken out; `video-review` borrows its scorecard from Archive.com's [video-content-reviewer](https://github.com/archive-dot-com/creator-marketing-skills) and its breakdown from bradautomates' [video-content-analyzer](https://github.com/bradautomates/head-of-content) (both MIT). Credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+<table>
+<thead>
+<tr><th colspan="2">Skill</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="2"><a href="skills/video-review/SKILL.md"><code>video-review</code></a></td><td>Checks a finished video from the file before it's posted: the hook in the first three seconds on all three layers (what's seen, said and written), whether the body pays off the hook, pacing and dead air, whether it works on mute, text in the safe zone (with <code>social-kit</code>'s safe-zone page), sound levels, length and frame for the platform, and the caption and call to action. Scores each with timestamps, gives a verdict (post, post after small edits, re-edit, reshoot), puts fixes that don't need a re-record first, and can make the edits with ffmpeg. Its inspector needs only ffmpeg.</td></tr>
+<tr><td colspan="2"><a href="skills/short-form/SKILL.md"><code>short-form</code></a></td><td>The umbrella for writing short videos and carousels: picks a format, writes six to ten hooks across different archetypes, structures a script as hook, escalation, payoff and call to action, fits it to the platform, and critiques a draft for where viewers will leave. Hands off to the skills below for depth.</td></tr>
+<tr><td></td><td><a href="skills/hooks/SKILL.md"><code>hooks</code></a></td><td>The first one to three seconds: a batch of hooks across named archetypes, each with its first frame, spoken line and on-screen text, a pass/fail checklist, and the anti-patterns that lose people before the first cut.</td></tr>
+<tr><td></td><td><a href="skills/captions/SKILL.md"><code>captions</code></a></td><td>The text around the video: captions that earn saves and shares, on-screen text, hashtags, one call to action, the pinned comment, and a check for lines that read as engagement bait.</td></tr>
+<tr><td></td><td><a href="skills/video-ideas/SKILL.md"><code>video-ideas</code></a></td><td>Where ideas come from: content pillars, mining comments, search and competitors' outliers, turning one idea into several distinct videos, and the balance of evergreen and trend.</td></tr>
+<tr><td></td><td><a href="skills/tiktok/SKILL.md"><code>tiktok</code></a></td><td>TikTok specifically: how the For You page tests and ranks a video, completion by length, sounds, duets and stitches, and why a TikTok flopped.</td></tr>
+<tr><td></td><td><a href="skills/instagram-reels/SKILL.md"><code>instagram-reels</code></a></td><td>Reels specifically: sends per reach, Trial Reels, the originality rules (watermarks and reposts), the Edits app and reading Insights.</td></tr>
+<tr><td></td><td><a href="skills/youtube-shorts/SKILL.md"><code>youtube-shorts</code></a></td><td>Shorts specifically: the Shorts feed, how retention is counted, search and the shelf, monetization, and sending Shorts viewers to long videos.</td></tr>
+</tbody>
+</table>
+
 ## The report
 
 The report opens as a page: findings grouped by severity and collapsed to their titles until you open them, then the suggestions from the copy, case study and design reviews grouped by weight, real colour swatches for every contrast problem, filters by check, and boxes on each item to tick what you want fixed, or what you're leaving as it is on purpose, and copy the request back to Claude. In Claude it's published as a private Artifact; elsewhere it opens in your browser. The skill writes the findings as data (`skills/audit/references/report-format.md`) and `skills/audit/scripts/build-report.mjs` builds the page, so every report has the same shape.
@@ -131,6 +151,7 @@ Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own,
 
 - A browser Claude can drive (the Claude desktop app's built-in browser, Claude in Chrome, or Playwright) for the layout, accessibility and motion checks.
 - Node.js, for the colour scripts in `skills/contrast-check/scripts/`.
+- ffmpeg, for `video-review`.
 - The site running locally: a dev server, and ideally a production build.
 
 ## Scripts
@@ -170,6 +191,9 @@ node skills/social-kit/scripts/render.mjs logo.svg logo-2000.png --width 2000 --
 
 # An image against a platform's crops and covering UI (--list for every preset)
 node skills/social-kit/scripts/safe-zones.mjs x-header.png zones.html --preset x-header
+
+# Everything video-review looks at in a video: hook frames, cuts, silences, loudness, audio for a transcript
+skills/video-review/scripts/inspect-video.sh clip.mp4 /tmp/review
 
 # What a press kit folder has, what's missing, and what will break
 node skills/press-kit/scripts/check-kit.mjs public/press --palette "#c95e46,#1d1d1b"

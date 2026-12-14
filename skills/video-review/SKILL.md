@@ -1,0 +1,96 @@
+---
+name: video-review
+description: "Review a finished short-form video (TikTok, Instagram Reels, YouTube Shorts) before it's posted, from the file itself: the hook in the first three seconds on all three layers (what's seen, what's said, what's written), whether the video pays off what the hook promises, pacing and dead air, whether it works on mute, text inside the safe zone, sound, length and frame for the platform, and the caption and call to action. Scores each with timestamps, gives a verdict (post, post after small edits, re-edit, reshoot), and puts fixes that don't need a re-record first. Use whenever someone asks to check, review, critique or get feedback on a video, reel, TikTok or short before posting, asks \"is this good?\" or \"will this do well?\" about one, or wants to know whether they have to re-record."
+---
+
+# Video review
+
+Watch the video the way a stranger scrolling past would, then tell its maker, briefly, what will hold them and what to change before posting. The goal is a video that earns its first three seconds and pays them off, fixed with as little reshooting as possible.
+
+_The eight-dimension scorecard and verdict rules are adapted from Archive.com's [video-content-reviewer](https://github.com/archive-dot-com/creator-marketing-skills) (MIT), rewritten for reviewing your own video rather than a creator's brand deliverable; the hook, structure, delivery and CTA breakdown from bradautomates' [video-content-analyzer](https://github.com/bradautomates/head-of-content) (MIT), done locally with ffmpeg rather than an outside API. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)._
+
+## How to work
+
+Read `../audit/references/principles.md` first if it's there. The rules that matter most here: decisions they made on purpose are theirs, and every note rests on something you saw or measured.
+
+- **Fix in the edit before the camera.** Most problems in a finished video can be fixed without reshooting: trim the opening, move the best moment to the front, add or change on-screen text, captions, a cover, the caption. Say which notes need a reshoot and keep those to a minimum. Ask before recommending a reshoot.
+- **Timestamps or it didn't happen.** "The energy dips" is a guess. "0:07–0:11 is a silent pause while you reach for the Kindle" is a note.
+- **Their voice stays theirs.** Point at the line and say what it needs; offer new wording as a draft. Don't rewrite what they say on camera.
+- **Don't predict performance.** No "this will go viral" or view counts. Say what tends to hold people and why. Outcomes depend on things the file can't show.
+- **Say what's working.** Name the moments to keep, specifically, as well as the ones to change.
+- **Keep it short.** A verdict, the scorecard, the top three changes. The full breakdown is there if they want it.
+
+## 1. Get the video and the brief
+
+Ask for the file. A big file can be the first 15–20 seconds, or a low-resolution copy (`ffmpeg -i in.mov -vf scale=-2:720 -c:v libx264 -crf 28 -c:a aac small.mp4`): most of the risk is in the opening. A link or a transcript works too, but say what you can't judge from it, and mark those dimensions N/A instead of guessing.
+
+Then, only what's missing (as one question card if you have one):
+
+- **Where it's going:** TikTok, Reels, Shorts, or several.
+- **What it's for:** the account's theme in a line, and what this video should make someone do (follow, save, comment, go to a link).
+- **The caption, on-screen text and sound** they plan to use, if they aren't in the file yet.
+
+If the account has a written plan (a content plan, pillars, a brand note in the repo or `.claude/`), read it instead of asking.
+
+## 2. Look at it
+
+Run the inspector, which uses only ffmpeg:
+
+```
+scripts/inspect-video.sh <video> [out-dir]
+```
+
+It writes a summary (duration, frame size and aspect, loudness, shot cuts, silences), seven frames across the first three seconds and a sheet of them side by side, a frame every two seconds after that, and a 16 kHz `audio.wav`. Look at the hook sheet and every body frame yourself.
+
+- **Transcript.** If a transcriber is installed (`whisper`, `whisper-cli`, or Python's `faster_whisper`), run it on `audio.wav` with timestamps. If none is, ask whether to install one (`pip install faster-whisper`); otherwise ask for their script or the platform's auto-captions, and say what that limits.
+- **Safe zone.** Run `../social-kit/scripts/safe-zones.mjs <frame> <out.html> --preset story` on the hook frames and any frame with text, and look at the page: anything under the red is covered by the platform's name, caption and buttons.
+- **Muted.** Judge the hook frames as if the sound were off. Most people first see the video without it.
+
+## 3. Score it
+
+Score every dimension 1–5 (1 fails it, 3 meets the minimum, 5 nothing worth changing), each with a one-line reason and timestamps. N/A with a reason when you can't judge it.
+
+1. **Hook, 0–3s** (`hook`). All three layers in the first one to two seconds: the first frame reads at a glance on mute, the spoken line works without the picture, and the on-screen text (3–7 words) sharpens the line rather than repeating it. Leads with the payoff or stake, not a greeting, setup or the brand; names something specific; resolves by second three. Run the line through `../hooks/assets/hook-checklist.md` and name the anti-pattern from `../hooks/references/hook-anti-patterns.md` if one fits. Note the technique (contrarian, withheld reveal, cost confession, before/after…) as `../hooks/references/hook-archetypes.md` names it.
+2. **Promise and payoff** (`payoff`). Does the body deliver exactly what the hook promised, and when? A payoff that arrives late or never is the fastest way to lose people.
+3. **Pacing and retention** (`pacing`). Where attention will drop and why, against the three failure modes in `../short-form/references/retention.md`. Use the silences and cuts: dead air over about a second, a long shot with nothing changing, a slow middle, a re-hook missing past the halfway mark.
+4. **Works on mute** (`mute`). Captions on and accurate, key points in on-screen text, the story followable with no sound.
+5. **On-screen text and framing** (`frame`). Text inside the safe zone, big enough to read on a phone, on screen long enough to read twice; the subject well lit and in frame; 9:16 for vertical platforms.
+6. **Sound** (`sound`). Voice clear and even; music under it, not over it (aim near -14 LUFS integrated, true peak under -1 dBFS); no sudden jumps or room noise. For TikTok, whether a trending sound is planned, from `../tiktok/references/sounds.md`.
+7. **Platform fit** (`platform`). Length against what the platform rewards for this format (`../short-form/references/platforms.md` and the platform's own skill: `tiktok`, `instagram-reels`, `youtube-shorts`); no other platform's watermark on a re-upload.
+8. **Caption and call to action** (`cta`). The caption carries search keywords and earns saves and shares, the call to action is one clear thing that fits what the video is for, and nothing reads as engagement bait (`../captions/assets/bait-check.md`). N/A if they haven't written it yet; offer to.
+
+Also say, in one line, whether the video fits the account's theme as they described it, and if it doesn't, the one line of text or caption that would tie it back.
+
+## 4. Verdict
+
+| Verdict | When |
+|---|---|
+| **Post** | Average 4.0 or more, nothing under 3. |
+| **Post after small edits** | Average 3.5 or more, nothing under 2, and every fix can be made in the edit or the caption. |
+| **Re-edit** | Average 2.5–3.4, or `hook` or `payoff` under 3, and the footage to fix it is there (a better opening moment later in the video, a cleaner take, cuttable dead air). |
+| **Reshoot** | The fix needs footage that doesn't exist: no usable hook anywhere in the video, a payoff that was never filmed, sound that can't be rescued. Say exactly what to film, and keep it as short as possible (often just a new first three seconds). |
+
+The verdict has to match the scores. Re-check it before you write it down.
+
+## 5. Report
+
+In chat, in this order:
+
+1. **Verdict** and one sentence on how the video will read to a stranger.
+2. **Scorecard:** each dimension, its score and its one-line reason.
+3. **Top three changes,** most impactful first, each with the timestamp, the change, and whether it's an edit, a caption change or a reshoot.
+4. **What's working:** two or three specific moments to keep.
+5. **Hook options,** if the hook scored under 4: three rewrites from different archetypes that use footage already in the video, each with its first frame, spoken line and on-screen text.
+
+Offer the full dimension-by-dimension breakdown, and to draft the caption, on-screen text and cover title, rather than writing them unasked.
+
+## 6. Apply what they pick
+
+If they want edits made and the file is here: trim, reorder, add text or burn in captions with ffmpeg, one change at a time, and show a frame or a short clip of each before moving on. Save edited copies next to the original with a suffix; never overwrite the original. Then run the inspector on the new file and re-score only what changed.
+
+## Don't
+
+- Promise reach, views or virality.
+- Rewrite what they say on camera, or invent a moment that isn't in the footage.
+- Recommend a reshoot when an edit would do.
+- Score what you couldn't see or hear.
