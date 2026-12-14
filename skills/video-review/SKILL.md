@@ -11,11 +11,12 @@ _The eight-dimension scorecard and verdict rules are adapted from Archive.com's 
 
 ## How to work
 
-Read `../audit/references/principles.md` first if it's there. The rules that matter most here: decisions they made on purpose are theirs, and every note rests on something you saw or measured.
+Read `../audit/references/principles.md` first if it's there. The rules that matter most here: a video keeps its maker's voice, decisions they made on purpose are theirs, and every note rests on something you saw or measured.
 
-- **Fix in the edit before the camera.** Most problems in a finished video can be fixed without reshooting: trim the opening, move the best moment to the front, add or change on-screen text, captions, a cover, the caption. Say which notes need a reshoot and keep those to a minimum. Ask before recommending a reshoot.
+- **Their cut is the draft.** Review the video they made, in the order they made it. Notes are trims in place and small additions; a reorder or recut is offered in one line and made only if they ask.
+- **Fix in the edit before the camera.** Most problems in a finished video can be fixed without reshooting: trim dead air and false starts, add or change on-screen text, captions, a cover, the caption. Say which notes need a reshoot and keep those to a minimum. Ask before recommending a reshoot.
 - **Timestamps or it didn't happen.** "The energy dips" is a guess. "0:07–0:11 is a silent pause while you reach for the Kindle" is a note.
-- **Their voice stays theirs.** Point at the line and say what it needs; offer new wording as a draft. Don't rewrite what they say on camera.
+- **Their voice stays theirs.** Point at the line and say what it needs. When an opening or on-screen text needs new words, draw them from things they already say, in their phrasing, and offer them as a draft.
 - **Don't predict performance.** No "this will go viral" or view counts. Say what tends to hold people and why. Outcomes depend on things the file can't show.
 - **Say what's working.** Name the moments to keep, specifically, as well as the ones to change.
 - **Keep it short.** A verdict, the scorecard, the top three changes. The full breakdown is there if they want it.
@@ -50,13 +51,13 @@ It writes a summary (duration, frame size and aspect, loudness, shot cuts, silen
 
 Score every dimension 1–5 (1 fails it, 3 meets the minimum, 5 nothing worth changing), each with a one-line reason and timestamps. N/A with a reason when you can't judge it.
 
-1. **Hook, 0–3s** (`hook`). All three layers in the first one to two seconds: the first frame reads at a glance on mute, the spoken line works without the picture, and the on-screen text (3–7 words) sharpens the line rather than repeating it. Leads with the payoff or stake, not a greeting, setup or the brand; names something specific; resolves by second three. Run the line through `../hooks/assets/hook-checklist.md` and name the anti-pattern from `../hooks/references/hook-anti-patterns.md` if one fits. Note the technique (contrarian, withheld reveal, cost confession, before/after…) as `../hooks/references/hook-archetypes.md` names it.
+1. **Hook, 0–3s** (`hook`). All three layers in the first one to two seconds: the first frame reads at a glance on mute, the spoken line works without the picture, and the on-screen text (3–7 words) sharpens the line rather than repeating it. Leads with the payoff, a stake, or a person worth listening to; names something specific; resolves by second three. A story opening in their own voice can score well when it gives a stranger a reason to stay; judge the pull, not the match to an archetype. Run the line through `../hooks/assets/hook-checklist.md` and name the anti-pattern from `../hooks/references/hook-anti-patterns.md` if one fits. Note the technique (contrarian, withheld reveal, cost confession, before/after…) as `../hooks/references/hook-archetypes.md` names it.
 2. **Promise and payoff** (`payoff`). Does the body deliver exactly what the hook promised, and when? A payoff that arrives late or never is the fastest way to lose people.
 3. **Pacing and retention** (`pacing`). Where attention will drop and why, against the three failure modes in `../short-form/references/retention.md`. Use the silences and cuts: dead air over about a second, a long shot with nothing changing, a slow middle, a re-hook missing past the halfway mark.
 4. **Works on mute** (`mute`). Captions on and accurate, key points in on-screen text, the story followable with no sound.
 5. **On-screen text and framing** (`frame`). Text inside the safe zone, big enough to read on a phone, on screen long enough to read twice; the subject well lit and in frame; 9:16 for vertical platforms.
 6. **Sound** (`sound`). Voice clear and even; music under it, not over it (aim near -14 LUFS integrated, true peak under -1 dBFS); no sudden jumps or room noise. For TikTok, whether a trending sound is planned, from `../tiktok/references/sounds.md`.
-7. **Platform fit** (`platform`). Length against what the platform rewards for this format (`../short-form/references/platforms.md` and the platform's own skill: `tiktok`, `instagram-reels`, `youtube-shorts`); no other platform's watermark on a re-upload.
+7. **Platform fit** (`platform`). Length against what the platform rewards for this format (`../short-form/references/platforms.md` and the platform's own skill: `tiktok`, `instagram-reels`, `youtube-shorts`), named as a trade-off rather than scored as a fault: length is their call. No other platform's watermark on a re-upload.
 8. **Caption and call to action** (`cta`). The caption carries search keywords and earns saves and shares, the call to action is one clear thing that fits what the video is for, and nothing reads as engagement bait (`../captions/assets/bait-check.md`). N/A if they haven't written it yet; offer to.
 
 Also say, in one line, whether the video fits the account's theme as they described it, and if it doesn't, the one line of text or caption that would tie it back.
@@ -67,7 +68,7 @@ Also say, in one line, whether the video fits the account's theme as they descri
 |---|---|
 | **Post** | Average 4.0 or more, nothing under 3. |
 | **Post after small edits** | Average 3.5 or more, nothing under 2, and every fix can be made in the edit or the caption. |
-| **Re-edit** | Average 2.5–3.4, or `hook` or `payoff` under 3, and the footage to fix it is there (a better opening moment later in the video, a cleaner take, cuttable dead air). |
+| **Re-edit** | Average 2.5–3.4, or `hook` or `payoff` under 3, and the fix is trims in their order (cuttable dead air, a cleaner take, a slow stretch to tighten). |
 | **Reshoot** | The fix needs footage that doesn't exist: no usable hook anywhere in the video, a payoff that was never filmed, sound that can't be rescued. Say exactly what to film, and keep it as short as possible (often just a new first three seconds). |
 
 The verdict has to match the scores. Re-check it before you write it down.
@@ -80,9 +81,9 @@ In chat, in this order:
 2. **Scorecard:** each dimension, its score and its one-line reason.
 3. **Top three changes,** most impactful first, each with the timestamp, the change, and whether it's an edit, a caption change or a reshoot.
 4. **What's working:** two or three specific moments to keep.
-5. **Hook options,** if the hook scored under 4: three rewrites from different archetypes that use footage already in the video, each with its first frame, spoken line and on-screen text.
+5. **Lines that could open,** if the hook scored under 4: up to three things they already say in the video, quoted with timestamps, with on-screen text in their voice for each. Present them as options for their opening, not a new cut.
 
-Offer the full dimension-by-dimension breakdown, and to draft the caption, on-screen text and cover title, rather than writing them unasked.
+Offer the full dimension-by-dimension breakdown, a reorder if you think one would help (one line, made only if they ask), and to draft the caption, on-screen text and cover title, rather than writing them unasked.
 
 ## 6. Apply what they pick
 
@@ -91,6 +92,6 @@ If they want edits made and the file is here: trim, reorder, add text or burn in
 ## Don't
 
 - Promise reach, views or virality.
-- Rewrite what they say on camera, or invent a moment that isn't in the footage.
+- Rewrite what they say on camera, reorder their video unasked, or invent a moment that isn't in the footage.
 - Recommend a reshoot when an edit would do.
 - Score what you couldn't see or hear.

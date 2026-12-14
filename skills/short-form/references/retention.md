@@ -57,7 +57,9 @@ When the user hands you a script or hook to improve:
 1. Read it once as a viewer. Mark the **exact moment** attention would drop.
 2. Name which of the three failure modes is at play (often more than one).
 3. Be specific about *why*. Quote the weak line, don't hand-wave.
-4. Rewrite the weak beats; keep what works. Offer 2–3 stronger hook options.
+4. Tighten the weak beats in the maker's words and order; keep what works. For
+   the hook, offer 2–3 openers drawn from lines they already wrote or said.
+   Offer a reorder in one line, and make it only if they ask.
 5. Re-check promise↔payoff alignment and that the CTA is a single clear ask.
 
 Be honest and concrete. "Tighten the intro" is useless; "cut lines 1–2, open on

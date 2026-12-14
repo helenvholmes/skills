@@ -48,6 +48,17 @@ Text in `px` is a finding even when the size matches a design file, and it isn't
 - Prune before measuring. Unused pages, fonts, assets and packages distort every performance number; remove them (with redirects for old URLs) and then measure.
 - The author is open to changing the stack when the framework itself is the floor. Say so with numbers when it is.
 
+## A video keeps its maker's voice
+
+The maker's cut is the draft that ships. How they tell it (the order, the opening, the asides and jokes, the length) is a decision made on purpose, and a video that sounds like them is worth more than one that matches a formula. Work inside their telling:
+
+- **Trims in place.** Cut dead air, false starts, filler words and a tangent where they sit, keeping the order. A trim leaves the video sounding like them, only tighter.
+- **Openers from their own words.** When the opening needs help, point to lines they already say that could lead (quoted, with timestamps) and on-screen text written the way they talk. Their own phrasing ("Straight to jail.") carries their voice; a stock line built from a hook archetype reads as someone else's.
+- **Restructures on request.** Reordering the video, a recut built from pieces, or a hook from a formula is something you offer in one line and make only when they ask.
+- **Length is theirs.** Name the trade-off once (where a stranger is likely to drop off) and leave the call with them.
+
+Hook archetypes, retention rules and platform lengths are tools for diagnosing where attention drops. The fix still sounds like the maker.
+
 ## Work so it can be undone
 
 Show changes before committing them. Make each fix separately so any one can be reverted. Don't leave test scaffolding behind. Don't commit or push unasked.

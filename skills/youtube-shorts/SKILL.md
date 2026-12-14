@@ -96,7 +96,8 @@ to step 3 and infer the rest.
   music split, Creator Pool math, Engaged Views vs Views, and the YPP Shorts
   path (1k subs + 10M valid Engaged Views in 90 days).
 - **"Critique my Short"** → run it through `assets/shorts-vvsa-checklist.md`
-  and the anti-pattern sweep. Rewrite the weak beats, don't just flag them.
+  and the anti-pattern sweep. Tighten the weak beats in their voice, don't
+  just flag them. For a finished file, hand off to `video-review`.
 
 ## Example
 

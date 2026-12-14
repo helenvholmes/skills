@@ -70,8 +70,8 @@ step 3.
 - **"Write a TikTok script"** → full workflow with `assets/tiktok-script-template.md`.
   Default to 21–34s unless the user wants Creator Rewards (then 60s+).
 - **"Make this script TikTok-shaped"** → diagnose pacing, hook position, and
-  length against `references/retention-math.md`. Rewrite the open, tighten the
-  middle, set up a loop or save.
+  length against `references/retention-math.md`. Tighten the open and the
+  middle in their words, set up a loop or save.
 - **"Is this a TikTok or a Reel/Short?"** → answer by signal density (sound,
   pacing, native features). Point at the matching platform skill if not TikTok.
 - **"Improve my TikTok video"** → critique mode. Identify where the 3-second
