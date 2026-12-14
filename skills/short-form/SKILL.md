@@ -42,6 +42,10 @@ umbrella still handles end-to-end work.
    gets seen. Spend effort there in proportion.
 6. **Match the promise to the payoff.** A hook that oversells what the video
    delivers kills trust and saves. No clickbait that doesn't pay off.
+7. **The maker's voice wins.** When they bring their own script or video, work
+   inside their telling: trims in place, openers drawn from their own words,
+   restructures only on request. The full rule is "A video keeps its maker's
+   voice" in `../audit/references/principles.md`.
 
 ## Workflow
 
@@ -66,10 +70,11 @@ step 3 and infer the rest.
 - **"Give me hooks"** → step 3 (plus a light step 1). Return a labeled set across
   archetypes, then offer to build the strongest into a script.
 - **"Write a script"** → steps 1–5, using `assets/script-template.md`.
+- **"Review my video"** (a finished file) → hand off to `video-review`.
 - **"Improve my script / hook"** → critique mode. Diagnose against the three
   failure modes in `references/retention.md`. Be specific about *where* and *why*
-  attention drops, then rewrite the weak beats. Run hooks through
-  `assets/hook-checklist.md`.
+  attention drops, then tighten the weak beats in their words and their order.
+  Run hooks through `assets/hook-checklist.md`.
 - **"Make a carousel"** → `assets/carousel-outline.md` + `references/formats.md`.
 - **"Repurpose this"** → turn one idea, script, or long video into several
   *distinct* shorts or formats (a different hook + format each, not copies) →

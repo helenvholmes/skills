@@ -38,7 +38,11 @@ specifics, see `tiktok`, `youtube-shorts`, and
 6. **Pattern-matching, not prediction.** Hooks raise the odds. They don't
    guarantee anything. Say what tends to work and why, never that a video
    will go viral.
-7. **If you can't write the hook, the idea is probably weak.** Treat hook
+7. **Hooks sound like the maker.** For their own draft or video, build
+   from their phrasing and lines they already say; archetypes name *why* a
+   line works, not the words to swap in. See "A video keeps its maker's
+   voice" in `../audit/references/principles.md`.
+8. **If you can't write the hook, the idea is probably weak.** Treat hook
    writing as idea validation, not final polish. An idea that resists a
    clean opening line usually has a deeper problem.
 
@@ -73,14 +77,15 @@ skip to step 3 and infer the rest.
   archetypes with all three layers sketched. Offer to develop the
   strongest into a script (hand off to `short-form`).
 - **"Make this opening stronger"** → critique mode. Identify which layer
-  is weak, name the anti-pattern, then rewrite three variants the user
-  can A/B.
+  is weak, name the anti-pattern, then offer three variants in the
+  user's own voice they can A/B.
 - **"What hook archetype fits this idea?"** → match the idea to two or
   three archetypes, explain the tradeoffs, write one example in each so
   the user can feel the difference.
 - **"Critique this draft hook"** → run it through
   `assets/hook-checklist.md` and `references/hook-anti-patterns.md`.
-  Diagnose, rewrite, give a fixed version plus two alternates.
+  Diagnose, then give a tightened version plus two alternates, all in
+  their phrasing.
 - **"Repurpose this opener for another platform"** → keep the archetype,
   swap pacing and text style. The archetype is portable; the execution
   isn't.

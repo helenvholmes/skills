@@ -194,8 +194,8 @@ When the user hands over a draft:
 2. Check it against this list. Name the specific anti-pattern by
    name. "This is a vague-tease hook" is more useful than "this
    is weak."
-3. Rewrite the hook in two or three variants the user can A/B. Don't
-   just flag the problem.
+3. Offer two or three variants the user can A/B, built from their own
+   phrasing and the lines they already say. Don't just flag the problem.
 4. If the same anti-pattern shows up across multiple drafts from the
    same user, point out the pattern. It's usually one habit, not
    ten separate mistakes.

@@ -87,7 +87,7 @@ to step 3 and infer the rest.
   signal, audio strip, caption SEO. Be specific about which lever is most
   likely the cause given the Insights they share.
 - **"Fix my Reels hook"** → critique against `assets/reels-hook-checklist.md`,
-  then rewrite the weak beats. Focus on the on-screen text, the first frame,
+  then tighten the weak beats in their voice. Focus on the on-screen text, the first frame,
   and the three-second payoff promise.
 - **"Help me write the caption"** → caption mode using
   `references/caption-and-search.md`. Keyword in the first line, send-prompt
