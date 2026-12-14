@@ -84,6 +84,16 @@ For when a site and its brand go out into the world. These make things rather th
 | [`social-kit`](skills/social-kit/SKILL.md) | Makes the images a brand needs on platforms it doesn't control: profile pictures and banners, post, story and carousel templates, App Store and Google Play graphics, Product Hunt, GitHub, email headers and call backgrounds. Asks which platforms first, builds each from the site's own design as an HTML template, renders it at the platform's size (refusing if a font didn't load), and shows it against that platform's crops, covering UI and real display sizes. Every size is in [`sizes.md`](skills/social-kit/references/sizes.md), dated, and marked official or guide. |
 | [`press-kit`](skills/press-kit/SKILL.md) | Puts together a press kit: the logo suite (each lockup in full colour, black and white, as SVG, PDF and transparent PNG, named so anyone can find the right one), a brand sheet with clear space, minimum size, colours and misuse, screenshots, headshots and credits, boilerplate and fact sheet, and a `/press` page with one download. Checks the folder for gaps and for files that will break for someone else (live text in an SVG, a logo PNG with a background, font files that can't be shared). |
 
+### Thinking
+
+For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. They run as one chain, each handing off to the next, and end in a single write-up per problem: the decision, the rules you're keeping, what would have to be true, and the final paragraph. They aren't part of `audit`.
+
+| Skill | What it does |
+|---|---|
+| [`why-this`](skills/why-this/SKILL.md) | Asks why you want the idea, up to five times, one question at a time, to find the want underneath. Then asks whether you'd still want the idea if you got that some other way, and names a few other routes to it. |
+| [`what-would-have-to-be-true`](skills/what-would-have-to-be-true/SKILL.md) | Makes the best case for the idea, lists what would have to be true for it to work and has you rate each one as known, believed or hoped. Then argues hard against the riskiest few, runs a quick pre-mortem and designs the cheapest test, with what result means continue or stop. Ratings can go one at a time by voice. |
+| [`outside-read`](skills/outside-read/SKILL.md) | Has you write a one-paragraph pitch and hands only that paragraph to a fresh reader who hasn't seen your reasoning. Compares what they understood with what you meant, then revises and runs a second fresh read to catch anything the revision broke. |
+
 ### Short-form video
 
 For the videos that go with a launch or a brand: TikTok, Instagram Reels and YouTube Shorts. These write and check videos rather than sites, so they aren't part of `audit`. The writing skills are adapted from [Vyral's content-skills](https://github.com/vyralcontent/content-skills) (MIT), with their product mentions taken out; `video-review` borrows its scorecard from Archive.com's [video-content-reviewer](https://github.com/archive-dot-com/creator-marketing-skills) and its breakdown from bradautomates' [video-content-analyzer](https://github.com/bradautomates/head-of-content) (both MIT). Credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
