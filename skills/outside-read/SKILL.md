@@ -1,6 +1,6 @@
 ---
 name: outside-read
-description: Use to check if an idea makes sense to someone with no context: write a one-paragraph pitch and get a fresh reader's take on it.
+description: "Use to check if an idea makes sense to someone with no context: write a one-paragraph pitch and get a fresh reader's take on it."
 ---
 
 # Outside read

@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Check a whole website or web app for the security problems that actually ship — risky framework features switched on but unused, forms and user input, inline HTML from content and third-party scripts itself, then the focused checks in turn: dependency-audit (advisories that reach production, a lockfile that installs on the host), security-headers (CSP and the rest, read live), secrets-scan (keys in the repo, its history or the browser bundle) and private-pages (personal pages indexed or open to anyone). Use this whenever the user asks for a full security audit or review, or whether a site is safe or secure. For one area (just headers, just secrets), use that skill directly.
+description: "Check a whole website or web app for the security problems that actually ship — risky framework features switched on but unused, forms and user input, inline HTML from content and third-party scripts itself, then the focused checks in turn: dependency-audit (advisories that reach production, a lockfile that installs on the host), security-headers (CSP and the rest, read live), secrets-scan (keys in the repo, its history or the browser bundle) and private-pages (personal pages indexed or open to anyone). Use this whenever the user asks for a full security audit or review, or whether a site is safe or secure. For one area (just headers, just secrets), use that skill directly."
 ---
 
 # Security audit

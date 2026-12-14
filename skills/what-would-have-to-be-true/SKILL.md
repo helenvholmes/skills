@@ -1,6 +1,6 @@
 ---
 name: what-would-have-to-be-true
-description: Use to pressure-test any idea: steelman it, list what would have to be true, attack the riskiest conditions, and design the cheapest test.
+description: "Use to pressure-test any idea: steelman it, list what would have to be true, attack the riskiest conditions, and design the cheapest test."
 ---
 
 # What would have to be true

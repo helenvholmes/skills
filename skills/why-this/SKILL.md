@@ -1,6 +1,6 @@
 ---
 name: why-this
-description: Use when thinking through an idea, before testing whether it works: five-whys on why you want it, to find the real want underneath.
+description: "Use when thinking through an idea, before testing whether it works: five-whys on why you want it, to find the real want underneath."
 ---
 
 # Why this?

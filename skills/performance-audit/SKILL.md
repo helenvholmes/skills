@@ -1,6 +1,6 @@
 ---
 name: performance-audit
-description: Make a whole website as fast as it can be — first prune what it no longer uses, then measure exactly what each page downloads (gzipped JavaScript, CSS, fonts, images, HTML) and run the focused checks in turn: bundle-size (JavaScript that loads where it shouldn't, oversized dependencies, the framework floor), responsive-images (srcset, sizes, AVIF and WebP, lazy loading) and font-loading (only the faces used, font-display, preload, WOFF2). Use this whenever the user asks about speed, performance, page weight, Lighthouse or Core Web Vitals, or "why is this slow". For one area (just images, just the bundle), use that skill directly.
+description: "Make a whole website as fast as it can be — first prune what it no longer uses, then measure exactly what each page downloads (gzipped JavaScript, CSS, fonts, images, HTML) and run the focused checks in turn: bundle-size (JavaScript that loads where it shouldn't, oversized dependencies, the framework floor), responsive-images (srcset, sizes, AVIF and WebP, lazy loading) and font-loading (only the faces used, font-display, preload, WOFF2). Use this whenever the user asks about speed, performance, page weight, Lighthouse or Core Web Vitals, or \"why is this slow\". For one area (just images, just the bundle), use that skill directly."
 ---
 
 # Performance audit
