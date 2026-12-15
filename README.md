@@ -84,6 +84,14 @@ For when a site and its brand go out into the world. These make things rather th
 | [`social-kit`](skills/social-kit/SKILL.md) | Makes the images a brand needs on platforms it doesn't control: profile pictures and banners, post, story and carousel templates, App Store and Google Play graphics, Product Hunt, GitHub, email headers and call backgrounds. Asks which platforms first, builds each from the site's own design as an HTML template, renders it at the platform's size (refusing if a font didn't load), and shows it against that platform's crops, covering UI and real display sizes. Every size is in [`sizes.md`](skills/social-kit/references/sizes.md), dated, and marked official or guide. |
 | [`press-kit`](skills/press-kit/SKILL.md) | Puts together a press kit: the logo suite (each lockup in full colour, black and white, as SVG, PDF and transparent PNG, named so anyone can find the right one), a brand sheet with clear space, minimum size, colours and misuse, screenshots, headshots and credits, boilerplate and fact sheet, and a `/press` page with one download. Checks the folder for gaps and for files that will break for someone else (live text in an SVG, a logo PNG with a background, font files that can't be shared). |
 
+### Agent setup
+
+For the repo itself rather than the site: what an agent working in it needs to know. Not part of `audit`.
+
+| Skill | What it does |
+|---|---|
+| [`agents-md`](skills/agents-md/SKILL.md) | Sets up or reviews a project's `AGENTS.md` and Claude Code settings. Reads the repo first (scripts, config, CI, recent commits), asks one question at a time about only what the repo can't tell it (gotchas, what must pass before a commit, what to leave alone, what to ask before doing), and writes an `AGENTS.md` that keeps only those, with `CLAUDE.md` importing it. Reviewing an existing one gives every line a verdict: stale, already said by the repo, a no-op, buried, duplicated, or a "don't" with no "do", plus what's missing. Then a shared `.claude/settings.json`: the project's own commands allowed, env files and keys denied, and a format-on-edit hook. Settings syntax is in [`settings.md`](skills/agents-md/references/settings.md). |
+
 ### Thinking
 
 For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. They run as one chain, each handing off to the next, and end in a single write-up per problem: the decision, the rules you're keeping, what would have to be true, and the final paragraph. They aren't part of `audit`.
