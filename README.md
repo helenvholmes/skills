@@ -120,6 +120,7 @@ For the videos that go with a launch or a brand: TikTok, Instagram Reels and You
 </thead>
 <tbody>
 <tr><td colspan="2"><a href="skills/video-review/SKILL.md"><code>video-review</code></a></td><td>Checks a finished video from the file before it's posted: the hook in the first three seconds on all three layers (what's seen, said and written), whether the body pays off the hook, pacing and dead air, whether it works on mute, text in the safe zone (with <code>social-kit</code>'s safe-zone page), sound levels, length and frame for the platform, and the caption and call to action. Scores each with timestamps, gives a verdict (post, post after small edits, re-edit, reshoot), puts fixes that don't need a re-record first, and can make the edits with ffmpeg. Its inspector needs only ffmpeg.</td></tr>
+<tr><td colspan="2"><a href="skills/video-edit/SKILL.md"><code>video-edit</code></a></td><td>Makes the edits, from the file, in place of Descript: transcribes with word timings, cuts ums, uhs and filler likes (keeping the likes that mean something, and listing the unclear ones to check), tightens long pauses if you want, burns in captions two or three words at a time with the spoken word highlighted, and reframes, levels the sound, adds music under the voice and exports for each platform. Shows the cut list before cutting, keeps your order and words, and saves a new file beside the original. Needs ffmpeg and faster-whisper.</td></tr>
 <tr><td colspan="2"><a href="skills/short-form/SKILL.md"><code>short-form</code></a></td><td>The umbrella for writing short videos and carousels: picks a format, writes six to ten hooks across different archetypes, structures a script as hook, escalation, payoff and call to action, fits it to the platform, and critiques a draft for where viewers will leave. Hands off to the skills below for depth.</td></tr>
 <tr><td></td><td><a href="skills/hooks/SKILL.md"><code>hooks</code></a></td><td>The first one to three seconds: a batch of hooks across named archetypes, each with its first frame, spoken line and on-screen text, a pass/fail checklist, and the anti-patterns that lose people before the first cut.</td></tr>
 <tr><td></td><td><a href="skills/captions/SKILL.md"><code>captions</code></a></td><td>The text around the video: captions that earn saves and shares, on-screen text, hashtags, one call to action, the pinned comment, and a check for lines that read as engagement bait.</td></tr>
@@ -167,7 +168,7 @@ Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own,
 
 - A browser Claude can drive (the Claude desktop app's built-in browser, Claude in Chrome, or Playwright) for the layout, accessibility and motion checks.
 - Node.js, for the colour scripts in `skills/contrast-check/scripts/`.
-- ffmpeg, for `video-review`.
+- ffmpeg, for `video-review` and `video-edit`, and Python's faster-whisper for `video-edit` (`pip install faster-whisper`; its first run downloads a model from Hugging Face).
 - The site running locally: a dev server, and ideally a production build.
 
 ## Scripts
@@ -210,6 +211,12 @@ node skills/social-kit/scripts/safe-zones.mjs x-header.png zones.html --preset x
 
 # Everything video-review looks at in a video: hook frames, cuts, silences, loudness, audio for a transcript
 skills/video-review/scripts/inspect-video.sh clip.mp4 /tmp/review
+
+# Cut the ums and filler likes out of a video: transcribe, review the list, render, caption
+skills/video-edit/scripts/transcribe.py clip.mp4
+skills/video-edit/scripts/find-cuts.py clip-edit
+skills/video-edit/scripts/apply-cuts.py clip-edit --with 4
+skills/video-edit/scripts/make-captions.py clip-edit/words-trimmed.json clip-trimmed.mp4 --highlight
 
 # What a press kit folder has, what's missing, and what will break
 node skills/press-kit/scripts/check-kit.mjs public/press --palette "#c95e46,#1d1d1b"
