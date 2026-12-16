@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node skills/contrast-check/scripts/contrast.mjs:*)",
+      "Bash(node skills/contrast-check/scripts/fit-aa.mjs:*)",
+      "Bash(node skills/social-preview/scripts/check-preview.mjs:*)",
+      "Bash(node skills/site-icons/scripts/check-icons.mjs:*)",
+      "Bash(node skills/press-kit/scripts/check-kit.mjs:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)"
+    ]
+  }
+}
