@@ -92,6 +92,14 @@ For the repo itself rather than the site: what an agent working in it needs to k
 |---|---|
 | [`agents-md`](skills/agents-md/SKILL.md) | Sets up or reviews a project's `AGENTS.md` and Claude Code settings. Reads the repo first (scripts, config, CI, recent commits), asks one question at a time about only what the repo can't tell it (gotchas, what must pass before a commit, what to leave alone, what to ask before doing), and writes an `AGENTS.md` that keeps only those, with `CLAUDE.md` importing it. Reviewing an existing one gives every line a verdict: stale, already said by the repo, a no-op, buried, duplicated, or a "don't" with no "do", plus what's missing. Then a shared `.claude/settings.json`: the project's own commands allowed, env files and keys denied, and a format-on-edit hook. Settings syntax is in [`settings.md`](skills/agents-md/references/settings.md). |
 
+### Repo upkeep
+
+For the GitHub repo around the code. Not part of `audit`.
+
+| Skill | What it does |
+|---|---|
+| [`github-maintenance`](skills/github-maintenance/SKILL.md) | Walks through a repo's GitHub settings, or every repo you own: deleting branches after merge and cleaning up the ones left behind, merge methods, a ruleset protecting the default branch (warning a solo maintainer that required reviews lock them out, and requiring only checks that actually run), Dependabot, secret and code scanning, Actions permissions and SHA pinning, who and what has access (collaborators, deploy keys, webhooks, apps, secrets), repo hygiene, local git defaults and archiving. Reads every setting first, asks a group at a time with the current value and a recommendation, lists every change for your yes before making any, then reads each one back. Saves your answers to `~/.claude/github-maintenance/` so the next run asks only about new repos and settings that have drifted. Commands are in [`github-api.md`](skills/github-maintenance/references/github-api.md). |
+
 ### Thinking
 
 For thinking an idea through before you commit to it. They don't assume you're shipping a product, so they work for side projects, life decisions and plans of any kind. They run as one chain, each handing off to the next, and end in a single write-up per problem: the decision, the rules you're keeping, what would have to be true, and the final paragraph. They aren't part of `audit`.
