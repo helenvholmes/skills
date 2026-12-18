@@ -36,7 +36,21 @@ The concepts to name in findings:
 - **Image format and size.** PNG or JPEG (WebP works on most platforms; SVG and AVIF aren't reliably shown). About 1.91:1, 1200×630 being the standard. Under 300 KB works everywhere: WhatsApp drops images over 600 KB, and X and LinkedIn refuse anything over 5 MB. The declared width and height match the file: they let the first share show the image straight away instead of after the platform has measured it.
 - **Reachable.** The image and page return 200 to a stranger: not behind a login, a preview-deployment password, or a `robots.txt` rule that blocks crawlers.
 
-## 3. Look at the image the way it's shown
+## 3. Show every share image where it appears
+
+Make one page the author can look through: every share image the site uses, each in the places it turns up. Run `scripts/gallery.mjs` on the live site:
+
+```bash
+node scripts/gallery.mjs https://example.com/ --crawl --out /tmp/share-gallery
+```
+
+`--crawl` reads the sitemap and follows same-origin links (up to `--max`, 60 by default: raise it to cover a whole archive or library), reading each page the way a crawler does. It downloads each distinct `og:image` once into `img/` and writes `index.html` beside it. The page opens with a contact sheet of every image, flagged where one is cropped by its shape, too narrow, over 600 KB, relative or missing alt text, then a section per image: the full image with the step 4 guides, the pages that use it with their titles and descriptions, and the card each app draws from them (iMessage, WhatsApp, Slack, Discord, X, LinkedIn, Facebook, Bluesky, and the 120px and 64px squares), with a switch between light and dark apps. Pages with no image get a section of their own, showing the text-only cards they fall back to. Old URLs that redirect elsewhere are shown with the card of the page they land on, since that's what a share of them shows.
+
+The cards follow each app's layout (what it shows, in what order, how it crops and cuts text off); they're not copies of the apps, and are labelled with the app's name only, no logos.
+
+**Hand it over as an artifact.** If you have a tool that publishes a page with its own files (an artifact or similar), publish the folder as it is (`index.html` plus every file in `img/`) and give the author the link. Look at every image in the contact sheet before publishing: they come from the site, and a library or link page often carries other sites' images. Without such a tool, open `index.html` in a browser or give the author its path. Run it again after the images or tags change, so the author can see the before and after.
+
+## 4. Look at the image the way it's shown
 
 A share image is designed at 1200×630 and almost never seen at that size. Run `scripts/preview-crops.mjs` and screenshot the page it writes:
 
@@ -53,14 +67,14 @@ It shows the image full size with guides (the centre square, a 2:1 crop and a 60
 - **Contrast.** Text on the image meets 4.5:1 against what's behind it, measured with `../contrast-check/scripts/contrast.mjs`. Text over a photo needs a solid or scrimmed area behind it, checked where the text actually sits.
 - **Both themes.** The image is shown on white feeds and dark ones. An image whose background is the page's own light colour can disappear into a white card; give it its own colour or a clear edge.
 
-## 4. Make the image from the site itself
+## 5. Make the image from the site itself
 
 When the site needs a share image, or the author wants a new one, build it from the site's own design: its colours, typefaces and a layout the author would recognise, not a template. The author's decisions stand here as everywhere: use their palette and type, and suggest, don't impose, any change to them.
 
 **Draft directions first.** What the image should look like is the author's call, and few people can pick from a description. Before finishing one image, make three or four rough drafts and let the author choose:
 
 - **Gather what the brand already has.** Marks and monograms (a favicon, a Discord or app icon, a logo), recurring motifs (a squiggle, a pattern, handwriting, an illustration style), the palette and the display face. Look in `brand/` or `assets/` folders and the site's icon files as well as the pages. A share image the platform picked for itself (the first photo on the page, often the author's face) means the author never chose one; it's no direction to keep.
-- **Make each draft a real choice.** Vary one big thing per draft: the background colour (each of the brand's strong colours), wordmark against symbol, plain type against the site's motif. Every draft keeps the name inside the centre square and passes step 3, so the author chooses between looks, not between working and broken.
+- **Make each draft a real choice.** Vary one big thing per draft: the background colour (each of the brand's strong colours), wordmark against symbol, plain type against the site's motif. Every draft keeps the name inside the centre square and passes step 4, so the author chooses between looks, not between working and broken.
 - **Keep the words evergreen.** Leave out prices, "spots left", "waitlist open" and dates unless the author asks for them: the title and description under the card carry the offer, and the image outlives it.
 - **Show them as they'll be seen.** Render each draft as item 2 below describes, then pass them all to `scripts/preview-crops.mjs` in one call. With several images it writes one comparison page: a row per draft at full width, phone-card size and both square crops. Screenshot it, show it to the author with one line on what each draft is for, and ask which to ship, with your question tool if you have one.
 
@@ -68,12 +82,12 @@ Drafting is done when the author has picked one, or asked for a mix. Then finish
 
 1. **Write it as an HTML page** 1200×630 that loads the site's own font files (self-hosted ones by `file://` path, so the render doesn't depend on a network) and uses its colour values.
 2. **Render it** at exactly 1200×630 with a device scale factor of 1, after `document.fonts.ready`, and confirm every font reports `loaded`. A fallback font in a share image is easy to miss and ships for months. `../social-kit/scripts/render.mjs og.html og-image.png --size 1200x630` does all of this and refuses to write the file if a font didn't load.
-3. **Save it as PNG** for flat colour and type, JPEG for photographs, next to the site's other static assets, with a stable name. Then run steps 2 and 3 on it.
+3. **Save it as PNG** for flat colour and type, JPEG for photographs, next to the site's other static assets, with a stable name. Then run steps 2 to 4 on it.
 4. **Keep the source.** Save the HTML template and its font files in the repo (a `brand/share-image/` folder works), with the render command in a comment or a script beside it, so the image can be regenerated when the name, tagline or design changes.
 
 For sites with many pages, one card per page beats one for the whole site: generate them at build time from each page's title (a template rendered by a headless browser, or the framework's own image route), falling back to the site card for pages without one.
 
-## 5. After shipping: caches
+## 6. After shipping: caches
 
 Platforms cache a page's card for days, sometimes weeks, so a fixed tag doesn't fix links already shared. Tell the author:
 
@@ -81,8 +95,8 @@ Platforms cache a page's card for days, sometimes weeks, so a fixed tag doesn't 
 - Other platforms have no refresh button. A new image filename (`og-image-2.png`) makes every platform fetch it fresh for new shares; changing the bytes behind the same URL may not.
 - Test with a real share in a private message to yourself before announcing anything.
 
-## 6. Report and fix
+## 7. Report and fix
 
-Inside `audit`, these are findings under `Basics`, in the shape in `../audit/SKILL.md`: no share image, a broken or relative image URL, or tags missing so the card falls back to nothing are **moderate** (every share of the site looks broken); the rest are **minor**. Give the image's crops as the finding's `image` (a screenshot of the preview-crops page), and once fixed, the same crops as `after`. On its own, use the same headings: Serious, Moderate, Minor, Already good, Not checked. Under "Not checked", list the platforms you couldn't see a real share on.
+Inside `audit`, these are findings under `Basics`, in the shape in `../audit/SKILL.md`: no share image, a broken or relative image URL, or tags missing so the card falls back to nothing are **moderate** (every share of the site looks broken); the rest are **minor**. Give the image's crops as the finding's `image` (a screenshot of the preview-crops page), and once fixed, the same crops as `after`. Link the gallery from step 3 at the top of the report. On its own, use the same headings: Serious, Moderate, Minor, Already good, Not checked. Under "Not checked", list the platforms you couldn't see a real share on.
 
 Change nothing until the author picks. Make each fix on its own: tags in one change, the image in another, so either can be reverted. Never commit or push unless asked.

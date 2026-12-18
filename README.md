@@ -79,7 +79,7 @@ For when a site and its brand go out into the world. These make things rather th
 
 | Skill | What it does |
 |---|---|
-| [`social-preview`](skills/social-preview/SKILL.md) | Gets pages ready to be shared: Open Graph and X card tags on every page, in the HTML crawlers actually read, and a 1200×630 share image built from the site's own colours and type, starting from three or four drafts for the author to pick from. Checks what a crawler sees (including the image's real size, read from the file), shows the image the way feeds shrink it and chat apps crop it to a square, and explains how to refresh previews platforms have cached. |
+| [`social-preview`](skills/social-preview/SKILL.md) | Gets pages ready to be shared: Open Graph and X card tags on every page, in the HTML crawlers actually read, and a 1200×630 share image built from the site's own colours and type, starting from three or four drafts for the author to pick from. Checks what a crawler sees (including the image's real size, read from the file), shows the image the way feeds shrink it and chat apps crop it to a square, builds a gallery page of every share image on the site drawn as each app's card (iMessage, WhatsApp, Slack, Discord, X, LinkedIn, Facebook, Bluesky), and explains how to refresh previews platforms have cached. |
 | [`site-icons`](skills/site-icons/SKILL.md) | Checks and makes the site's icons: a favicon that reads at tab size on light and dark tab bars, `/favicon.ico`, an opaque apple-touch-icon, a manifest with a maskable icon when the site should install, and `theme-color` per theme. Reads what the site serves and each icon's real size, and draws anything missing from the site's own mark. The basics sweep in `audit` runs its check. |
 | [`social-kit`](skills/social-kit/SKILL.md) | Makes the images a brand needs on platforms it doesn't control: profile pictures and banners, post, story and carousel templates, App Store and Google Play graphics, Product Hunt, GitHub, email headers and call backgrounds. Asks which platforms first, builds each from the site's own design as an HTML template, renders it at the platform's size (refusing if a font didn't load), and shows it against that platform's crops, covering UI and real display sizes. Every size is in [`sizes.md`](skills/social-kit/references/sizes.md), dated, and marked official or guide. |
 | [`press-kit`](skills/press-kit/SKILL.md) | Puts together a press kit: the logo suite (each lockup in full colour, black and white, as SVG, PDF and transparent PNG, named so anyone can find the right one), a brand sheet with clear space, minimum size, colours and misuse, screenshots, headshots and credits, boilerplate and fact sheet, and a `/press` page with one download. Checks the folder for gaps and for files that will break for someone else (live text in an SVG, a logo PNG with a background, font files that can't be shared). |
@@ -194,6 +194,9 @@ node skills/social-preview/scripts/preview-crops.mjs og-image.png crops.html
 
 # The same for several drafts side by side, to pick one
 node skills/social-preview/scripts/preview-crops.mjs draft-a.png draft-b.png draft-c.png compare.html
+
+# Every share image on a site, shown as each app's card, in one page
+node skills/social-preview/scripts/gallery.mjs https://example.com/ --crawl --out share-gallery
 
 # Every icon a browser or phone will look for, and its real size
 node skills/site-icons/scripts/check-icons.mjs https://example.com/
