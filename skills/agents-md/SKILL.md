@@ -66,7 +66,7 @@ Read [`references/settings.md`](references/settings.md) for the file locations, 
 
 1. **Allow** the project's own commands the scan found (test, lint, format, typecheck, build, a dev server), so the agent runs them without a prompt. Allow each by name; keep anything that deploys, publishes, deletes data or pushes out of the allowlist.
 2. **Deny** reading secrets: `.env` and its variants (but not `.env.example`), key files, credentials folders, whatever the scan found.
-3. **Hook** a format-on-edit, if the project has a formatter, so edits come out formatted without a step in `AGENTS.md`. Use the project's own formatter and its config.
+3. **Hook** a format-on-edit, if the project has a formatter, so edits come out formatted without a step in `AGENTS.md`. Use the project's own formatter and its config. If it has none, offer to set one up first with [`codebase-maintenance`](../codebase-maintenance/references/formatter.md), then hook it.
 4. **Show** the whole `settings.json` and say what each entry does in a line, then write it once they agree. Shared settings go in `.claude/settings.json`, committed; anything personal to one person goes in `.claude/settings.local.json`, which stays out of git.
 5. **Check** it: the JSON parses, and the formatter command in the hook runs on one file from the shell.
 

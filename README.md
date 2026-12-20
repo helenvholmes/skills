@@ -2,6 +2,8 @@
 
 Pre-flight skills for shipping on web: accessibility, motion, layout, typesetting, unused code, performance, security and real client data for sites, copy, case study and visual design/ux design review for pages, a resume review, and share images, site icons, brand images and press kits for launch. One command, [`audit`](skills/audit/SKILL.md), runs all of them (or the ones you pick) and returns a single report ranked by severity, then fixes only what you approve. Heavily borrows from others' skills such as [poteto](https://github.com/poteto/how) and [emil](https://github.com/emilkowalski/skills) albeit with my own flavor.
 
+Alongside the site checks: skills for the repo itself (an `AGENTS.md` for agents, the files every codebase should have, and the GitHub settings around it), for thinking an idea through before committing to it, and for writing, reviewing and editing short-form video.
+
 ## The skills
 
 ### Audit
@@ -94,10 +96,11 @@ For the repo itself rather than the site: what an agent working in it needs to k
 
 ### Repo upkeep
 
-For the GitHub repo around the code. Not part of `audit`.
+For the codebase and the GitHub repo around it: the files a repo should have, and the settings GitHub should have on purpose rather than by default. Both work on one repo or all of yours, and remember your answers. Not part of `audit`. Run `codebase-maintenance` first: the CI workflow it adds is what `github-maintenance` can then require before a merge.
 
 | Skill | What it does |
 |---|---|
+| [`codebase-maintenance`](skills/codebase-maintenance/SKILL.md) | Walks through the files a repo should have, or every repo in a folder: a `.gitignore` that fits the stack, and files committed before they were ignored (warning that untracking deletes them from other clones on their next pull); a formatter, Prettier by default, with settings inferred from the code so the reformat stays small, landed as its own commit and kept out of `git blame`; one package manager; a runtime version matching CI and the host; a `.env.example` listed from the code, never from a real `.env`; lint, typecheck and test scripts with a CI workflow that runs them; `.editorconfig`, `.gitattributes` and README basics. Leaves repos with uncommitted work alone, asks a group at a time with the current value and a recommendation, and hands secrets, unused code and vulnerable dependencies to `secrets-scan`, `prune` and `dependency-audit`. Saves your answers to `~/.claude/codebase-maintenance/`. Patterns and formatter setup are in [`gitignore.md`](skills/codebase-maintenance/references/gitignore.md) and [`formatter.md`](skills/codebase-maintenance/references/formatter.md). |
 | [`github-maintenance`](skills/github-maintenance/SKILL.md) | Walks through a repo's GitHub settings, or every repo you own: deleting branches after merge and cleaning up the ones left behind, merge methods, a ruleset protecting the default branch (warning a solo maintainer that required reviews lock them out, and requiring only checks that actually run), Dependabot, secret and code scanning, Actions permissions and SHA pinning, who and what has access (collaborators, deploy keys, webhooks, apps, secrets), repo hygiene, local git defaults and archiving. Reads every setting first, asks a group at a time with the current value and a recommendation, lists every change for your yes before making any, then reads each one back. Saves your answers to `~/.claude/github-maintenance/` so the next run asks only about new repos and settings that have drifted. Commands are in [`github-api.md`](skills/github-maintenance/references/github-api.md). |
 
 ### Thinking
@@ -170,6 +173,8 @@ Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own,
 - Node.js, for the colour scripts in `skills/contrast-check/scripts/`.
 - ffmpeg, for `video-review` and `video-edit`, and Python's faster-whisper for `video-edit` (`pip install faster-whisper`; its first run downloads a model from Hugging Face).
 - The site running locally: a dev server, and ideally a production build.
+- The GitHub CLI (`gh`), signed in, for `github-maintenance`; admin on a repo to change its settings.
+- A local git checkout of each repo, and its package manager, for `codebase-maintenance` and `agents-md`; `jq` for the format-on-edit hook `agents-md` writes.
 
 ## Scripts
 

@@ -49,7 +49,7 @@ Check both rulesets and classic branch protection before asking: a repo may alre
 - **Block force-pushes to and deletion of the default branch?** Recommend yes, always.
 - **Require a pull request to change it?** Recommend yes for a shared repo. For a solo repo, ask: it stops direct pushes, which some people want and some don't. If yes, add the repository admin role as a bypass actor so they can still push in an emergency.
 - **Require approving reviews?** Recommend no for a solo maintainer and say why: GitHub won't let you approve your own pull request, so this blocks every merge unless you bypass it. For a team, recommend one.
-- **Require status checks to pass?** Only offer checks that have actually run on recent commits to the default branch (read them from the check runs), and name them. A required check that never reports blocks every merge. Ask too whether the branch must be up to date with the default branch first; recommend no unless they've been bitten by a merge that broke main.
+- **Require status checks to pass?** Only offer checks that have actually run on recent commits to the default branch (read them from the check runs), and name them. A required check that never reports blocks every merge. If no checks run at all, say so and offer [`codebase-maintenance`](../codebase-maintenance/SKILL.md), which adds a CI workflow; ask this question again once it has run on the default branch. Ask too whether the branch must be up to date with the default branch first; recommend no unless they've been bitten by a merge that broke main.
 - **Require linear history? Signed commits?** Recommend linear history only if they squash or rebase exclusively. Signed commits only if they already sign (see group 7); otherwise it blocks their own pushes.
 
 ### 3. Security
@@ -84,7 +84,7 @@ Every item here is a list, not a switch. Show each entry with what you can tell 
 ### 6. Repo hygiene
 
 - **Description, topics and homepage set?** Offer a description drafted from the README for them to edit.
-- **License, README and `.gitignore` present?** Use the community profile. For a missing license, ask which one; never pick a license for them.
+- **License, README and `.gitignore` present?** Use the community profile. For a missing license, ask which one; never pick a license for them. This only checks the files exist: what goes in `.gitignore` and the README belongs to [`codebase-maintenance`](../codebase-maintenance/SKILL.md), so when either is missing or thin, offer to run it.
 - **Features they don't use turned off?** Wiki, Projects and Discussions, when the repo shows no use of them (an empty wiki, no projects, no discussions). Issues stay on unless they say otherwise.
 - **`CODEOWNERS`, and issue and pull request templates?** Recommend `CODEOWNERS` only for team repos. Templates only if the repo gets issues or pull requests from other people.
 - **Stale issues and pull requests:** list open ones with no activity in six months. Ask, per item or as a batch, whether to close, label or leave them. Closing posts nothing unless they ask for a comment, and the comment's text is theirs to approve.
