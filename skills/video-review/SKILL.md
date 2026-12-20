@@ -43,7 +43,7 @@ scripts/inspect-video.sh <video> [out-dir]
 
 It writes a summary (duration, frame size and aspect, loudness, shot cuts, silences), seven frames across the first three seconds and a sheet of them side by side, a frame every two seconds after that, and a 16 kHz `audio.wav`. Look at the hook sheet and every body frame yourself.
 
-- **Transcript.** If a transcriber is installed (`whisper`, `whisper-cli`, or Python's `faster_whisper`), run it on `audio.wav` with timestamps. If none is, ask whether to install one (`pip install faster-whisper`); otherwise ask for their script or the platform's auto-captions, and say what that limits.
+- **Transcript.** If a transcriber is installed (`whisper`, `whisper-cli`, or Python's `faster_whisper`), run it on `audio.wav` with timestamps. If none is, ask whether to install one (`pip install faster-whisper`); otherwise ask for their script or the platform's auto-captions, and say what that limits. Whisper drops filler words by default, so prompt it to keep them (an initial prompt such as "Um, uh, like, so I was, um, thinking.") and ask for word timestamps: a clean-looking transcript hides the "um"s a viewer still hears.
 - **Safe zone.** Run `../social-kit/scripts/safe-zones.mjs <frame> <out.html> --preset story` on the hook frames and any frame with text, and look at the page: anything under the red is covered by the platform's name, caption and buttons.
 - **Muted.** Judge the hook frames as if the sound were off. Most people first see the video without it.
 
@@ -88,6 +88,13 @@ Offer the full dimension-by-dimension breakdown, a reorder if you think one woul
 ## 6. Apply what they pick
 
 If they want edits made and the file is here: trim, reorder, add text or burn in captions with ffmpeg, one change at a time, and show a frame or a short clip of each before moving on. Save edited copies next to the original with a suffix; never overwrite the original. Then run the inspector on the new file and re-score only what changed.
+
+**Trimming a talking head** means filler words too, unless they say otherwise: every "um" and "uh", and each "like" that's filler rather than meaning ("it's like a great place", not "looks like you"). Their own repeats and phrasing stay.
+
+- **Cut the whole gap, not the filler's timestamps.** Whisper's word timings for quiet fillers often start late, so cutting from the filler's start to its end clips the word before it or leaves half the "um". Cut from about 0.1s after the previous real word ends to about 0.08s before the next one starts, with a short audio fade at each join.
+- **Short fillers mid-sentence** ("just like see") have no reliable timestamps. Read the loudness envelope of `audio.wav` in 20 ms steps around the word and cut at the dips on either side.
+- **Check the result twice:** transcribe the new file both plainly and with the filler prompt. Neither should find an "um" or a filler "like", and every join should read as the original words. If a word came out wrong ("I want" heard as "we want"), the cut clipped it: move the cut, or leave that filler in and say so.
+- **Leave their level alone.** Don't normalize or boost the audio unless they ask: some creators record quietly on purpose.
 
 ## Don't
 
