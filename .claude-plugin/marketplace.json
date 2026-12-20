@@ -1,6 +1,6 @@
 {
   "name": "helenvholmes",
-  "description": "Helen V. Holmes's pre-ship checks for websites: accessibility, motion, layout, typesetting, unused code, performance, security and client data, plus a design critique, plus skills for repo upkeep, thinking ideas through and short-form video.",
+  "description": "Helen V. Holmes's pre-ship checks for websites: accessibility, motion, layout, typesetting, unused code, performance, security and client data, plus a design critique, plus skills for repo upkeep, thinking ideas through, and short-form video and the social accounts it goes on.",
   "owner": {
     "name": "Helen V. Holmes",
     "url": "https://helenvholmes.com"
@@ -9,7 +9,7 @@
     {
       "name": "helenvholmes",
       "source": "./",
-      "description": "Pre-ship checks for websites: accessibility, motion, layout, typesetting, unused code, performance, security and client data, plus a design critique, run together by one audit skill, plus skills for a repo's AGENTS.md, codebase files and GitHub settings, for thinking an idea through, and for writing, reviewing and editing TikToks, Reels and Shorts."
+      "description": "Pre-ship checks for websites: accessibility, motion, layout, typesetting, unused code, performance, security and client data, plus a design critique, run together by one audit skill, plus skills for a repo's AGENTS.md, codebase files and GitHub settings, for thinking an idea through, for writing, reviewing and editing TikToks, Reels and Shorts, and for running the accounts they go on."
     }
   ]
 }

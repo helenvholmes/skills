@@ -115,7 +115,9 @@ For thinking an idea through before you commit to it. They don't assume you're s
 
 ### Short-form video
 
-For the videos that go with a launch or a brand: TikTok, Instagram Reels and YouTube Shorts. These write and check videos rather than sites, so they aren't part of `audit`. The writing skills are adapted from [Vyral's content-skills](https://github.com/vyralcontent/content-skills) (MIT), with their product mentions taken out; `video-review` borrows its scorecard from Archive.com's [video-content-reviewer](https://github.com/archive-dot-com/creator-marketing-skills) and its breakdown from bradautomates' [video-content-analyzer](https://github.com/bradautomates/head-of-content) (both MIT). Credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+For the videos that go with a launch or a brand: TikTok, Instagram Reels and YouTube Shorts. These write and check videos rather than sites, so they aren't part of `audit`. The writing skills are adapted from [Vyral's content-skills](https://github.com/vyralcontent/content-skills) (MIT), with their product mentions taken out; `video-review` borrows its scorecard from Archive.com's [video-content-reviewer](https://github.com/archive-dot-com/creator-marketing-skills) and its breakdown from bradautomates' [video-content-analyzer](https://github.com/bradautomates/head-of-content) (both MIT). The account skills (`social-profile`, `humanize`, `replies`, `comments`, `social-audit`) adapt Jake Schincariol's [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) and Serge Bulaev's [instagram-skills](https://github.com/sergebulaev/instagram-skills) and [tiktok-skills](https://github.com/sergebulaev/tiktok-skills) (all MIT), made to work across platforms; none of them posts anything. Credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+Every skill here that writes words you'll say or post reads your voice file first: `marketing/voice.md` in the project, or `~/.claude/social/voice.md`. [`skills/humanize/references/voice.md`](skills/humanize/references/voice.md) says how to write one from your own videos, and how it learns from the edits you make to Claude's drafts.
 
 <table>
 <thead>
@@ -126,11 +128,16 @@ For the videos that go with a launch or a brand: TikTok, Instagram Reels and You
 <tr><td colspan="2"><a href="skills/video-edit/SKILL.md"><code>video-edit</code></a></td><td>Makes the edits, from the file, in place of Descript: transcribes with word timings, cuts ums, uhs and filler likes (keeping the likes that mean something, and listing the unclear ones to check), tightens long pauses if you want, burns in captions two or three words at a time with the spoken word highlighted, and reframes, levels the sound, adds music under the voice and exports for each platform. Shows the cut list before cutting, keeps your order and words, and saves a new file beside the original. Needs ffmpeg and faster-whisper.</td></tr>
 <tr><td colspan="2"><a href="skills/short-form/SKILL.md"><code>short-form</code></a></td><td>The umbrella for writing short videos and carousels: picks a format, writes six to ten hooks across different archetypes, structures a script as hook, escalation, payoff and call to action, fits it to the platform, and critiques a draft for where viewers will leave. Hands off to the skills below for depth.</td></tr>
 <tr><td></td><td><a href="skills/hooks/SKILL.md"><code>hooks</code></a></td><td>The first one to three seconds: a batch of hooks across named archetypes, each with its first frame, spoken line and on-screen text, a pass/fail checklist, and the anti-patterns that lose people before the first cut.</td></tr>
-<tr><td></td><td><a href="skills/captions/SKILL.md"><code>captions</code></a></td><td>The text around the video: captions that earn saves and shares, on-screen text, hashtags, one call to action, the pinned comment, and a check for lines that read as engagement bait.</td></tr>
-<tr><td></td><td><a href="skills/video-ideas/SKILL.md"><code>video-ideas</code></a></td><td>Where ideas come from: content pillars, mining comments, search and competitors' outliers, turning one idea into several distinct videos, and the balance of evergreen and trend.</td></tr>
-<tr><td></td><td><a href="skills/tiktok/SKILL.md"><code>tiktok</code></a></td><td>TikTok specifically: how the For You page tests and ranks a video, completion by length, sounds, duets and stitches, and why a TikTok flopped.</td></tr>
+<tr><td></td><td><a href="skills/captions/SKILL.md"><code>captions</code></a></td><td>The text around the video: captions that earn saves and shares, on-screen text, hashtags, one call to action, the pinned comment, and a check for lines that read as engagement bait. A linter shows what the feed shows before "more."</td></tr>
+<tr><td></td><td><a href="skills/video-ideas/SKILL.md"><code>video-ideas</code></a></td><td>Where ideas come from: content pillars, mining comments, search and competitors' outliers (with a script that ranks a hand-collected batch by each account's own median), turning one idea into several distinct videos, and the balance of evergreen and trend.</td></tr>
+<tr><td></td><td><a href="skills/tiktok/SKILL.md"><code>tiktok</code></a></td><td>TikTok specifically: how the For You page tests and ranks a video, completion by length, sounds, duets and stitches, whether a trend fits the account, and why a TikTok flopped.</td></tr>
 <tr><td></td><td><a href="skills/instagram-reels/SKILL.md"><code>instagram-reels</code></a></td><td>Reels specifically: sends per reach, Trial Reels, the originality rules (watermarks and reposts), the Edits app and reading Insights.</td></tr>
 <tr><td></td><td><a href="skills/youtube-shorts/SKILL.md"><code>youtube-shorts</code></a></td><td>Shorts specifically: the Shorts feed, how retention is counted, search and the shelf, monetization, and sending Shorts viewers to long videos.</td></tr>
+<tr><td colspan="2"><a href="skills/humanize/SKILL.md"><code>humanize</code></a></td><td>Takes the machine fingerprint out of anything Claude drafted for you to post (em dashes, stock AI words and phrases, invisible characters), flags sentence shapes to rewrite by hand, and scores the result on five local checks. Reads your voice file, and after you post, compares Claude's draft with what you actually posted and proposes voice rules, added only when you say yes.</td></tr>
+<tr><td colspan="2"><a href="skills/social-profile/SKILL.md"><code>social-profile</code></a></td><td>Scores an Instagram profile out of 100 (twelve parts) or a TikTok profile on seven, then rewrites what loses followers in fix-first order: the searchable name field, the bio, the link (including TikTok's locked link under 1,000 followers), the three pinned posts, highlights and the first grid row.</td></tr>
+<tr><td colspan="2"><a href="skills/replies/SKILL.md"><code>replies</code></a></td><td>Sorts the comments under your own posts (leads, substance, questions worth a whole video, support, noise) and drafts replies in that order, in your voice. Flags the questions to answer with a video reply.</td></tr>
+<tr><td colspan="2"><a href="skills/comments/SKILL.md"><code>comments</code></a></td><td>Comments on other people's posts, nine types picked by what the post is, two options with one recommended. Never a pitch, never "great post."</td></tr>
+<tr><td colspan="2"><a href="skills/social-audit/SKILL.md"><code>social-audit</code></a></td><td>A post-mortem on what you've posted: ranks by each post's multiple over your own median and by shares per reach, separates opening problems from profile problems, and says what to make more of, with the confidence the sample allows.</td></tr>
 </tbody>
 </table>
 
@@ -171,6 +178,7 @@ Or copy any folder from `skills/` into `~/.claude/skills/` to use it on its own,
 
 - A browser Claude can drive (the Claude desktop app's built-in browser, Claude in Chrome, or Playwright) for the layout, accessibility and motion checks.
 - Node.js, for the colour scripts in `skills/contrast-check/scripts/`.
+- Python 3, for the scripts in `humanize`, `captions` and `video-ideas` (standard library only, nothing uploaded).
 - ffmpeg, for `video-review` and `video-edit`, and Python's faster-whisper for `video-edit` (`pip install faster-whisper`; its first run downloads a model from Hugging Face).
 - The site running locally: a dev server, and ideally a production build.
 - The GitHub CLI (`gh`), signed in, for `github-maintenance`; admin on a repo to change its settings.
@@ -225,6 +233,16 @@ skills/video-edit/scripts/transcribe.py clip.mp4
 skills/video-edit/scripts/find-cuts.py clip-edit
 skills/video-edit/scripts/apply-cuts.py clip-edit --with 4
 skills/video-edit/scripts/make-captions.py clip-edit/words-trimmed.json clip-trimmed.mp4 --highlight
+
+# Clean a draft caption or script, then score it on five checks
+python3 skills/humanize/scripts/humanize.py draft.txt -o clean.txt --report
+python3 skills/humanize/scripts/detect.py draft.txt clean.txt
+
+# What the feed shows of a caption before "more," and eight checks on it
+python3 skills/captions/scripts/caption.py caption.txt --keywords "mental load"
+
+# Rank videos you collected by how far each beat its own account's median
+python3 skills/video-ideas/scripts/outliers.py captured.tsv --out outliers.md
 
 # What a press kit folder has, what's missing, and what will break
 node skills/press-kit/scripts/check-kit.mjs public/press --palette "#c95e46,#1d1d1b"

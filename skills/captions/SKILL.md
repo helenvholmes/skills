@@ -18,6 +18,22 @@ see `tiktok`, `youtube-shorts`, `instagram-reels`.
 For ideation, see `video-ideas`. For full scripting, see the
 `short-form` umbrella.
 
+Before drafting, read the author's voice file, as
+[../humanize/references/voice.md](../humanize/references/voice.md) says: their
+captions should sound like their captions, and the voice file says what they
+look like. After drafting, run the draft through `humanize`, then lint it:
+
+```bash
+python3 scripts/caption.py caption.txt --keywords "mental load,how to use claude"
+```
+
+It prints what the feed shows before "more" (about 125 characters), then checks
+length, the first line, whether the visible window has something concrete in
+it, the hashtag count (Instagram's cap is five), one ask, emoji density and the
+search phrases. It's built for Instagram; the visible-window box is a fair
+check for TikTok's first line too. Adapted from `ig-caption` in Jake
+Schincariol's [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT).
+
 ## Operating principles (read these first, apply throughout)
 
 1. **The caption is the SEO now.** Instagram indexes captions for in-app

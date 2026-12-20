@@ -80,6 +80,8 @@ step 3.
 - **"What TikTok trends should I ride this week?"** → this skill can't see
   live trends (search the web if you can). Coach the workflow: spot sounds inside the 48–72 hour window
   via Creative Center, the sounds page, and your own FYP. Overlay personality.
+  For one specific trend, run the fit check in `references/trend-fit.md`
+  before scripting it: ride it, bend it, or skip it.
 - **"Set up a TikTok Shop video"** → problem-first, then product. Hook by 6s,
   product on screen by 6s, demo in real use, soft close. Use
   `assets/shop-video-template.md`.
@@ -118,6 +120,9 @@ if they sell on TikTok Shop. Never lead with the brand.
   21–34s, 60s, and 90s+ shapes, with looping and save-bait patterns.
 - `references/sounds.md`: trending vs original audio, the 48–72 hour window,
   Creator vs Business account constraints, the Commercial Music Library gap.
+- `references/trend-fit.md`: whether one trend fits the account (niche fit,
+  how early it is, its native beat, a real twist), the trend lifecycle, and
+  when to skip.
 - `references/native-features.md`: when duets and stitches help reach,
   shoppable video, LIVE highlights, Symphony AI tools and when to skip them.
 - `references/anti-patterns.md`: watermark demotion, engagement bait, AI

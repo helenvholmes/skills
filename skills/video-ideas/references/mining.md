@@ -101,6 +101,36 @@ Use outliers to study format and packaging, never to copy specific
 videos. See `anti-patterns.md` for why copying frame-for-frame tends to
 underperform.
 
+### Ranking a batch by hand
+
+Adapted from `ig-viral` in Jake Schincariol's instagram-agent-skill (MIT).
+
+- **Baseline on the median, not the follower count.** For each account, take
+  the middle view count of its last twelve videos. A 2M-follower account doing
+  400k had a quiet day; a 4k-follower account doing 400k found something.
+- **Stay within about 10x of the author's size,** plus two or three much
+  bigger accounts for format only. What works at 2M often works because it's
+  at 2M.
+- **Mix:** four direct (same topic), four adjacent (different topic, same
+  audience, where formats get borrowed from first), and the author's own Saved
+  collection, which is already filtered by their taste.
+- **Read, don't scrape.** Ten accounts, a dozen videos each, at human speed,
+  with the author driving their own browser or pasting. Never log in for them,
+  never use a scraping service, never loop it in the background: automated
+  collection breaks the platforms' terms and gets accounts restricted.
+- **Capture per video:** account, followers, median, views, and the first line
+  word for word (spoken or on screen). Put them in a tab-separated file with
+  that header row and rank it:
+
+```bash
+python3 scripts/outliers.py captured.tsv --out outliers.md
+```
+
+It sorts by the multiple over each account's median and compares the top third
+with the bottom third. Say the sample size out loud: forty videos across six
+accounts supports a claim, twelve doesn't. Then turn what over-performed into
+the author's own version, in their voice, from their own story.
+
 ## Podcast, interview, and review mining (where the language is unfiltered)
 
 Run podcast Q&A segments through transcript tools (Descript, Otter,
