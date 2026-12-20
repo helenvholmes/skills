@@ -7,10 +7,11 @@ Reads <edit-dir>/words.json from transcribe.py and writes <edit-dir>/cuts.json,
 then prints a numbered list to review before anything is cut.
 
 Each cut is marked:
-  cut    a sure filler: um, uh, er, erm, hmm, mm, ah, and a "like" with two or
-         more filler cues around it
-  check  probably a filler, but read it first: a "like" with one cue, or
-         "you know" / "I mean" (only with --phrases)
+  cut    a sure filler: um, uh, er, erm, hmm, mm, ah (any length: ummm, uhhh),
+         and a "like" with two or more filler cues around it
+  check  probably a filler, but read it first: a "like" with one cue, an um
+         Whisper didn't time that sits in a pause over 2s, or "you know" /
+         "I mean" (only with --phrases)
 
 "like" stays when it carries meaning: "I'd like", "looks like", "feels like",
 "something like", "like this", and the quoted "she was like" (cutting that one
@@ -25,7 +26,12 @@ import json
 import os
 import re
 
-SURE = {"um", "uh", "er", "erm", "hmm", "mm", "mhm", "ah", "uhm", "umm", "uhh", "hm"}
+# um, umm, uhm, uh, uhhh, er, erm, hm, hmmm, mm, mhm, ah, ahh: however many letters.
+SURE_RE = re.compile(r"(u+h*m+|u+h+|e+r+m*|h+m+|m+h?m+|a+h+)")
+
+
+def is_sure(t):
+    return bool(SURE_RE.fullmatch(t))
 KEEP_BEFORE = {
     "would", "i'd", "you'd", "we'd", "they'd", "he'd", "she'd", "id",
     "feel", "feels", "felt", "feeling", "look", "looks", "looked", "looking",
@@ -75,7 +81,7 @@ def main():
 
     marks = {}  # index -> (kind, confidence, why)
     for i, t in enumerate(toks):
-        if t in SURE:
+        if is_sure(t):
             marks[i] = ("filler", "cut", "")
     if not a.no_like:
         for i, t in enumerate(toks):
@@ -94,7 +100,7 @@ def main():
                 cues.append("pause before")
             if gap_after(i) > 0.25:
                 cues.append("pause after")
-            if prev in SURE or nxt in SURE:
+            if is_sure(prev) or is_sure(nxt):
                 cues.append("next to um/uh")
             if i == 0 or W[i - 1]["word"].rstrip()[-1:] in ".?!":
                 cues.append("starts a sentence")
@@ -127,6 +133,12 @@ def main():
         keep = min(want, max(span - (W[j]["end"] - W[i]["start"]), 0))
         start = prev_end + keep / 2 if i > 0 else max(W[i]["start"] - 0.03, 0)
         end = next_start - keep / 2 if j + 1 < n else min(W[j]["end"] + 0.05, dur)
+        # Whisper sometimes hears an um but gives it no length; the cut then takes the
+        # whole gap, which is right for a short one but swallows a long pause.
+        untimed = all(W[k]["end"] - W[k]["start"] < 0.05 for k in range(i, j + 1))
+        if untimed and span > 2.0 and conf == "cut":
+            conf = "check"
+            why = "; ".join(x for x in (why, f"untimed, cut takes a {span:.1f}s gap") if x)
         lo, hi = max(0, i - 5), min(n, j + 6)
         ctx = " ".join((f"[{W[k]['word']}]" if i <= k <= j else W[k]["word"]) for k in range(lo, hi))
         cuts.append({"start": round(start, 3), "end": round(end, 3), "kind": "+".join(kinds),

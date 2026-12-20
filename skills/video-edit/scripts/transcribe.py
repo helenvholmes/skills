@@ -9,8 +9,10 @@ Writes to out-dir (default: next to the input, <name>-edit/):
   audio.wav       16 kHz mono audio the model listened to
 
 Whisper tidies speech by default and drops "um", "uh" and filler "like". The
-initial prompt below is written the way people talk, which nudges it to keep
-them. Needs ffmpeg and Python's faster-whisper (pip install faster-whisper);
+prompt below is written the way people talk, which nudges it to keep them. It
+goes in as hotwords as well as the initial prompt: faster-whisper drops the
+initial prompt after the first 30-second window when it isn't conditioning on
+the previous text, so on its own it only kept the ums in the first half-minute. Needs ffmpeg and Python's faster-whisper (pip install faster-whisper);
 the first run downloads the model from Hugging Face.
 """
 import argparse
@@ -51,10 +53,16 @@ def main():
         audio = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
 
     model = WhisperModel(a.model, device="auto", compute_type="int8")
-    segments, info = model.transcribe(
-        audio, language=None if a.model.endswith(".en") else a.language,
-        word_timestamps=True, initial_prompt=PROMPT,
-        condition_on_previous_text=False, vad_filter=False, beam_size=5)
+    opts = dict(language=None if a.model.endswith(".en") else a.language,
+                word_timestamps=True, initial_prompt=PROMPT,
+                condition_on_previous_text=False, vad_filter=False, beam_size=5)
+    try:
+        # hotwords is sent with every window, so the prompt holds past 0:30.
+        segments, info = model.transcribe(audio, hotwords=PROMPT, **opts)
+    except TypeError:
+        print("This faster-whisper has no hotwords; ums after 0:30 may be missed. "
+              "pip install -U faster-whisper", file=sys.stderr)
+        segments, info = model.transcribe(audio, **opts)
 
     words, lines = [], []
     for seg in segments:

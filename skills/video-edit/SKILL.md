@@ -38,7 +38,7 @@ Check the tools: `ffmpeg -version`, and `python3 -c "import faster_whisper"`. If
 scripts/transcribe.py <video> [edit-dir] [--model small.en]
 ```
 
-Writes `words.json` (every word with its timing), `transcript.txt` and `audio.wav` to `<name>-edit/` beside the video. `small.en` runs at about a third of the video's length on two CPU cores; use `base.en` for a quick pass, `medium.en` if names or jargon come out wrong. Whisper normally tidies away ums; the script's prompt makes it keep them.
+Writes `words.json` (every word with its timing), `transcript.txt` and `audio.wav` to `<name>-edit/` beside the video. `small.en` runs at about a third of the video's length on two CPU cores; use `base.en` for a quick pass, `medium.en` if names or jargon come out wrong. Whisper normally tidies away ums; the script's prompt makes it keep them, and it sends that prompt with every 30-second window (as hotwords), because faster-whisper otherwise forgets it after the first one and the later ums vanish from the transcript. If it warns that hotwords aren't supported, upgrade faster-whisper before cutting.
 
 Skim `transcript.txt`. If it reads wrong (wrong words, a missing sentence), fix that first: try a bigger model before cutting anything on its timings.
 
@@ -48,7 +48,7 @@ Skim `transcript.txt`. If it reads wrong (wrong words, a missing sentence), fix 
 scripts/find-cuts.py <edit-dir> [--tighten [MAX KEEP]] [--phrases] [--no-like]
 ```
 
-Writes `cuts.json` and prints a numbered list. Each cut is either **cut** (um, uh, er, hmm, and a "like" with two or more filler cues: a comma around it, a pause before or after, an um beside it, the start of a sentence) or **check** (a "like" with one cue; "you know" and "I mean" with `--phrases`).
+Writes `cuts.json` and prints a numbered list. Each cut is either **cut** (um, uh, er, hmm, and a "like" with two or more filler cues: a comma around it, a pause before or after, an um beside it, the start of a sentence) or **check** (a "like" with one cue; an um Whisper heard but didn't time, sitting in a pause over 2s, since cutting it closes the whole pause; "you know" and "I mean" with `--phrases`).
 
 - `--tighten` shortens every pause over 0.7s to 0.3s. Off by default, because a pause before a punchline is on purpose. Offer it, with the number of seconds it would save.
 - A cut takes the filler and the gap around it and leaves a short breath (0.12s, or 0.35s after the end of a sentence), so the words either side don't run together.
