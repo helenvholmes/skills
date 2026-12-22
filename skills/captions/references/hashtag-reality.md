@@ -48,13 +48,14 @@ the content, plus 2 to 3 niche tags. Stop there.
   first three description hashtags auto-appear above the title as
   clickable links anyway, so burning title characters on them is
   wasted space.
-- **`#Shorts` is the one required hashtag.** It signals to YouTube
-  that the video is eligible for the Shorts feed.
+- **Skip `#Shorts`.** YouTube makes any vertical or square video of up to
+  three minutes a Short by its shape and length, with or without the tag.
+  It only takes a slot from a tag that says what the video is about.
 - Hard cap: **15 hashtags total per video**. Go above 15 and YouTube
   ignores all of them. Absolute ceiling is 60 across all metadata
   before active penalty.
 
-**Working pattern:** `#Shorts` + 2 to 4 niche tags in the description.
+**Working pattern:** 3 to 5 niche tags in the description.
 Done.
 
 ## Branded hashtags
@@ -84,4 +85,4 @@ and `on-screen-text.md`.
 |---|---|---|---|---|
 | Instagram | 3 to 5 | Caption | None | `#viral` `#explore` `#fyp`, 30-tag walls |
 | TikTok | 3 to 5 | Caption | None | `#fyp` `#foryou` `#viral` `#trending` |
-| YouTube Shorts | 3 to 5 | Description | `#Shorts` | More than 15 total (all ignored) |
+| YouTube Shorts | 3 to 5 | Description | None | `#Shorts`, more than 15 total (all ignored) |

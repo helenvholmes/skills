@@ -76,7 +76,7 @@ Adapt to the ask. If the user just wants a caption fast, jump to step 3.
 4. **Spec the on-screen text.** Headline block + body captions, burned in, in
    the platform's safe zone -> `references/on-screen-text.md`.
 5. **Decide on hashtags.** 3 to 5 niche tags on IG and TikTok; 3 to 5 in the
-   YouTube description plus #Shorts -> `references/hashtag-reality.md`. No
+   YouTube description, without #Shorts -> `references/hashtag-reality.md`. No
    30-tag walls, no #fyp filler.
 6. **Write the CTA.** Place it 5 seconds before the actual drop-off if known,
    otherwise around the 70% mark. Phrasing from `references/ctas-that-work.md`.
@@ -140,8 +140,8 @@ YES for the routine." Three asks, all bait-shaped, and the heaviest action
 - `references/on-screen-text.md`: burned-in vs auto-captions, headline + body
   pattern, safe zones per platform, font weight, karaoke vs static block.
 - `references/hashtag-reality.md`: what hashtags actually do per platform,
-  the IG 5-tag cap, the TikTok niche-tag formula, the #Shorts requirement
-  and 15-tag ceiling.
+  the IG 5-tag cap, the TikTok niche-tag formula, why to skip
+  #Shorts, and the 15-tag ceiling.
 - `references/ctas-that-work.md`: send / save / comment / cliffhanger phrasing,
   recipient-naming sends, the "follow for more" backfire, placement against the
   drop-off point.

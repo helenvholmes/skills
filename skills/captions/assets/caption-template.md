@@ -62,8 +62,8 @@ SECONDARY TERMS (1–2):
   - [term 1]
   - [term 2]
 
-HASHTAGS (in description, 3–5 plus #Shorts):
-  #Shorts #[niche-tag] #[niche-tag] #[niche-tag]
+HASHTAGS (in description, 3–5, no #Shorts):
+  #[niche-tag] #[niche-tag] #[niche-tag]
   (hard cap 15 total; over 15 ignored)
 
 PRIMARY ACTION (one): [cliffhanger to long-form / save / send]
@@ -74,7 +74,7 @@ CTA PLACEMENT: [layered: tease at 70%, explicit redirect at close]
 
 - [ ] Visible line lands before the platform's cutoff.
 - [ ] Primary keyword appears once, early.
-- [ ] Hashtag count matches the platform (3–5; #Shorts on YouTube).
+- [ ] Hashtag count matches the platform (3–5; no #Shorts on YouTube).
 - [ ] One primary action, not three.
 - [ ] Caption doesn't echo the on-screen hook verbatim.
 - [ ] Run through `bait-check.md` before shipping.
