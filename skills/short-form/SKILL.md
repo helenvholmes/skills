@@ -46,6 +46,10 @@ umbrella still handles end-to-end work.
    inside their telling: trims in place, openers drawn from their own words,
    restructures only on request. The full rule is "A video keeps its maker's
    voice" in `../audit/references/principles.md`.
+8. **Weigh it on proof, unique and a fast hook.** Every idea, script and
+   critique is checked against the three in "A video is weighed on proof,
+   what's only theirs, and a fast hook" in the same file. Name the weakest
+   and the smallest change that lifts it.
 
 ## Workflow
 
@@ -55,6 +59,8 @@ step 3 and infer the rest.
 1. **Clarify the brief** (ask only for what's genuinely missing): the product or
    topic, the audience, the goal (reach vs. saves vs. conversion), the platform,
    any format preference, and hard constraints (length, no-face, brand rules).
+   Ask what real proof they can show and what about this is only theirs, unless
+   they've already said.
 2. **Choose the format** that fits the message → `references/formats.md`.
 3. **Generate hooks.** 6–10 spread across different archetypes, not variations of
    one → `references/hooks.md`.
@@ -74,7 +80,8 @@ step 3 and infer the rest.
 - **"Improve my script / hook"** → critique mode. Diagnose against the three
   failure modes in `references/retention.md`. Be specific about *where* and *why*
   attention drops, then tighten the weak beats in their words and their order.
-  Run hooks through `assets/hook-checklist.md`.
+  Run hooks through `assets/hook-checklist.md`, and say how the draft does on
+  proof, unique and hook speed.
 - **"Make a carousel"** → `assets/carousel-outline.md` + `references/formats.md`.
 - **"Repurpose this"** → turn one idea, script, or long video into several
   *distinct* shorts or formats (a different hook + format each, not copies) →

@@ -52,7 +52,8 @@ gets seen. Treat hook-writing as the main event, not a warm-up.
    sparingly. It's weaker than a claim unless the question is genuinely sharp.
 
 10. **Social proof / result-first.** *"Everyone keeps asking how I did this."*
-    Borrows momentum from implied demand.
+    Borrows momentum from real demand, so only when it's true: put the comment
+    or the result on screen. With no audience yet, open on the result instead.
 
 ## Anti-patterns (reject these)
 

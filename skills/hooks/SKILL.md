@@ -42,7 +42,11 @@ specifics, see `tiktok`, `youtube-shorts`, and
    from their phrasing and lines they already say; archetypes name *why* a
    line works, not the words to swap in. See "A video keeps its maker's
    voice" in `../audit/references/principles.md`.
-8. **If you can't write the hook, the idea is probably weak.** Treat hook
+8. **Proof, only theirs, fast.** Weigh every hook on the three in "A
+   video is weighed on proof, what's only theirs, and a fast hook" in
+   `../audit/references/principles.md`. Ask what real proof they have
+   before writing; never make it up.
+9. **If you can't write the hook, the idea is probably weak.** Treat hook
    writing as idea validation, not final polish. An idea that resists a
    clean opening line usually has a deeper problem.
 
@@ -53,7 +57,10 @@ skip to step 3 and infer the rest.
 
 1. **Clarify the brief** (ask only for what's missing): the topic or
    video idea, the audience, the platform, the goal (reach, saves,
-   click-through to long-form), any constraints (no-face, brand voice).
+   click-through to long-form), any constraints (no-face, brand voice),
+   and the raw material for proof and uniqueness: a result they can show,
+   a real number, a comment they got, what happened to them that didn't
+   happen to anyone else.
 2. **Pick the angles.** Choose three or more archetypes that fit the
    idea. Don't run all ten through one archetype. See
    `references/hook-archetypes.md` for the menu.
@@ -62,7 +69,9 @@ skip to step 3 and infer the rest.
    and the on-screen text (3 to 7 words). Label each by archetype.
 4. **Run each through the checklist.** Specific noun, payoff visible or
    implied, no throat-clearing, hook resolves by second 3, visual works
-   if the sound is off.
+   if the sound is off. Then weigh it on proof, unique and speed, and
+   rank the batch by it: the top pick is the hook strongest across all
+   three, and its weakest one is named.
 5. **Critique mode (if they brought a draft):** diagnose against the
    anti-patterns in `references/hook-anti-patterns.md`. Be specific about
    where attention drops and why. Rewrite the weak parts; don't just
@@ -138,7 +147,8 @@ the video will go viral.
   archetypes, each with all three layers and a one-line rationale.
 - `assets/hook-checklist.md`: a pass/fail check for a single hook:
   specific noun, payoff visible, resolves by second 3, works muted,
-  matches what the video delivers.
+  matches what the video delivers, and carries proof, something only the
+  maker has, and speed.
 - `assets/three-layer-worksheet.md`: side-by-side fields for visual,
   verbal, audio, and on-screen text to pressure-test alignment before
   shooting.

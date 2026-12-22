@@ -29,6 +29,26 @@ package first, build the video to deliver it second.
 For hook writing itself, see the `hooks` skill or
 `short-form/references/hooks.md`.
 
+## Proof, unique, fast hook (weigh every idea that has a hook)
+
+The three every video is weighed on (`../../audit/references/principles.md`).
+Mark each strong, thin or missing:
+
+- **Social proof.** What real thing can they show or say that makes a
+  stranger believe it? A result, a count, a cost, a comment they got, time
+  spent. If the answer is "nothing yet," the fix may be to make the video
+  the proof: film it working.
+- **Unique.** Run the swap test. If another creator in the niche could post
+  the same idea word for word, it needs their own object, mistake, number,
+  job or opinion before it's worth filming.
+- **Fast hook.** Can the best of the hooks from the test above be said in
+  under two seconds without setup? If it needs explaining first, the angle
+  is too wide.
+
+Rank by all three together. Unique is the one to be strict about here,
+because it can't be added in the edit: re-angle an idea that's missing it,
+or cut it. Thin proof or a slow hook is a note to carry into the script.
+
 ## CCN fit (does the idea serve all three audiences)
 
 Galloway's filter. Every video on a channel is shown to three groups:
@@ -116,6 +136,8 @@ producer would need. At minimum:
 
 - **Hook line.** The actual first sentence of the video.
 - **Payoff.** The one thing the viewer walks away with.
+- **Proof.** The real thing that makes it believable, and how it shows.
+- **Only theirs.** The detail nobody else in the niche has.
 - **Format.** Talking head, demo, before/after, listicle, narrative.
 - **Length target.** 15 / 30 / 60 / 90 seconds.
 
@@ -133,15 +155,17 @@ script:
 
 1. **Hook test on each.** Cut anything where you can't write a sharp
    hook in 60 seconds. Often kills 30 to 50% of the list immediately.
-2. **CCN tag.** Mark each surviving candidate C, CC, or CCN based on
+2. **Proof, unique, fast hook.** Mark each strong, thin or missing.
+   Re-angle or cut anything missing unique.
+3. **CCN tag.** Mark each surviving candidate C, CC, or CCN based on
    who it serves. Demote Core-only.
-3. **Quantitative score.** CTR / AVD / AVP / Wow on a 1 to 10 scale.
+4. **Quantitative score.** CTR / AVD / AVP / Wow on a 1 to 10 scale.
    Skip this for ideas you're producing for fun; do it for ideas
    you're banking on.
-4. **Excitement gate.** For the top 5 by score, run the "press record
+5. **Excitement gate.** For the top 5 by score, run the "press record
    tomorrow" check. Cut anything that flunks.
-5. **Distill the survivors.** Hook line, payoff, format, length for
-   each. The list that comes out the other side is what you actually
+6. **Distill the survivors.** Hook line, payoff, proof, what's only
+   theirs, format, length for each. The list that comes out the other side is what you actually
    produce.
 
 A typical list of 30 raw ideas survives this pass as 5 to 8 production
