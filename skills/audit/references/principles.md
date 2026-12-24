@@ -59,6 +59,18 @@ The maker's cut is the draft that ships. How they tell it (the order, the openin
 
 Hook archetypes, retention rules and platform lengths are tools for diagnosing where attention drops. The fix still sounds like the maker.
 
+## A video is weighed on proof, what's only theirs, and a fast hook
+
+Three things decide whether a stranger stays with a short video. Weigh an idea, a script, a hook or a finished cut on all three:
+
+- **Social proof.** A reason to believe it beyond the maker saying so: the result on screen, a count or a cost, a real comment asking for it, someone else's words, years spent doing it. With no audience yet, showing the thing working is proof. It's real or it isn't there: never invent a number, a comment or a testimonial, or write "everyone keeps asking" when nobody has.
+- **Unique.** Something another maker in the niche couldn't have posted: their own object, mistake, number, job, opinion or way of putting it. Test it with a swap: give the line to someone else in the niche, and if it still works word for word, it isn't unique yet. A familiar topic is fine; a familiar angle isn't.
+- **A fast hook.** The first word starts right away, the line lands in under two seconds, and it resolves by second three. Cut the run-up first, then close the gaps, then speed up the opening itself (1.1× to 1.25×).
+
+Name the weakest of the three and the smallest change that would lift it. Proof and speed can usually be added in the edit. Unique has to be in the idea, so check it before anything is filmed. Where a fix would cost the maker's voice, the voice wins: a slow opening they meant stays slow.
+
+_The three come from a TikTok creator's "dynamic 3 of good content"; the tests and limits are this repo's._
+
 ## Work so it can be undone
 
 Show changes before committing them. Make each fix separately so any one can be reverted. Don't leave test scaffolding behind. Don't commit or push unasked.

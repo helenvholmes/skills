@@ -10,6 +10,10 @@ fails the first three, rewrite it before going further.
 - [ ] **Reads as a hook on mute** (works as on-screen text alone).
 - [ ] **Promise is one the video can actually pay off** (no orphan clickbait).
 - [ ] **Targeted enough** that the right viewer feels "this is for me."
+- [ ] **Social proof** in the first three seconds: a real result, number,
+      comment or time spent. Nothing invented.
+- [ ] **Unique**: another creator in the niche couldn't say it word for word.
+- [ ] **Fast**: the first word starts right away, with no gap inside the line.
 - [ ] **Distinct archetype** from the other options offered (diversity, not
       variations).
 

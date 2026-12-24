@@ -29,6 +29,9 @@ end    | CTA (one ask)                  | CTA text              | hold / loop to
 OPEN LOOP (opened in hook → closed at payoff):
 RE-HOOK LINE (for the mid-video sag):
 SOUND:             (trending/fitting, esp. TikTok)
+PROOF:             (what's real, and the second it shows: result / number / comment / time spent)
+ONLY YOURS:        (the detail another creator in the niche couldn't say)
+HOOK, SAID ALOUD:  (sec, under 2)
 PROMISE↔PAYOFF CHECK:  does the body deliver what the hook promised?  [ ]
 ```
 

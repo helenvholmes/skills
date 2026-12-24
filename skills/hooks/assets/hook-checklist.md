@@ -18,6 +18,20 @@ common failure modes, see `references/hook-anti-patterns.md`.
 - [ ] **The promise is one the video actually delivers.** No orphan
       clickbait. The body has to pay it off.
 
+## Proof, unique, fast
+
+The three every video is weighed on (`../../audit/references/principles.md`).
+Mark each strong, thin or missing. Fix the weakest first.
+
+- [ ] **Social proof.** One real reason to believe it is seen, said or
+      written in the first three seconds: the result, a count, a cost, a
+      comment, time spent. Nothing invented.
+- [ ] **Unique.** Another creator in the niche couldn't say this line word
+      for word.
+- [ ] **Fast.** No run-up before the first word, no gap inside the line.
+      Read it aloud at talking speed, then cut words until it's under 2
+      seconds.
+
 ## Three-layer check
 
 - [ ] **Visual hook works on mute.** First frame reads at a glance,
@@ -49,7 +63,9 @@ common failure modes, see `references/hook-anti-patterns.md`.
 ## Fast upgrades if it fails
 
 - Add a number. Make it odd and specific.
-- Add an authority signal in the first half-second.
+- Add an authority signal in the first half-second, or put the proof in
+  the first frame and let the voice skip it.
+- Swap the generic noun for the maker's own object, number or mistake.
 - Name the exact viewer.
 - Cut the first three words. Most hooks bury the lede.
 - Swap a generic verb for a power verb (burned, cracked, ditched,

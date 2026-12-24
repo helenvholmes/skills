@@ -26,6 +26,9 @@ CONSTRAINTS:        (no-face, brand voice, sponsor, etc.)
 ────────────────────────────────────────────────────────────────────────
 
 TOP PICK:           # [N] because [REASON]
+  PROOF:            [WHAT'S REAL, AND WHERE IT SHOWS]   (strong / thin / missing)
+  UNIQUE:           [WHAT ONLY THIS MAKER HAS]          (strong / thin / missing)
+  SPEED:            [SECONDS, SAID OUT LOUD]            (strong / thin / missing)
 BACKUP TO A/B:      # [N]
 FILM PLAN:          shoot top pick + one backup; read first-3s retention to choose
 ```

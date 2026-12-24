@@ -80,6 +80,8 @@ Fix names the transcript got wrong in `words-trimmed.json` before making caption
 
 Frame, sound, music, speed, a headline over the hook, a cover frame and per-platform notes are in `references/ffmpeg-recipes.md`. Do only what they asked for or agreed to, in one encode. Save as `<name>-final.mp4`.
 
+**The hook's speed** is one of the three things every video is weighed on ("A video is weighed on proof, what's only theirs, and a fast hook" in the principles). Check it on every edit, from `words-trimmed.json`: when the first word starts, when the hook line ends, and any gap inside it. If the line ends after second three, or there's a run-up before the first word, offer the fix in one line with the seconds it saves: trim the run-up, close the gaps, then speed up the opening only (1.1× to 1.25×, "Speeding up the hook" in the recipes). A slow opening they meant stays.
+
 ## 7. Hand it back
 
 Send the file (or say where it was saved) with one line: what was cut (count and seconds), what was added, and the joins to listen to. Offer `video-review` on the result if they haven't run it, and to draft the caption with `captions`.

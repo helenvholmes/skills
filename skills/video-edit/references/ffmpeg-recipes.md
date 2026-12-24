@@ -60,6 +60,17 @@ A stretch at 1.25× (video and audio together; keep it at 1.5× or under for spe
 
 Speeding up one section only: cut it out with `trim`/`atrim`, speed it, and `concat` it back between the untouched parts.
 
+### Speeding up the hook
+
+Trim the run-up and the gaps first; speed is for what's left. Set `H` to where the hook line ends, in the pause after the last word (from `words-trimmed.json`), `S` to 1.1–1.25, and `R` to the clip's own frame rate (without it the voice runs about two frames ahead of the picture). The captions are burned in before the split, so they stay in sync:
+
+```
+H=2.8; S=1.15; R=30
+ffmpeg -i <name>-trimmed.mp4 -filter_complex "[0:v]ass=<edit-dir>/captions.ass,split[v1][v2];[v1]trim=0:$H,setpts=(PTS-STARTPTS)/$S,fps=$R[hv];[v2]trim=start=$H,setpts=PTS-STARTPTS,fps=$R[rv];[0:a]asplit[a1][a2];[a1]atrim=0:$H,asetpts=PTS-STARTPTS,atempo=$S[ha];[a2]atrim=start=$H,asetpts=PTS-STARTPTS[ra];[hv][ha][rv][ra]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 192k <name>-final.mp4
+```
+
+Without captions, drop the `ass=…,`. A separate `.srt` won't match any more: before second `H`, divide its times by `S`; after it, subtract `H - H/S`. Name the join at `H/S` as a place to listen, and drop to 1.1× if the voice sounds rushed or thin.
+
 ## On-screen text (a headline over the hook)
 
 For one block of text, write a one-event `.ass` (same style block as `make-captions.py`, `Alignment 8` for top centre, `MarginV` about 0.12 × height) and burn it in with the captions in the same `-vf "ass=headline.ass,ass=captions.ass"`. Keep it 3 to 7 words, inside the safe zone, on screen at least 2 seconds.

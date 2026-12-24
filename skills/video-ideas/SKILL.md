@@ -62,8 +62,8 @@ skip to step 4 and infer the rest.
 4. **Generate.** Run the chosen engine end to end. Produce labeled output
    grouped by pillar, format, or angle so the user can scan and pick.
 5. **Filter and rank.** Run candidates through a fast evaluation pass
-   (audience fit, can you conceive the hook, gut excitement) ->
-   `references/idea-evaluation.md`.
+   (can you conceive the hook; proof, unique and a fast hook; audience
+   fit; gut excitement) -> `references/idea-evaluation.md`.
 6. **Hand off and schedule.** Slot winners into a cadence. Move the rest to
    a swipe file with an expiry date. Suggest a re-angling plan for the top
    performers once they post.
@@ -130,7 +130,8 @@ vague ideas. Group, label, rank.
   adjustments, the 48-hour trend window on TikTok, the seed-and-wait
   pattern for pulling trend reach into an evergreen asset.
 - `references/idea-evaluation.md`: filters before production. Can you
-  conceive the hook (if no, the idea is weak), CCN fit (Core/Casual/New),
+  conceive the hook (if no, the idea is weak), proof / unique / fast hook
+  (unique can't be added later), CCN fit (Core/Casual/New),
   gut-excitement check, backup-idea rule, Tiago Forte's Distill step.
 - `references/anti-patterns.md`: ideating without constraints, copying
   without re-angling, the idea-wall problem, mis-niching, inspiration over
